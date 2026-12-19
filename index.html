@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Lomek لوميك</title>
+<meta name="claude:search" content="نموذج أولي لتطبيق تعليمي اسمه لوميك بتصميم كحلي وذهبي. يسجل الطالب دخوله ويختار المرحلة والصف والفرع ثم يتصفح الكتب والمساعد الذكي والجدول ومكتبة الوعي والإنجليزي، ومعه لوحة مدير بالرقم السري.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A1440;--bg2:#0B1B4D;--card:#10215F;--gold:#E8C060;--gold2:#B8862B;--mut:#9FB0E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:Tajawal,system-ui,sans-serif}
+body{max-width:480px;margin:auto;min-height:100vh;background:linear-gradient(180deg,var(--bg2),var(--bg));padding-bottom:84px;user-select:none;-webkit-user-select:none}
+.v{display:none;padding:18px}.v.on{display:block}
+.logo{text-align:center;margin:8px 0 14px}
+.logo b{display:block;font-size:34px;background:linear-gradient(var(--gold),var(--gold2));-webkit-background-clip:text;color:transparent;font-weight:800;letter-spacing:1px}
+.logo i{font-style:normal;color:var(--mut);font-size:13px}
+.cap{font-size:46px;text-align:center}
+h2{margin:6px 0 4px;font-size:24px}p.s{color:var(--mut);margin:0 0 16px;font-size:14px}
+input,select{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid var(--gold2);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:15px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#0A1440;font:inherit;font-weight:800;font-size:16px;margin:10px 0;cursor:pointer}
+.btn.o{background:none;color:var(--gold);border:1px solid var(--gold2)}
+.c{border:1px solid var(--gold2);background:var(--card);border-radius:16px;padding:15px;margin:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700}
+.c span.ic{font-size:26px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;flex:none}
+.c small{display:block;color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk{aspect-ratio:1;border:1px solid var(--gold2);border-radius:16px;background:linear-gradient(160deg,#17307f,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px;font-weight:700;cursor:pointer}
+.bk em{font-size:36px;font-style:normal}
+.tag{display:inline-block;background:rgba(232,192,96,.14);color:var(--gold);border-radius:20px;padding:5px 12px;font-size:13px;margin:2px}
+table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+td,th{border:1px solid rgba(232,192,96,.35);padding:8px 2px}th{color:var(--gold);background:var(--card)}
+.chat{min-height:260px;max-height:50vh;overflow:auto;border:1px solid var(--gold2);border-radius:16px;padding:10px;background:rgba(0,0,0,.18)}
+.m{padding:10px 12px;border-radius:14px;margin:6px 0;max-width:86%;font-size:14px;line-height:1.7}
+.m.u{background:var(--gold);color:#0A1440;margin-right:0;margin-left:auto}.m.a{background:var(--card);border:1px solid var(--gold2)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:none;background:#08123a;border-top:1px solid var(--gold2);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav.on{display:flex}nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:11px;cursor:pointer}
+nav button b{display:block;font-size:20px;font-weight:400}nav button.on{color:var(--gold)}
+.top{display:none;justify-content:space-between;align-items:center;padding:12px 18px 0}.top.on{display:flex}
+.top button{background:none;border:1px solid var(--gold2);color:var(--gold);border-radius:12px;padding:6px 12px;font:inherit;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(5,10,35,.96);z-index:9;display:none;padding:20px;overflow:auto}.ov.on{display:block}
+.page{background:#fff;color:#222;border-radius:12px;padding:20px;line-height:2;min-height:50vh;margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.row input{width:120px;margin:0}
+.sw{width:46px;height:26px;border-radius:20px;background:#334;position:relative;cursor:pointer;flex:none}.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--gold2)}.sw.on::after{right:23px}
+.det{display:none;padding:4px 6px 10px}.det.on{display:block}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.st div{background:var(--card);border-radius:12px;padding:10px;text-align:center;border:1px solid var(--gold2)}.st b{display:block;color:var(--gold);font-size:20px}
+.ok{color:#7be29b}.no{color:#ff8a8a}
+</style>
+</head>
+<body>
+<div class="top" id="top"><button onclick="go('pick')" id="chg">تغيير الصف</button><button onclick="go('admin')">⚙ المدير</button></div>
+
+<section class="v on" id="login">
+<div class="logo"><div class="cap">🎓</div><b>Lomek</b><i>لوميك · منصة التعلم الذكي</i></div>
+<h2>تسجيل الدخول</h2><p class="s">مرحباً بعودتك، أدخل بياناتك للمتابعة</p>
+<input id="uid" placeholder="البريد الإلكتروني أو رقم الهاتف" inputmode="email">
+<input type="password" placeholder="كلمة المرور">
+<button class="btn" onclick="login()">دخول</button>
+<p class="s" style="text-align:center">🔒 بياناتك آمنة ومحمية</p>
+</section>
+
+<section class="v" id="pick">
+<div class="logo"><b>Lomek</b></div>
+<h2 id="ptitle">اختر مرحلتك الدراسية</h2><p class="s" id="ppath"></p>
+<div id="popts"></div>
+<button class="btn o" id="pback" onclick="back()" style="display:none">رجوع</button>
+</section>
+
+<section class="v" id="books"><h2>📚 كتبي</h2><p class="s" id="bsel"></p><div class="grid" id="bgrid"></div></section>
+
+<section class="v" id="ai"><h2>🤖 اسأل الذكاء</h2><p class="s" id="aleft"></p>
+<div class="chat" id="chat"><div class="m a">أهلاً! أجاوبك من كتب صفك فقط.</div></div>
+<input id="q" placeholder="اكتب سؤالك عن المنهج">
+<button class="btn" onclick="ask()">إرسال</button></section>
+
+<section class="v" id="sched"><h2>🗓 الجدول الأسبوعي</h2><p class="s" id="ssel"></p><div style="overflow-x:auto"><table id="tb"></table></div></section>
+
+<section class="v" id="aware"><h2>🌟 مكتبة الوعي</h2><p class="s">اختر قسماً</p><div id="alist"></div></section>
+
+<section class="v" id="eng"><h2>🔤 الإنجليزي</h2>
+<div class="c" onclick="w()"><span class="ic">📅</span><div>كلمة اليوم<small id="wd">اضغط لعرض الكلمة</small></div></div>
+<div class="c" onclick="gr()"><span class="ic">📘</span><div>القواعد<small id="gd">اضغط لعرض الدرس</small></div></div>
+<div class="c" onclick="conv()"><span class="ic">💬</span><div>المحادثة<small id="cd">اضغط لعرض الحوار</small></div></div>
+<div class="c" onclick="lis()"><span class="ic">🎧</span><div>الاستماع<small>اضغط لسماع جملة</small></div></div>
+<div class="c" onclick="quiz()"><span class="ic">✅</span><div>اختبار سريع<small id="qd">سؤال جديد</small></div></div></section>
+
+<section class="v" id="pay"><div class="logo"><div class="cap">🔓</div></div><h2 id="paytl">هذا القسم يحتاج اشتراكاً</h2>
+<p class="s" id="paymsg"></p>
+<button class="btn" onclick="sub(1)" id="b1"></button><button class="btn" onclick="sub(2)" id="b2"></button>
+<p class="s">التفعيل هنا تجريبي. بالتطبيق الحقيقي يفعّله المدير بعد التحويل.</p></section>
+
+<section class="v" id="admin"><h2>🛡 لوحة المدير</h2>
+<div id="pinbox"><p class="s">هذه الصفحة للمدير فقط. أدخل الرقم السري (التجريبي 1234)</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn" onclick="pinGo()">دخول</button><p class="no" id="pinerr"></p></div>
+<div id="panel" style="display:none">
+<div class="st"><div><b>128</b>مستخدم</div><div><b>41</b>عادي</div><div><b>17</b>برو</div><div><b id="inc">0</b>دينار</div></div>
+<div class="c" onclick="tg('d1')"><span class="ic">💳</span>الرقم الماستر</div>
+<div class="det" id="d1"><input id="master" placeholder="رقم زين كاش / التحويل"><div class="row">سعر العادي<input id="p1" type="number"></div><div class="row">سعر البرو<input id="p2" type="number"></div><div class="row">أسئلة العادي يومياً<input id="q1" type="number"></div><div class="row">أسئلة البرو يومياً<input id="q2" type="number"></div><button class="btn" onclick="savecfg()">حفظ</button></div>
+<div class="c" onclick="tg('d2')"><span class="ic">👥</span>الاشتراكات</div>
+<div class="det" id="d2"><div id="stu"></div></div>
+<div class="c" onclick="tg('d3')"><span class="ic">🗂</span>المحتوى</div>
+<div class="det" id="d3"><p class="s">إضافة وحذف الكتب والدروس والمقالات والجدول (بالتطبيق الحقيقي من Firebase).</p>
+<div class="row">منع لقطة الشاشة<div class="sw on" onclick="this.classList.toggle('on')"></div></div>
+<div class="row">قفل الذكاء<div class="sw" id="lk_ai" onclick="lk('ai',this)"></div></div>
+<div class="row">قفل الإنجليزي<div class="sw" id="lk_eng" onclick="lk('eng',this)"></div></div>
+<div class="row">قفل مكتبة الوعي<div class="sw" id="lk_aware" onclick="lk('aware',this)"></div></div>
+<div class="row">تغيير PIN<input id="npin" type="password" placeholder="جديد"></div><button class="btn o" onclick="newpin()">تغيير</button>
+<button class="btn o" onclick="rst()">إعادة ضبط بيانات الجهاز</button></div>
+</div></section>
+
+<div class="ov" id="rd"><button class="btn o" onclick="rd.classList.remove('on')">إغلاق ✕</button><div class="page" oncontextmenu="return false"><h3 id="rt"></h3><p>هذا قارئ داخل التطبيق فقط. النسخ والتحديد والحفظ ممنوعة. المحتوى الحقيقي هو ملف PDF للكتاب المحدد لصفك وفرعك.</p><p>الدرس الأول: مقدمة المنهج…</p></div></div>
+
+<nav id="nav">
+<button onclick="go('books')" data-v="books"><b>📚</b>الكتب</button>
+<button onclick="go('ai')" data-v="ai"><b>🤖</b>الذكاء</button>
+<button onclick="go('sched')" data-v="sched"><b>🗓</b>الجدول</button>
+<button onclick="go('aware')" data-v="aware"><b>🌟</b>الوعي</button>
+<button onclick="go('eng')" data-v="eng"><b>🔤</b>إنجليزي</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const G=a=>a.split('،');
+const g3=['الرابع إعدادي','الخامس إعدادي','السادس إعدادي'],m3=['الأول متوسط','الثاني متوسط','الثالث متوسط'];
+const sp=(s,g)=>Object.fromEntries(G(s).map(k=>[k,g]));
+const U=['الأولى','الثانية','الثالثة','الرابعة'];
+const T={
+'الابتدائية':G('الأول،الثاني،الثالث،الرابع،الخامس،السادس').map(x=>'الصف '+x),
+'المتوسطة':{'العامة':m3,'الإسلامية':{'وقف شيعي':m3,'وقف سني':m3}},
+'الإعدادية':{'العلمي':g3,'الأدبي':g3,'الإسلامي':g3,'التمريض':g3,'الفنون الجميلة':g3,
+'المهني':{'الصناعي':sp('كهرباء،ميكانيك،إلكترونيك،حاسوب،سيارات،بناء،تكييف',g3),'التجاري':sp('محاسبة،إدارة،سياحة وفندقة،علوم مالية ومصرفية',g3),'الزراعي':sp('إنتاج نباتي،إنتاج حيواني،وقاية نبات،بستنة،تربة ومياه',g3),'الفنون التطبيقية':sp('تصميم،ديكور،خياطة',g3),'الحاسوب وتقنية المعلومات':sp('شبكات،برمجيات،صيانة',g3)}},
+'الجامعة':{'الطبية':sp('طب عام،طب أسنان،صيدلة،تمريض،طب بيطري،تقنيات طبية،علاج طبيعي،تخدير،أشعة،تحليلات مرضية،بصريات،صحة مجتمع',U),
+'الهندسية':sp('مدني،معماري،كهرباء،ميكانيك،حاسوب،كيمياوي،نفط وغاز،اتصالات،بيئة،مواد،طيران،ميكاترونكس،سيطرة ونظم',U),
+'العلمية':sp('فيزياء،كيمياء،أحياء،رياضيات،جيولوجيا،علوم حاسوب،تقانات أحيائية،فيزياء طبية،علوم أرض،فلك',U),
+'القانونية والسياسية':sp('قانون،علوم سياسية،علاقات دولية',U),
+'الإدارية والاقتصادية':sp('إدارة أعمال،اقتصاد،محاسبة،علوم مالية ومصرفية،إحصاء،تسويق،إدارة عامة',U),
+'الإنسانية':sp('عربي،إنكليزي،فرنسي،تاريخ،جغرافية،علم نفس،فلسفة،اجتماع،ترجمة،صحافة،إذاعة وتلفزيون،علاقات عامة،آثار وتراث',U),
+'التربوية':sp('تربية فيزياء،تربية كيمياء،تربية أحياء،تربية رياضيات،تربية حاسوب،تربية عربي،تربية إنكليزي،إرشاد،تربية خاصة،رياض أطفال،تربية بدنية',U),
+'الزراعية':sp('زراعة،بستنة،محاصيل حقلية،إنتاج حيواني،وقاية نبات،تربة ومياه،هندسة زراعية',U),
+'الإسلامية':sp('شريعة،عقيدة،قرآن وحديث،فقه،لغة عربية،تاريخ إسلامي',U),
+'الفنية والتقنية':sp('تشكيلي،تصميم،موسيقى،مسرح،سينما،سياحة،إدارة فنادق،علوم بيئة وطاقة،ذكاء اصطناعي،أمن سيبراني،شبكات،برمجيات،نظم معلومات',U)}};
+const ICON={'الابتدائية':'📖','المتوسطة':'📊','الإعدادية':'🧪','الجامعة':'🏛'};
+const D={cfg:{pin:'1234',master:'',p1:5000,p2:10000,q1:12,q2:50,lock:{}}};
+let S;try{S=JSON.parse(localStorage.getItem('lomek'))||{}}catch(e){S={}}
+S.cfg=Object.assign({},D.cfg,S.cfg||{});S.cfg.lock=S.cfg.lock||{};
+function save(){try{localStorage.setItem('lomek',JSON.stringify(S))}catch(e){}}
+const NEED={books:1,ai:1,sched:1,aware:2,eng:2},MAIN=Object.keys(NEED);
+let cur='login',path=[],qi=0;
+
+function go(id){
+ if(MAIN.includes(id)){
+  if(S.cfg.lock[id]){return show('pay',id,'هذا القسم مقفل من المدير حالياً.',true)}
+  if((S.plan||0)<NEED[id]){return show('pay',id,NEED[id]==2?'هذا القسم لمشتركي البرو فقط.':'اشترك لفتح هذا القسم.')}
+ }
+ show(id,id)}
+function show(v,nav,msg,locked){
+ document.querySelectorAll('.v').forEach(x=>x.classList.remove('on'));$(v).classList.add('on');cur=v;
+ const isMain=MAIN.includes(nav)&&S.user;
+ $('nav').classList.toggle('on',!!isMain&&v!=='admin');$('top').classList.toggle('on',!!S.user&&v!=='login'&&v!=='pick'&&v!=='admin');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===nav));
+ if(v==='pay'){$('paymsg').textContent=msg;$('b1').style.display=$('b2').style.display=locked?'none':'block';$('b1').textContent='عادي · '+S.cfg.p1+' دينار';$('b2').textContent='برو · '+S.cfg.p2+' دينار';
+  $('paytl').textContent=locked?'القسم مقفل':'هذا القسم يحتاج اشتراكاً';pend=nav}
+ if(v==='books')rBooks();if(v==='ai')rAI();if(v==='sched')rSched();if(v==='aware')rAware();if(v==='pick'){path=[];rPick()}
+ window.scrollTo(0,0)}
+let pend='books';
+function sub(n){S.plan=n;save();go(pend)}
+function login(){const u=$('uid').value.trim();if(!u){$('uid').focus();return}S.user=u;save();S.sel?go('books'):go('pick')}
+
+function node(){let n=T;for(const k of path)n=n[k];return n}
+function rPick(){const n=node(),box=$('popts');box.innerHTML='';
+ $('ppath').textContent=path.join(' ‹ ');$('pback').style.display=path.length?'block':'none';
+ $('ptitle').textContent=Array.isArray(n)?'اختر صفك':path.length?'اختر الفرع / التخصص':'اختر مرحلتك الدراسية';
+ const items=Array.isArray(n)?n:Object.keys(n);
+ items.forEach(k=>{const d=document.createElement('div');d.className='c';
+  d.innerHTML=(path.length?'':'<span class="ic">'+ICON[k]+'</span>')+'<div>'+k+'</div>';
+  d.onclick=()=>{if(Array.isArray(n)){S.sel=path.concat(k);save();go('books')}else{path.push(k);rPick()}};box.appendChild(d)})}
+function back(){path.pop();rPick()}
+const SEL=()=>S.sel?S.sel.join(' · '):'';
+const SUBJ=['الرياضيات','اللغة العربية','العلوم','اللغة الإنجليزية','الاجتماعيات','التربية الإسلامية'];
+function rBooks(){$('bsel').textContent=SEL();$('bgrid').innerHTML=SUBJ.map(s=>'<div class="bk" onclick="openB(\''+s+'\')"><em>📕</em>'+s+'</div>').join('')}
+function openB(s){$('rt').textContent=s+' — '+(S.sel||[]).slice(-1);$('rd').classList.add('on')}
+['copy','cut','dragstart','selectstart','contextmenu'].forEach(e=>document.addEventListener(e,x=>x.preventDefault()));
+
+const today=()=>new Date().toDateString();
+function limit(){return S.plan===2?S.cfg.q2:S.cfg.q1}
+function used(){return S.ai&&S.ai.d===today()?S.ai.n:0}
+function rAI(){$('aleft'),$('aleft').textContent='المتبقي اليوم: '+Math.max(0,limit()-used())+' من '+limit()+' سؤال'}
+function ask(){const q=$('q').value.trim();if(!q)return;const c=$('chat');
+ c.innerHTML+='<div class="m u">'+q.replace(/</g,'&lt;')+'</div>';$('q').value='';
+ if(used()>=limit()){c.innerHTML+='<div class="m a">خلصت أسئلتك اليوم، تعال باجر.</div>'}
+ else{S.ai={d:today(),n:used()+1};save();c.innerHTML+='<div class="m a">جواب تجريبي من كتب «'+(S.sel||[]).slice(-1)+'». بالتطبيق الحقيقي يجيب Qwen من محتوى الكتب فقط.</div>'}
+ c.scrollTop=1e5;rAI()}
+
+function rSched(){$('ssel').textContent=SEL();const D=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+ let h='<tr><th></th>'+[1,2,3,4,5,6].map(i=>'<th>'+i+'</th>').join('')+'</tr>';
+ D.forEach((d,i)=>{h+='<tr><th>'+d+'</th>'+[0,1,2,3,4,5].map(p=>'<td>'+SUBJ[(i+p)%6].slice(0,7)+'</td>').join('')+'</tr>'});$('tb').innerHTML=h}
+const AW={'الانضباط':'الانضباط هو أن تفعل ما يجب فعله حتى لو ما رغبت. ابدأ بعادة صغيرة وكررها كل يوم.','النجاح':'النجاح مجموعة جهود صغيرة تتكرر يومياً. حدد هدفاً واضحاً وقسمه إلى خطوات.','العادات':'العادة تتكون بالتكرار. اربط العادة الجديدة بعادة قديمة عندك.','الثقة':'الثقة تُبنى بالإنجاز. أنجز مهمة صغيرة اليوم وستشعر بالفرق.','الوقت':'خصص وقتاً ثابتاً للدراسة، وابعد الهاتف عنك وقت التركيز.'};
+function rAware(){$('alist').innerHTML=Object.keys(AW).map(k=>'<div class="c" onclick="art(\''+k+'\')"><span class="ic">✨</span>'+k+'</div>').join('')}
+function art(k){$('rt').textContent=k;$('rd').querySelector('p').textContent=AW[k];$('rd').classList.add('on')}
+const WORDS=[['Success','نجاح'],['Habit','عادة'],['Focus','تركيز'],['Future','مستقبل']],QZ=[['“Book” means…',['كتاب','قلم','باب'],0],['“Teacher” means…',['طالب','معلم','مدرسة'],1],['“Time” means…',['وقت','ماء','بيت'],0]];
+function w(){const x=WORDS[new Date().getDate()%4];$('wd').textContent=x[0]+' = '+x[1]}
+function gr(){$('gd').textContent='Present simple: I study every day. (للعادات المتكررة)'}
+function conv(){$('cd').textContent='A: How are you?  B: I’m fine, thank you!'}
+function lis(){try{const u=new SpeechSynthesisUtterance('Knowledge is power');u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+function quiz(){const q=QZ[qi++%3];$('qd').innerHTML=q[0]+'<br>'+q[1].map((o,i)=>'<span class="tag" onclick="event.stopPropagation();this.className=\'tag '+(i==q[2]?'ok':'no')+'\'">'+o+'</span>').join('')}
+
+function pinGo(){if($('pin').value===S.cfg.pin){$('pinbox').style.display='none';$('panel').style.display='block';fill()}else{$('pinerr').textContent='هذه الصفحة للمدير فقط.'}}
+function fill(){['master','p1','p2','q1','q2'].forEach(k=>$(k).value=S.cfg[k]);$('inc').textContent=(41*S.cfg.p1+17*S.cfg.p2).toLocaleString('en');
+ ['ai','eng','aware'].forEach(k=>$('lk_'+k).classList.toggle('on',!!S.cfg.lock[k]));
+ $('stu').innerHTML=['أحمد','زينب','علي'].map((n,i)=>'<div class="row">'+n+'<span class="'+(i<2?'ok':'no')+'">'+(i<2?'مدفوع':'غير مدفوع')+'</span><button class="tag" style="border:0">'+(i<2?'إيقاف':'تفعيل')+'</button></div>').join('')}
+function tg(id){$(id).classList.toggle('on')}
+function savecfg(){['master'].forEach(k=>S.cfg[k]=$(k).value);['p1','p2','q1','q2'].forEach(k=>S.cfg[k]=+$(k).value||S.cfg[k]);save();fill()}
+function lk(k,el){S.cfg.lock[k]=!S.cfg.lock[k];el.classList.toggle('on');save()}
+function newpin(){const p=$('npin').value;if(p.length>=4){S.cfg.pin=p;save();$('npin').value=''}}
+function rst(){try{localStorage.removeItem('lomek')}catch(e){}location.reload()}
+if(S.user&&S.sel)go('books');else if(S.user)go('pick');
+</script>
+</body>
+</html>
