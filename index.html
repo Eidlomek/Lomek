@@ -1,131 +1,46 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071735">
-<title>LOMEK | لوميك</title>
-<style>
-:root{--bg:#071735;--panel:#0b2148;--panel2:#102b59;--gold:#e5c477;--gold2:#b88a3c;--white:#fffaf0;--muted:#c3cce0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#173665 0,#071735 58%);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{height:70px;padding:8px 15px;display:flex;align-items:center;justify-content:space-between;background:#06132e;border-bottom:1px solid #947b4e;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:bold;font-size:22px;letter-spacing:1px}
-.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#173b78,#06132e);font-size:27px;box-shadow:0 0 14px #d9b75b22}
-main{max-width:850px;margin:20px auto;padding:0 13px}.page{display:none}.page.active{display:block}
-.card{background:linear-gradient(145deg,#0e2854,#081a39);border:1px solid #9b8252;border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 9px 25px #0003}
-.hero{text-align:center;padding:24px 14px}.hero .biglogo{font-size:65px;color:var(--gold)}h1{font-size:27px;margin:8px 0;color:var(--gold)}h2{font-size:21px;margin:0 0 14px}h3{margin:0 0 9px;color:var(--gold)}
-p{line-height:1.8}.muted{color:var(--muted)}.small{font-size:12px}
-.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field input,.field select,.field textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #9b8252;background:#061630;color:white}.field option{background:#0b2148}
-.btn{border:1px solid #f0d797;border-radius:12px;padding:13px 16px;background:linear-gradient(110deg,#f0d58e,#b98635);color:#18213a;font-weight:bold}.btn.full{width:100%}.btn.alt{background:#102b59;color:var(--gold);border-color:#9b8252}.btn.red{background:#852c40;color:white;border:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:11px}
-.tile{background:linear-gradient(130deg,#12366e,#091c3c);border:1px solid #a58b58;border-radius:15px;padding:17px 12px;color:white;text-align:right;min-height:85px}
-.tile b{display:block;font-size:16px}.tile small{display:block;color:var(--gold);margin-top:6px}
-.nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.nav button{flex:1;min-width:95px;background:#102b59;color:var(--gold);border:1px solid #92794d;border-radius:10px;padding:10px 7px}
-.notice{padding:13px;border:1px solid #92794d;border-radius:12px;background:#122e5c;line-height:1.8}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.back{background:transparent;color:var(--gold);border:1px solid #92794d;border-radius:10px;padding:9px 13px;margin-bottom:8px}
-.item{padding:14px;border:1px solid #665b45;background:#081a38;border-radius:13px;margin:9px 0}
-.hidden{display:none!important}footer{text-align:center;color:#b6a77e;padding:25px 10px;font-size:12px}
-@media(max-width:480px){main{margin:12px auto}.card{padding:15px}.nav button{font-size:12px}.hero .biglogo{font-size:54px}}
-</style>
-</head>
-<body>
-<header>
- <div class="brand"><div class="logo">🎓</div><span>LOMEK</span></div>
- <button class="back" onclick="openPage('ads')">الإعلانات</button>
-</header>
-<main>
-<section id="login" class="page active">
- <div class="card hero"><div class="biglogo">🎓</div><h1>لوميك</h1><p class="muted">منصة التعلّم الذكي</p><p class="muted">أهلاً بعودتك، سجّل الدخول للمتابعة.</p></div>
- <div class="card"><h2>تسجيل الدخول</h2>
-  <div class="field"><label>البريد الإلكتروني أو رقم الهاتف</label><input id="loginId" placeholder="أدخل البريد أو رقم الهاتف"></div>
-  <div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" placeholder="كلمة المرور"></div>
-  <button class="btn full" onclick="login()">دخول</button>
-  <p class="muted" style="text-align:center">ليس لديك حساب؟ <a href="#" onclick="openPage('register');return false" style="color:var(--gold)">إنشاء حساب جديد</a></p>
- </div>
-</section>
-
-<section id="register" class="page">
- <button class="back" onclick="openPage('login')">رجوع</button>
- <div class="card"><h2>إنشاء حساب طالب</h2>
-  <div class="field"><label>الاسم</label><input id="regName" placeholder="اسم الطالب"></div>
-  <div class="field"><label>البريد الإلكتروني أو الهاتف</label><input id="regId" placeholder="البريد أو الهاتف"></div>
-  <div class="field"><label>كلمة المرور</label><input id="regPassword" type="password" placeholder="كلمة المرور"></div>
-  <div class="field"><label>المرحلة</label><select id="regStage" onchange="updateGrades()"><option value="">اختر المرحلة</option><option>الابتدائية</option><option>المتوسطة</option><option>الإعدادية</option><option>الجامعة</option></select></div>
-  <div class="field"><label>الصف / السنة</label><select id="regGrade"><option value="">اختر الصف</option></select></div>
-  <div class="field"><label>الفرع / التخصص</label><select id="regBranch"><option value="">اختر الفرع</option></select></div>
-  <button class="btn full" onclick="register()">إنشاء الحساب</button>
- </div>
-</section>
-
-<section id="home" class="page">
- <div class="card"><div class="row"><h2>مرحباً <span id="studentName" style="color:var(--gold)"></span></h2><button class="back" onclick="logout()">خروج</button></div>
- <p id="studentInfo" class="muted"></p><div class="grid">
-  <button class="tile" onclick="openPage('books')"><b>📚 الكتب الدراسية</b><small>كتب صفك وفرعك</small></button>
-  <button class="tile" onclick="openPage('assistant')"><b>✦ المساعد الذكي</b><small>اسأل عن دروسك</small></button>
-  <button class="tile" onclick="openPage('schedule')"><b>▦ الجدول الدراسي</b><small>ستة أيام دراسية</small></button>
-  <button class="tile" onclick="openPage('library')"><b>❖ مكتبة الوعي</b><small>انضباط ونجاح وعادات</small></button>
-  <button class="tile" onclick="openPage('english')"><b>🔤 الإنجليزية</b><small>كلمات وقواعد</small></button>
-  <button class="tile" onclick="openPage('ads')"><b>♢ إعلانات لوميك</b><small>أخبار المنصة</small></button>
- </div></div>
-</section>
-
-<section id="books" class="page"><button class="back" onclick="openPage('home')">رجوع للرئيسية</button><div class="card"><h2>كتبي الدراسية</h2><p id="bookInfo" class="muted"></p><div id="bookList"></div></div></section>
-<section id="assistant" class="page"><button class="back" onclick="openPage('home')">رجوع للرئيسية</button><div class="card"><h2>المساعد الذكي</h2><p class="muted">اكتب سؤالك من كتابك. ربط Qwen الحقيقي يحتاج إعداد خادم وقاعدة كتب.</p><div class="field"><textarea id="question" rows="4" placeholder="اكتب سؤالك هنا"></textarea></div><button class="btn" onclick="ask()">إرسال</button><div id="answer" class="notice hidden" style="margin-top:12px"></div></div></section>
-<section id="schedule" class="page"><button class="back" onclick="openPage('home')">رجوع للرئيسية</button><div class="card"><h2>الجدول الدراسي</h2><div id="days" class="grid"></div></div></section>
-<section id="library" class="page"><button class="back" onclick="openPage('home')">رجوع للرئيسية</button><div class="card"><h2>مكتبة الوعي</h2><div class="grid" id="topics"></div><div id="topicText" class="notice hidden" style="margin-top:12px"></div></div></section>
-<section id="english" class="page"><button class="back" onclick="openPage('home')">رجوع للرئيسية</button><div class="card"><h2>تعلم الإنجليزية</h2><div class="grid"><div class="item"><h3>كلمات اليوم</h3>Hello = مرحباً<br>Book = كتاب</div><div class="item"><h3>قواعد</h3>I am / You are / He is</div><div class="item"><h3>محادثة</h3>How are you? = كيف حالك؟</div><div class="item"><h3>استماع</h3>يضاف محتوى الاستماع لاحقاً.</div><div class="item"><h3>اختبار سريع</h3><button class="btn alt" onclick="alert('Book معناها كتاب')">ابدأ</button></div></div></div></section>
-<section id="ads" class="page"><button class="back" onclick="openPage(currentUser?'home':'login')">رجوع</button><div class="card"><h2>إعلانات لوميك</h2><div id="adsList"></div></div></section>
-
-<!-- لوحة المدير لا تظهر في قائمة الطالب. افتح رابط الموقع وأضف #manager في نهايته -->
-<section id="managerLogin" class="page"><div class="card hero"><div class="biglogo">🎓</div><h1>بوابة الإدارة</h1><p class="muted">هذه الصفحة للمدير فقط.</p></div><div class="card"><div class="field"><label>الرقم السري PIN</label><input id="pin" type="password" placeholder="رمز المدير"></div><button class="btn full" onclick="managerEnter()">دخول المدير</button><p class="small muted">غيّر الرمز قبل استخدام أي بيانات حقيقية.</p></div></section>
-<section id="manager" class="page"><div class="card"><div class="row"><h2>لوحة المدير</h2><button class="back" onclick="managerExit()">خروج المدير</button></div>
- <div class="item"><h3>نشر إعلان للطلاب</h3><div class="field"><label>عنوان الإعلان</label><input id="adTitle" placeholder="العنوان"></div><div class="field"><label>نص الإعلان</label><textarea id="adBody" rows="3" placeholder="اكتب الإعلان"></textarea></div><button class="btn" onclick="publishAd()">نشر الإعلان</button></div>
- <div class="item"><h3>إضافة كتاب PDF</h3><div class="field"><label>اسم الكتاب</label><input id="pdfTitle" placeholder="اسم الكتاب"></div><div class="field"><label>المرحلة</label><select id="pdfStage" onchange="updateAdminGrades()"><option value="">اختر المرحلة</option><option>الابتدائية</option><option>المتوسطة</option><option>الإعدادية</option><option>الجامعة</option></select></div><div class="field"><label>الصف</label><select id="pdfGrade"></select></div><div class="field"><label>الفرع</label><select id="pdfBranch"></select></div><div class="field"><label>ملف PDF</label><input id="pdfFile" type="file" accept="application/pdf"></div><button class="btn" onclick="addBook()">حفظ الكتاب</button></div>
- <div class="item"><h3>الإعلانات المنشورة</h3><div id="adminAds"></div></div>
- <p class="small muted">ملاحظة: هذه إدارة تجريبية محلية وليست لوحة آمنة على خادم.</p>
-</div></section>
-</main>
-<footer>LOMEK • منصة التعلّم الذكي</footer>
-
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const school={
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOMEK | لوميك</title><style>
+*{box-sizing:border-box} :root{--bg:#0A1A3F;--card:#122b59;--blue:#1e6bff;--gold:#e4c77e;--muted:#b8c9e9}body{margin:0;background:radial-gradient(ellipse at top right,#183e79,var(--bg) 60%);color:white;font:16px Tahoma,Arial,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:white;border:0;border-radius:14px;background:var(--blue);padding:13px 16px;font-weight:bold}button:focus-visible{outline:3px solid var(--gold)}header{display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:#081633;border-bottom:1px solid #34517e;position:sticky;top:0;z-index:3}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:bold;color:var(--gold);letter-spacing:2px}.mark{width:48px;height:48px;display:grid;place-items:center;background:#112d5b;border:1px solid var(--gold);border-radius:14px;font-size:27px}main{max-width:920px;margin:auto;padding:18px 16px 40px}.page[hidden]{display:none!important}.hero{padding:24px 10px;text-align:center}.hero .mark{width:82px;height:82px;margin:auto;font-size:45px;border-radius:23px;box-shadow:0 0 30px #3378ff44}.hero h1{font-size:36px;margin:10px 0 0;color:var(--gold)}h1,h2,h3{margin:0 0 12px}p{line-height:1.8}.muted{color:var(--muted);font-size:14px}.panel{background:linear-gradient(145deg,#173768,#0d2148);border:1px solid #355482;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 10px 25px #0002}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:linear-gradient(145deg,#245dcc,#153f91);border:1px solid #5384e2;border-radius:19px;min-height:108px;text-align:right;padding:16px;box-shadow:0 6px 18px #0002}.tile b,.tile small{display:block}.tile i{font-style:normal;font-size:25px;display:block;margin-bottom:8px}.tile small{font-weight:normal;color:#d0dfff;margin-top:6px}.secondary{background:#173461;border:1px solid #46638e}.gold{background:linear-gradient(120deg,#f1d995,#c69b4a);color:#142342}.wide{width:100%}.field{display:grid;gap:7px;margin:13px 0}input,select,textarea{width:100%;padding:13px;background:#091a39;color:white;border:1px solid #46638e;border-radius:12px}textarea{resize:vertical}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.item{padding:15px;border:1px solid #355482;border-radius:15px;background:#10264e;margin:10px 0}.notice{border-right:3px solid var(--gold);padding:12px;background:#10264e;border-radius:8px;color:var(--muted)}.link{background:transparent;color:var(--gold);padding:8px}.back{margin-bottom:14px}.tag{color:var(--gold);font-size:13px}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.reader{width:100%;height:72vh;border:0;border-radius:12px} @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:26px}} </style></head><body>
+<header><div class="brand"><span class="mark">🎓</span> LOMEK</div><button class="secondary" id="head" onclick="go('ads')">الإعلانات</button></header><main>
+<section class="page" id="login"><div class="hero"><div class="mark">🎓</div><h1>Lomek</h1><div class="muted">لوميك • منصة التعلم الذكي</div></div><div class="panel"><h2>تسجيل الدخول</h2><div class="field"><label>البريد أو رقم الهاتف</label><input id="contact" placeholder="البريد أو الهاتف"></div><div class="field"><label>كلمة المرور</label><input id="pass" type="password"></div><button class="gold wide" onclick="login()">دخول</button><p class="muted">أول مرة؟ <button class="link" onclick="go('register')">إنشاء حساب</button></p></div></section>
+<section class="page" id="register" hidden><button class="secondary back" onclick="go('login')">رجوع</button><div class="panel"><h2>إنشاء حساب طالب</h2><div class="field"><label>الاسم</label><input id="name"></div><div class="field"><label>البريد أو الهاتف</label><input id="id2"></div><div class="field"><label>كلمة المرور</label><input id="pass2" type="password"></div><div class="field"><label>المرحلة</label><select id="stage" onchange="choices()"></select></div><div class="field"><label>الصف</label><select id="grade"></select></div><div class="field"><label>الفرع أو التخصص</label><select id="branch"></select></div><button class="gold wide" onclick="register()">إنشاء الحساب</button></div></section>
+<section class="page" id="home" hidden><div class="hero"><div class="tag">لوحة الطالب</div><h1 id="welcome"></h1><p class="muted" id="profile"></p></div><div class="grid" id="menu"></div><button class="link" onclick="logout()">تسجيل الخروج</button></section>
+<section class="page" id="books" hidden><button class="secondary back" onclick="go('home')">رجوع</button><div class="panel"><h2>الكتب الدراسية</h2><p id="bookInfo" class="muted"></p><div id="bookList" class="grid"></div></div></section>
+<section class="page" id="reader" hidden><button class="secondary back" onclick="closeReader()">رجوع للكتب</button><h2 id="readerTitle"></h2><iframe id="pdf" class="reader" title="قراءة الكتاب"></iframe></section>
+<section class="page" id="ai" hidden><button class="secondary back" onclick="go('home')">رجوع</button><div class="panel"><h2>✦ المساعد الذكي</h2><p class="muted">اسأل عن منهجك الدراسي</p><textarea id="question" rows="4" placeholder="اكتب سؤالك"></textarea><button class="wide" onclick="msg('aiMsg','ربط Qwen بالكتب يحتاج خادماً؛ لم يتم تفعيله بعد.')">إرسال</button><p id="aiMsg" class="notice"></p></div></section>
+<section class="page" id="schedule" hidden><button class="secondary back" onclick="go('home')">رجوع</button><div class="panel"><h2>الجدول الأسبوعي</h2><div id="days" class="grid"></div></div></section>
+<section class="page" id="library" hidden><button class="secondary back" onclick="go('home')">رجوع</button><div class="panel"><h2>مكتبة الوعي</h2><div class="grid" id="topics"></div><p class="notice" id="topicText"></p></div></section>
+<section class="page" id="english" hidden><button class="secondary back" onclick="go('home')">رجوع</button><div class="panel"><h2>اللغة الإنجليزية</h2><div id="eng" class="grid"></div><p class="notice" id="engText"></p></div></section>
+<section class="page" id="ads" hidden><button class="secondary back" onclick="go(user?'home':'login')">رجوع</button><div class="panel"><h2>إعلانات لوميك</h2><div id="adList"></div></div></section>
+<section class="page" id="adminGate" hidden><div class="panel"><h2>بوابة المدير</h2><input id="pin" type="password" placeholder="الرمز التجريبي"><button class="wide" onclick="adminLogin()">دخول</button><p class="muted">إدارة محلية تجريبية</p></div></section>
+<section class="page" id="admin" hidden><button class="secondary back" onclick="adminExit()">خروج المدير</button><div class="panel"><h2>لوحة المدير</h2><div class="item"><h3>نشر إعلان</h3><input id="adTitle" placeholder="العنوان"><textarea id="adBody" placeholder="نص الإعلان"></textarea><button onclick="publish()">نشر</button></div><div class="item"><h3>إضافة كتاب PDF</h3><input id="bookTitle" placeholder="اسم الكتاب"><select id="bs" onchange="bookChoices()"></select><select id="bg"></select><select id="bb"></select><input id="file" type="file" accept="application/pdf"><button onclick="saveBook()">حفظ الكتاب</button></div><div id="adminList"></div></div></section>
+</main><footer>LOMEK • نسخة تجريبية محلية</footer><script>
+const data={
 "الابتدائية":{grades:["الأول","الثاني","الثالث","الرابع","الخامس","السادس"],branches:["عام"]},
 "المتوسطة":{grades:["الأول متوسط","الثاني متوسط","الثالث متوسط"],branches:["العامة","الإسلامية - وقف شيعي","الإسلامية - وقف سني"]},
-"الإعدادية":{grades:["الرابع إعدادي","الخامس إعدادي","السادس إعدادي"],branches:["العلمي","الأدبي","الإسلامي","التمريض","الفنون الجميلة","المهني - الصناعي","المهني - التجاري","المهني - الزراعي","المهني - الفنون التطبيقية","المهني - الحاسوب وتقنية المعلومات"]},
-"الجامعة":{grades:["السنة الأولى","السنة الثانية","السنة الثالثة","السنة الرابعة","السنة الخامسة","السنة السادسة"],branches:["طب عام","طب أسنان","صيدلة","تمريض","طب بيطري","تقنيات طبية","علاج طبيعي","تخدير","أشعة","تحليلات مرضية","بصريات","صحة مجتمع","هندسة مدني","هندسة معماري","هندسة كهرباء","هندسة ميكانيك","هندسة حاسوب","هندسة كيمياوي","نفط وغاز","اتصالات","بيئة","مواد","طيران","ميكاترونكس","سيطرة ونظم","فيزياء","كيمياء","أحياء","رياضيات","جيولوجيا","علوم حاسوب","تقانات أحيائية","فيزياء طبية","علوم أرض","فلك","قانون","علوم سياسية","علاقات دولية","إدارة أعمال","اقتصاد","محاسبة","علوم مالية ومصرفية","إحصاء","تسويق","إدارة عامة","آداب عربي","آداب إنكليزي","آداب فرنسي","آداب تركي","آداب فارسي","تاريخ","جغرافية","علم نفس","فلسفة","اجتماع","ترجمة","ألماني","روسي","إسباني","إيطالي","صحافة","إذاعة وتلفزيون","علاقات عامة","آثار وتراث","تربية فيزياء","تربية كيمياء","تربية أحياء","تربية رياضيات","تربية حاسوب","تربية عربي","تربية إنكليزي","تربية تاريخ","تربية جغرافية","إرشاد","تربية خاصة","تربية أساسية","تربية بدنية وعلوم رياضة","زراعة","بستنة","محاصيل حقلية","إنتاج حيواني","وقاية نبات","تربة ومياه","هندسة زراعية","شريعة","عقيدة","قرآن وحديث","فقه","لغة عربية","تاريخ إسلامي","فنون تشكيلية","تصميم","مسرح","سينما","علوم سياحية","إدارة فنادق","علوم بيئة وطاقة","ذكاء اصطناعي","أمن سيبراني","شبكات","برمجيات","نظم معلومات"]}
+"الإعدادية":{grades:["الرابع إعدادي","الخامس إعدادي","السادس إعدادي"],branches:["العلمي","الأدبي","الإسلامي","التمريض","الفنون الجميلة","المهني"]},
+"الجامعة":{grades:["السنة الأولى","السنة الثانية","السنة الثالثة","السنة الرابعة","السنة الخامسة","السنة السادسة"],branches:["الطب العام","طب الأسنان","الصيدلة","التمريض","الطب البيطري","تقنيات طبية","علاج طبيعي","تخدير","أشعة","تحليلات مرضية","بصريات","صحة مجتمع","هندسة مدنية","هندسة معمارية","هندسة كهرباء","هندسة ميكانيك","هندسة حاسوب","هندسة كيمياوية","نفط وغاز","اتصالات","بيئة","مواد","طيران","ميكاترونكس","سيطرة ونظم","فيزياء","كيمياء","أحياء","رياضيات","جيولوجيا","علوم حاسوب","تقانات أحيائية","فيزياء طبية","علوم أرض","فلك","قانون","علوم سياسية","علاقات دولية","إدارة أعمال","اقتصاد","محاسبة","علوم مالية ومصرفية","إحصاء","تسويق","إدارة عامة","آداب عربي","آداب إنكليزي","آداب فرنسي","آداب تركي","آداب فارسي","تاريخ","جغرافية","علم نفس","فلسفة","اجتماع","ترجمة","ألماني","روسي","إسباني","إيطالي","صحافة","إذاعة وتلفزيون","علاقات عامة","آثار وتراث","تربية فيزياء","تربية كيمياء","تربية أحياء","تربية رياضيات","تربية حاسوب","تربية عربي","تربية إنكليزي","تربية تاريخ","تربية جغرافية","إرشاد","تربية خاصة","تربية أساسية","تربية بدنية وعلوم رياضة","زراعة","بستنة","محاصيل حقلية","إنتاج حيواني","وقاية نبات","تربة ومياه","هندسة زراعية","شريعة","عقيدة","قرآن وحديث","فقه","لغة عربية","تاريخ إسلامي","فنون تشكيلية","تصميم","مسرح","سينما","علوم سياحية","إدارة فنادق","علوم بيئة وطاقة","ذكاء اصطناعي","أمن سيبراني","شبكات","برمجيات","نظم معلومات"]}
 };
-let currentUser=null;
-function openPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");if(id==="books")showBooks();if(id==="ads")showAds();if(id==="schedule")showDays();if(id==="library")showTopics();if(id==="manager")showAdminAds();window.scrollTo(0,0)}
-function setOptions(el,items,placeholder){el.innerHTML="";let first=document.createElement("option");first.value="";first.textContent=placeholder;el.appendChild(first);items.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)})}
-function updateGrades(){let s=$("regStage").value;setOptions($("regGrade"),school[s]?school[s].grades:[],"اختر الصف");updateBranches()}
-function updateBranches(){let s=$("regStage").value;setOptions($("regBranch"),school[s]?school[s].branches:[],"اختر الفرع")}
-function updateAdminGrades(){let s=$("pdfStage").value;setOptions($("pdfGrade"),school[s]?school[s].grades:[],"اختر الصف");setOptions($("pdfBranch"),school[s]?school[s].branches:[],"اختر الفرع")}
-function register(){let u={name:$("regName").value.trim(),id:$("regId").value.trim(),password:$("regPassword").value,stage:$("regStage").value,grade:$("regGrade").value,branch:$("regBranch").value};if(Object.values(u).some(v=>!v)){alert("يرجى إكمال جميع البيانات.");return}let users=JSON.parse(localStorage.getItem("lomekUsers")||"[]");if(users.some(x=>x.id===u.id)){alert("هذا الحساب موجود مسبقاً.");return}users.push(u);localStorage.setItem("lomekUsers",JSON.stringify(users));currentUser=u;localStorage.setItem("lomekCurrent",u.id);enterHome()}
-function login(){let id=$("loginId").value.trim(),pass=$("loginPassword").value;let users=JSON.parse(localStorage.getItem("lomekUsers")||"[]");let u=users.find(x=>x.id===id&&x.password===pass);if(!u){alert("بيانات الدخول غير صحيحة. إذا هذه أول مرة، أنشئ حساباً جديداً.");return}currentUser=u;localStorage.setItem("lomekCurrent",u.id);enterHome()}
-function enterHome(){$("studentName").textContent=currentUser.name;$("studentInfo").textContent=currentUser.stage+" • "+currentUser.grade+" • "+currentUser.branch;openPage("home")}
-function logout(){currentUser=null;localStorage.removeItem("lomekCurrent");openPage("login")}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function getAds(){return JSON.parse(localStorage.getItem("lomekAds")||"[]")}
-function publishAd(){let title=$("adTitle").value.trim(),body=$("adBody").value.trim();if(!title||!body){alert("اكتب عنوان الإعلان ونصه.");return}let a=getAds();a.unshift({title,body,date:new Date().toLocaleDateString("ar-IQ")});localStorage.setItem("lomekAds",JSON.stringify(a));$("adTitle").value="";$("adBody").value="";showAdminAds();alert("نُشر الإعلان على هذا المتصفح التجريبي.")}
-function showAds(){let a=getAds();$("adsList").innerHTML=a.length?a.map(x=>'<div class="item"><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><small class="muted">'+esc(x.date)+'</small></div>').join(""):'<p class="muted">لا توجد إعلانات حالياً.</p>'}
-function showAdminAds(){let a=getAds();$("adminAds").innerHTML=a.length?a.map((x,i)=>'<div class="item"><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p><button class="btn red" onclick="deleteAd('+i+')">حذف الإعلان</button></div>').join(""):'<p class="muted">لا توجد إعلانات.</p>'}
-function deleteAd(i){let a=getAds();a.splice(i,1);localStorage.setItem("lomekAds",JSON.stringify(a));showAdminAds()}
-function managerEnter(){if($("pin").value==="1234"){openPage("manager")}else{alert("هاي الصفحة للمدير فقط.")}}
-function managerExit(){$("pin").value="";openPage("login")}
-function ask(){let q=$("question").value.trim();if(!q){alert("اكتب سؤالك أولاً.");return}$("answer").classList.remove("hidden");$("answer").textContent="لم يتم ربط Qwen بالخادم والكتب بعد. هذه واجهة تجريبية ولا تقدم إجابة علمية غير موثوقة."}
-function showDays(){let days=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];$("days").innerHTML=days.map(d=>'<div class="item"><h3>'+d+'</h3>'+[1,2,3,4,5,6].map(n=>'<div class="small muted">'+n+' ـ الحصة الدراسية</div>').join("")+'</div>').join("")}
-let topics={"انضباط":"نظّم وقتك والتزم بخطوة صغيرة كل يوم.","نجاح":"النجاح يحتاج إلى الاستمرار والتعلّم من الأخطاء.","عادات":"اختر عادة مفيدة وداوم عليها.","ثقة":"الثقة تنمو بالاستعداد والتدرب.","وقت":"اكتب أهم مهامك وابدأ بالأهم."};
-function showTopics(){$("topics").innerHTML=Object.keys(topics).map(k=>'<button class="tile" onclick="showTopic(\''+k+'\')">'+k+'</button>').join("")}
-function showTopic(k){$("topicText").textContent=topics[k];$("topicText").classList.remove("hidden")}
-function openDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open("LomekBooksDB",1);req.onupgradeneeded=()=>req.result.createObjectStore("books",{keyPath:"id",autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function addBook(){let title=$("pdfTitle").value.trim(),stage=$("pdfStage").value,grade=$("pdfGrade").value,branch=$("pdfBranch").value,file=$("pdfFile").files[0];if(!title||!stage||!grade||!branch||!file){alert("أكمل بيانات الكتاب واختر ملف PDF.");return}try{let db=await openDB(),tx=db.transaction("books","readwrite");tx.objectStore("books").add({title,stage,grade,branch,file});tx.oncomplete=()=>alert("تم حفظ الكتاب على هذا الجهاز.");tx.onerror=()=>alert("تعذر حفظ الكتاب.")}catch(e){alert("المتصفح لا يدعم حفظ الملف بهذه الطريقة.")}}
-async function showBooks(){if(!currentUser)return;$("bookInfo").textContent=currentUser.stage+" • "+currentUser.grade+" • "+currentUser.branch;try{let db=await openDB(),tx=db.transaction("books","readonly"),req=tx.objectStore("books").getAll();req.onsuccess=()=>{let list=req.result.filter(b=>b.stage===currentUser.stage&&b.grade===currentUser.grade&&b.branch===currentUser.branch);$("bookList").innerHTML=list.length?list.map(b=>'<div class="item"><h3>'+esc(b.title)+'</h3><button class="btn alt" onclick="readBook('+b.id+')">فتح PDF</button></div>').join(""):'<p class="muted">لا توجد كتب مضافة لهذا الصف والفرع بعد.</p>'}}catch(e){$("bookList").textContent="تعذر تحميل الكتب في هذا المتصفح."}}
-async function readBook(id){let db=await openDB(),tx=db.transaction("books","readonly"),req=tx.objectStore("books").get(id);req.onsuccess=()=>{let url=URL.createObjectURL(req.result.file),w=window.open(url,"_blank");if(!w)alert("اسمح بفتح نافذة جديدة لعرض PDF.")}}
-if(location.hash==="#manager"){openPage("managerLogin")}else{let id=localStorage.getItem("lomekCurrent"),users=JSON.parse(localStorage.getItem("lomekUsers")||"[]");let found=users.find(u=>u.id===id);if(found){currentUser=found;enterHome()}}
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let user=null,admin=false,blobURL=null;
+const menu=[['books','📚','الكتب الدراسية','كتب صفك وفرعك'],['ai','✦','المساعد الذكي','اسأل عن دروسك'],['schedule','▦','الجدول','جدول الأسبوع'],['library','◇','مكتبة الوعي','عادات ونجاح'],['english','🔤','الإنجليزية','تعلم وتدرب'],['ads','♢','الإعلانات','أخبار المنصة']];
+function go(id){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);window.scrollTo(0,0);if(id==='books')books();if(id==='ads')ads();if(id==='admin')adminList();}
+function msg(id,t){$(id).textContent=t}function opts(el,arr){el.replaceChildren();arr.forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)})}
+function choices(){let s=data[$('stage').value];opts($('grade'),s.grades);opts($('branch'),s.branches)}
+function bookChoices(){let s=data[$('bs').value];opts($('bg'),s.grades);opts($('bb'),s.branches)}
+function init(){opts($('stage'),Object.keys(data));opts($('bs'),Object.keys(data));choices();bookChoices();$('menu').innerHTML=menu.map(([id,i,t,d])=>`<button class="tile" onclick="go('${id}')"><i>${i}</i><b>${t}</b><small>${d}</small></button>`).join('');$('days').innerHTML=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'].map(d=>`<div class="item"><h3>${d}</h3>${Array.from({length:6},(_,i)=>`<p class="muted">${i+1} · حصة دراسية</p>`).join('')}</div>`).join('');let tips={انضباط:'نظّم وقتك والتزم بخطوة صغيرة كل يوم.',نجاح:'النجاح يحتاج إلى الاستمرار والتعلم من الأخطاء.',عادات:'اختر عادة مفيدة وداوم عليها.',ثقة:'الثقة تنمو بالاستعداد والتدرب.',وقت:'ابدأ بأهم مهمة في يومك.'};$('topics').innerHTML=Object.keys(tips).map((k,i)=>`<button class="tile" onclick="msg('topicText',tips['${k}'])">${k}</button>`).join('');window.tips=tips;let en=['كلمات اليوم','قواعد','محادثة','استماع','اختبار سريع'];$('eng').innerHTML=en.map((k,i)=>`<button class="tile" onclick="english(${i})">${k}</button>`).join('');go('login');if(location.hash==='#manager')go('adminGate');}
+function english(i){msg('engText',['Book = كتاب، Hello = مرحباً','I am / You are','How are you? = كيف حالك؟','لم تتم إضافة تسجيلات بعد.','Book معناها كتاب.'][i])}
+function register(){let u={name:$('name').value.trim(),id:$('id2').value.trim(),pass:$('pass2').value,s:$('stage').value,g:$('grade').value,b:$('branch').value};if(!u.name||!u.id||!u.pass){alert('أكمل البيانات');return}let a=read('users',[]);if(a.some(x=>x.id===u.id)){alert('الحساب موجود');return}a.push(u);localStorage.setItem('users',JSON.stringify(a));enter(u)}
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function login(){let u=read('users',[]).find(x=>x.id===$('contact').value.trim()&&x.pass===$('pass').value);if(!u){alert('بيانات الدخول غير صحيحة. أنشئ حساباً أولاً إذا كنت جديداً.');return}enter(u)}
+function enter(u){user=u;msg('welcome','أهلاً '+u.name);msg('profile',u.s+' • '+u.g+' • '+u.b);go('home')}
+function logout(){user=null;$('pass').value='';go('login')}
+function adminLogin(){if($('pin').value!=='1234'){alert('هاي الصفحة للمدير فقط');return}admin=true;$('pin').value='';go('admin')}
+function adminExit(){admin=false;location.hash='';go(user?'home':'login')}
+function ads(){let a=read('ads',[]);$('adList').replaceChildren();if(!a.length)msg('adList','لا توجد إعلانات حالياً.');a.forEach(x=>{let d=document.createElement('div');d.className='item';let h=document.createElement('h3');h.textContent=x.title;let p=document.createElement('p');p.textContent=x.body;d.append(h,p);$('adList').append(d)})}
+function publish(){if(!admin)return;let title=$('adTitle').value.trim(),body=$('adBody').value.trim();if(!title||!body)return;let a=read('ads',[]);a.unshift({title,body});localStorage.setItem('ads',JSON.stringify(a));$('adTitle').value='';$('adBody').value='';adminList();alert('حُفظ الإعلان على هذا المتصفح فقط.')}
+function adminList(){let el=$('adminList');el.replaceChildren();read('ads',[]).forEach((x,i)=>{let d=document.createElement('div');d.className='item';d.textContent=x.title+' ';let b=document.createElement('button');b.textContent='حذف';b.onclick=()=>{if(!admin)return;let a=read('ads',[]);a.splice(i,1);localStorage.setItem('ads',JSON.stringify(a));adminList()};d.append(b);el.append(d)})}
+function db(){return new Promise((ok,no)=>{let r=indexedDB.open('lomekDemo',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function saveBook(){if(!admin)return;let f=$('file').files[0],title=$('bookTitle').value.trim();if(!f||!title){alert('اختر الكتاب واكتب اسمه');return}try{let d=await db(),tx=d.transaction('books','readwrite');tx.objectStore('books').add({title,file:f,s:$('bs').value,g:$('bg').value,b:$('bb').value});tx.oncomplete=()=>{alert('حُفظ الكتاب محلياً');$('file').value='';$('bookTitle').value=''};tx.onerror=()=>alert('تعذر الحفظ')}catch(e){alert('تعذر حفظ الكتاب')}}
+async function books(){if(!user)return;msg('bookInfo',user.s+' • '+user.g+' • '+user.b);let el=$('bookList');el.textContent='';try{let d=await db(),r=d.transaction('books').objectStore('books').getAll();r.onsuccess=()=>{let a=r.result.filter(x=>x.s===user.s&&x.g===user.g&&x.b===user.b);if(!a.length)el.textContent='لا توجد كتب مضافة بعد.';a.forEach(x=>{let b=document.createElement('button');b.className='tile';b.textContent='📖 '+x.title;b.onclick=()=>{if(blobURL)URL.revokeObjectURL(blobURL);blobURL=URL.createObjectURL(x.file);$('pdf').src=blobURL;msg('readerTitle',x.title);go('reader')};el.append(b)})}}catch(e){el.textContent='تعذر فتح الكتب'}}
+function closeReader(){$('pdf').removeAttribute('src');if(blobURL)URL.revokeObjectURL(blobURL);blobURL=null;go('books')}
+init();window.addEventListener('hashchange',()=>{if(location.hash==='#manager')go('adminGate')});
+</script></body></html>
