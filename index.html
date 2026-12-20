@@ -1,60 +1,178 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوميك</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOMEK</title>
 <style>
-:root{--navy:#101d35;--navy2:#1b2e4c;--gold:#d9b568;--ink:#17253c;--muted:#58677d;--paper:#f5f3ee;--line:#e2d9c4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif}header{background:var(--navy);color:var(--gold);padding:18px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:4}header strong{font-size:23px;letter-spacing:1px}header span{color:#fff;font-size:13px}main{max-width:760px;margin:auto;padding:20px 14px 110px}h1,h2,h3{margin:8px 0 16px}h1{font-size:28px}p{line-height:1.8}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px 15px;background:var(--navy);color:var(--gold);font-weight:bold;min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b58a32;outline-offset:2px}input,select{width:100%;padding:13px;border:1px solid #b8b5aa;border-radius:10px;background:white;color:var(--ink);margin:6px 0 14px}label{display:block;font-weight:bold}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 14px #101d350b}.tile{display:flex;align-items:center;justify-content:space-between;width:100%;background:white;color:var(--ink);border:1px solid var(--line);margin:9px 0;text-align:right;min-height:58px;box-shadow:0 2px 5px #101d3508}.tile:after{content:'‹';color:#a47c2f;font-size:23px}.small,.crumb{font-size:14px;color:var(--muted);line-height:1.8}.danger{background:#9b3440;color:white}.secondary{background:#e9e5da;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}nav{position:fixed;bottom:0;right:0;left:0;background:var(--navy);border-top:2px solid var(--gold);display:flex;justify-content:center;z-index:5;padding:8px 5px max(8px,env(safe-area-inset-bottom));gap:4px}nav button{flex:1;max-width:160px;background:var(--navy2);color:#fff;font-size:13px;padding:10px 3px;min-height:44px}nav button.active{background:var(--gold);color:var(--navy)}.notice{background:#fff3d7;border-radius:10px;padding:10px;color:#664900;font-size:13px}.hidden{display:none!important}#msg{position:fixed;bottom:80px;right:12px;left:12px;background:var(--navy);color:white;padding:12px;border-radius:12px;z-index:10;text-align:center}.pill{font-size:12px;background:#e5edf6;padding:5px 9px;border-radius:20px}.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;border-radius:20px;padding:25px 20px;border:1px solid var(--gold);margin-bottom:18px}.hero h1{color:var(--gold)}.hero p{margin-bottom:0}.section-label{font-size:13px;color:#846326;font-weight:bold;letter-spacing:.5px}.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
-</style></head><body><header><strong>لوميك | LOMEK</strong><span id="status">الرئيسية</span></header><main id="main"></main><nav id="nav"></nav><div id="msg" class="hidden" role="status"></div>
+:root{--g:#FFD700}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#12305e,#0A1A33 60%) fixed;color:#fff;font-family:'Segoe UI',Tahoma,sans-serif}
+body.nt{background:#02060f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 80px,#ffd700,transparent),radial-gradient(1px 1px at 200px 150px,#fff,transparent);background-size:240px 200px;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}@keyframes gl{to{box-shadow:0 0 24px #ffd700}}
+#app{max-width:520px;margin:auto;min-height:100vh;padding:14px 12px 90px}
+.card{border:3px solid var(--g);border-radius:18px;background:linear-gradient(160deg,#10305f,#0A1A33);padding:12px;margin:10px 0;box-shadow:0 0 10px #ffd70088;animation:gl 2.5s infinite alternate}
+.btn{border:0;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#fff3a0,#FFD700,#d49b00);color:#0A1A33;box-shadow:0 0 12px #ffd700aa}
+.b2{background:linear-gradient(135deg,#4aa3ff,#1565d8);color:#fff;box-shadow:0 0 10px #1565d8}
+.bw{background:#fff;color:#000;box-shadow:none}.br{background:#d32;color:#fff;box-shadow:none}
+.w{width:100%;display:block;margin:6px 0}.c{text-align:center}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:14px;border:2px solid #FFD70099;background:#0b2247;color:#fff;font-size:16px;font-family:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;overflow-x:auto;background:#06112a;border-top:2px solid var(--g);z-index:5}
+nav a{flex:0 0 auto;padding:12px;font-size:13px;white-space:nowrap;cursor:pointer}nav a.on{color:var(--g);font-weight:700}
+.logo{font-size:44px;font-weight:900;background:linear-gradient(90deg,#b8860b,#FFD700,#fff6a0,#FFD700);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #FFD700)}
+.bar{height:10px;border-radius:9px;background:#0007;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#FFD700)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #FFD70066;padding:6px;font-size:12px;text-align:center;min-width:52px}td{cursor:pointer}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.g3 .card{text-align:center;padding:8px;font-size:13px}
+.m{padding:8px 10px;border-radius:14px;margin:6px 0;max-width:85%}.me{background:#1565d8;margin-right:auto}.bot{background:#0d2a52;border:1px solid #FFD70066}
+.cm{background:#0007;border-radius:10px;padding:5px 8px;margin:4px 0;font-size:14px}a.cr{color:var(--g);cursor:pointer}
+</style></head><body><div id="app"></div><div id="rd"></div>
 <script>
-'use strict';
-const $=id=>document.getElementById(id), main=$('main');
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grades=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
-const branch=(name,gs)=>({name,grades:[...gs],enabled:true});
-const defaults=[{name:'الابتدائية',enabled:true,branches:[branch('عامة',grades)]},{name:'المتوسطة',enabled:true,branches:[branch('عامة',grades.slice(0,3)),branch('الإسلامية',grades.slice(0,3))]},{name:'الإعدادية',enabled:true,branches:['علمي','أدبي','إسلامي','تمريض'].map(n=>branch(n,grades.slice(3)))},{name:'الكلية',enabled:true,branches:[branch('عامة',grades.slice(0,4))]}];
-const key='lomek_v3_';
-function read(k,d){try{return JSON.parse(localStorage.getItem(key+k))??d}catch{return d}}
-function write(k,v){try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{alert('تعذر الحفظ على الجهاز');return false}}
-let stages=read('stages',defaults),users=read('users',[]),session=read('session',null),pin=read('pin','2468'),books=read('books',[]),admin=false,section='home',level=0,si=0,bi=0,gi=0;
-let timer;function msg(t){$('msg').textContent=t;$('msg').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('msg').classList.add('hidden'),3000)}
-function btn(t,action,cls='tile'){return `<button type="button" class="${cls}" onclick="${action}">${esc(t)}</button>`}
-function nav(){const items=[['home','الرئيسية'],['books','الكتب'],['account','حسابي'],['admin','الإدارة']];$('nav').innerHTML=items.map(([k,t])=>btn(t,`go('${k}')`,section===k?'active':'')).join('');$('status').textContent=items.find(x=>x[0]===section)[1]}
-function go(s){if(s!=='admin')admin=false;section=s;level=0;si=bi=gi=0;render()}
-function render(){nav();if(section==='home')home();else if(section==='account')account();else if(section==='admin'&&!admin)adminLogin();else browse()}
-function home(){main.innerHTML=`<div class="hero"><div>LOMEK • 2027</div><h1>أهلاً بك في لوميك</h1><p>مكتبة الكتب الدراسية حسب المرحلة والفرع والصف.</p></div><div class="card"><h2>ابدأ من هنا</h2>${btn('تصفح الكتب',"go('books')")}${btn('تسجيل الدخول أو إنشاء حساب',"go('account')")}</div><p class="notice">نسخة تجريبية: الكتب والحسابات محفوظة على هذا الجهاز فقط. لا تستخدم بيانات حساسة.</p>`}
-function adminLogin(){main.innerHTML=`<div class="card"><h2>دخول الإدارة</h2><form onsubmit="enterAdmin(event)"><label>رمز الإدارة</label><input id="pin" type="password" inputmode="numeric" required><button>دخول</button></form></div>`}
-function enterAdmin(e){e.preventDefault();if($('pin').value!==pin)return msg('الرمز غير صحيح');admin=true;level=0;render()}
-function logoutAdmin(){admin=false;go('home')}
-function changePin(){let p=prompt('الرمز الجديد (4 أرقام على الأقل)');if(p===null)return;if(!/^\d{4,}$/.test(p))return msg('اكتب 4 أرقام على الأقل');if(write('pin',p)){pin=p;msg('تم تغيير الرمز')}}
-function allowed(s,b,g){return !!session&&session.stage===s&&session.branch===b&&session.grade===g}
-function browse(){let a=section==='admin'&&admin,s=stages[si],b=s?.branches[bi],g=b?.grades[gi];let h=`<div class="section-label">LOMEK / ${a?'الإدارة':'المكتبة'}</div><h2>${a?'لوحة الإدارة':'الكتب الدراسية'}</h2>`;
-if(a)h+=`<div class="actions">${btn('تغيير الرمز','changePin()','secondary')}${btn('خروج الإدارة','logoutAdmin()','secondary')}</div>`;
-if(!a&&!session){main.innerHTML=h+`<div class="card"><p>سجل الدخول حتى تظهر كتب صفك فقط.</p>${btn('حسابي',"go('account')")}</div>`;return}
-if(!a){s=stages.find(x=>x.name===session.stage);b=s?.branches.find(x=>x.name===session.branch);g=session.grade;if(!s?.enabled||!b?.enabled||!b.grades.includes(g)){main.innerHTML=h+'<p>هذا الصف غير متاح حالياً.</p>';return}level=3;}
-if(a&&level>0)h+=btn('رجوع','backLevel()','secondary');
-if(level===0){h+='<p>اختر المرحلة</p>';stages.forEach((x,i)=>{if(a||x.enabled)h+=btn(x.name+(x.enabled?'':' (مغلق)'),`pickStage(${i})`)});if(a)h+=btn('+ إضافة مرحلة','addStage()','')}
-if(level===1&&s){h+=`<p class="crumb">${esc(s.name)} ← الفروع</p>`;if(a)h+=btn(s.enabled?'إغلاق المرحلة':'فتح المرحلة','toggleStage()','secondary');s.branches.forEach((x,i)=>{if(a||x.enabled)h+=btn(x.name+(x.enabled?'':' (مغلق)'),`pickBranch(${i})`)});if(a)h+=btn('+ إضافة فرع','addBranch()','')}
-if(level===2&&b){h+=`<p class="crumb">${esc(s.name)} ← ${esc(b.name)} ← الصفوف</p>`;if(a)h+=btn(b.enabled?'إغلاق الفرع':'فتح الفرع','toggleBranch()','secondary');b.grades.forEach((x,i)=>h+=btn('الصف '+x,`pickGrade(${i})`));if(a)h+=btn('+ إضافة صف لهذا الفرع','addGrade()','')}
-if(level===3&&s&&b&&g){h+=`<p class="crumb">${esc(s.name)} ← ${esc(b.name)} ← الصف ${esc(g)}</p>`;let list=books.filter(x=>x.stage===s.name&&x.branch===b.name&&x.grade===g);h+=list.length?list.map(x=>`<div class="card"><strong>${esc(x.name)}</strong><div class="actions">${btn('فتح PDF',`openBook('${x.id}')`,'')}${a?btn('حذف',`deleteBook('${x.id}')`,'danger'):''}</div></div>`).join(''):'<p>لا توجد كتب بعد.</p>';if(a)h+=btn('+ إضافة كتاب PDF','bookForm()','')}
-main.innerHTML=h}
-function pickStage(i){si=i;bi=gi=0;level=1;render()}function pickBranch(i){bi=i;gi=0;level=2;render()}function pickGrade(i){gi=i;level=3;render()}function backLevel(){level=Math.max(0,level-1);render()}
-function persistStages(){write('stages',stages);render()}
-function toggleStage(){if(!admin)return;stages[si].enabled=!stages[si].enabled;persistStages()}function toggleBranch(){if(!admin)return;let b=stages[si].branches[bi];b.enabled=!b.enabled;persistStages()}
-function nameInput(t){return prompt(t)?.trim()||''}
-function addStage(){if(!admin)return;let n=nameInput('اسم المرحلة');if(!n)return;if(stages.some(x=>x.name===n))return msg('موجودة');stages.push({name:n,enabled:true,branches:[]});persistStages()}
-function addBranch(){if(!admin)return;let n=nameInput('اسم الفرع');if(!n)return;let s=stages[si];if(s.branches.some(x=>x.name===n))return msg('موجود');s.branches.push(branch(n,[]));persistStages()}
-function addGrade(){if(!admin)return;let n=nameInput('اسم الصف');if(!n)return;let b=stages[si].branches[bi];if(b.grades.includes(n))return msg('موجود');b.grades.push(n);persistStages()}
-function bookForm(){if(!admin)return;main.innerHTML=`<h2>إضافة كتاب</h2><p class="crumb">${esc(stages[si].name)} ← ${esc(stages[si].branches[bi].name)} ← ${esc(stages[si].branches[bi].grades[gi])}</p><form class="card" onsubmit="addBook(event)"><label>اسم الكتاب</label><input id="bn" required><label>ملف PDF</label><input id="pdf" type="file" accept="application/pdf,.pdf" required><p class="small">يحفظ على هذا الجهاز فقط.</p><div class="actions"><button>حفظ</button>${btn('إلغاء','render()','secondary')}</div></form>`}
-function db(){return new Promise((res,rej)=>{let r=indexedDB.open('lomek_v3_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('pdf');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function fileOp(mode,id,file){let d=await db();return new Promise((res,rej)=>{let tx=d.transaction('pdf',mode==='get'?'readonly':'readwrite'),s=tx.objectStore('pdf'),r=mode==='get'?s.get(id):mode==='put'?s.put(file,id):s.delete(id),val;r.onsuccess=()=>val=r.result;tx.oncomplete=()=>{d.close();res(val)};tx.onerror=tx.onabort=()=>{d.close();rej(tx.error)}})}
-async function addBook(e){e.preventDefault();if(!admin)return;let f=$('pdf').files[0],name=$('bn').value.trim();if(!f||!name)return;if(!/\.pdf$/i.test(f.name))return msg('اختر ملف PDF');let s=stages[si],b=s.branches[bi],id=Date.now().toString(36)+Math.random().toString(36).slice(2),x={id,name,stage:s.name,branch:b.name,grade:b.grades[gi]};try{await fileOp('put',id,f);let next=[...books,x];if(!write('books',next)){await fileOp('delete',id);return}books=next;render();msg('تم حفظ الكتاب')}catch{msg('تعذر حفظ الملف')}}
-async function openBook(id){let x=books.find(x=>x.id===id);if(!x||!(admin&&section==='admin')&&!allowed(x.stage,x.branch,x.grade))return msg('غير مسموح');try{let f=await fileOp('get',id);if(!f)return msg('الملف غير موجود');let url=URL.createObjectURL(f);let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),120000)}catch{msg('تعذر فتح الملف')}}
-async function deleteBook(id){if(!admin||!confirm('حذف الكتاب؟'))return;try{await fileOp('delete',id);let next=books.filter(x=>x.id!==id);if(write('books',next))books=next;render()}catch{msg('تعذر الحذف')}}
-function account(){if(session){main.innerHTML=`<div class="card"><h2>حسابي</h2><p>${esc(session.name)}</p><p>${esc(session.stage)} / ${esc(session.branch)} / ${esc(session.grade)}</p>${btn('تسجيل الخروج','signOut()','secondary')}</div>`;return}
-main.innerHTML=`<h2>حسابي</h2><div class="card"><h3>تسجيل الدخول</h3><form onsubmit="signIn(event)"><label>الهاتف أو البريد</label><input id="login" required><label>كلمة السر</label><input id="pass" type="password" required><button>دخول</button></form></div><div class="card"><h3>إنشاء حساب</h3><form onsubmit="register(event)"><label>الاسم</label><input id="un" required><label>الهاتف</label><input id="ph" type="tel" required><label>البريد</label><input id="em" type="email" required><label>كلمة السر</label><input id="pw" type="password" minlength="4" required><label>المرحلة</label><select id="st" onchange="fillBranches()" required></select><label>الفرع</label><select id="br" onchange="fillGrades()" required></select><label>الصف</label><select id="gr" required></select><button>إنشاء حساب</button></form></div>`;
-$('st').innerHTML='<option value="">اختر المرحلة</option>'+stages.map((s,i)=>s.enabled?`<option value="${i}">${esc(s.name)}</option>`:'').join('');fillBranches()}
-function fillBranches(){let s=$('st').value===''?null:stages[Number($('st').value)];$('br').innerHTML='<option value="">اختر الفرع</option>'+(s?s.branches.map((b,i)=>b.enabled?`<option value="${i}">${esc(b.name)}</option>`:'').join(''):'');fillGrades()}
-function fillGrades(){let s=$('st').value===''?null:stages[Number($('st').value)],b=$('br').value===''?null:s?.branches[Number($('br').value)];$('gr').innerHTML='<option value="">اختر الصف</option>'+(b?b.grades.map(g=>`<option>${esc(g)}</option>`).join(''):'')}
-function register(e){e.preventDefault();let s=stages[Number($('st').value)],b=s?.branches[Number($('br').value)],g=$('gr').value,phone=$('ph').value.trim(),email=$('em').value.trim().toLowerCase();if(!s?.enabled||!b?.enabled||!b.grades.includes(g))return msg('اختر الصف والفرع');if(users.some(u=>u.phone===phone||u.email===email))return msg('الحساب موجود');let u={name:$('un').value.trim(),phone,email,pass:$('pw').value,stage:s.name,branch:b.name,grade:g};let next=[...users,u];if(!write('users',next))return;users=next;session=u;write('session',u);render();msg('تم إنشاء الحساب')}
-function signIn(e){e.preventDefault();let l=$('login').value.trim().toLowerCase(),u=users.find(x=>(x.phone===l||x.email===l)&&x.pass===$('pass').value);if(!u)return msg('بيانات الدخول غير صحيحة');session=u;write('session',u);render()}
-function signOut(){session=null;write('session',null);render()}
-render();
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=(n,k)=>({n,on:1,k:k||[],b:[]}),L=a=>a.map(x=>N(x)),W=()=>L(['وقف سني','وقف شيعي']),G=(a,f)=>a.map(x=>N(x,f()));
+const defTree=()=>[N('الابتدائية',L(['الأول','الثاني','الثالث','الرابع','الخامس','السادس'].map(x=>x+' الابتدائي'))),
+N('المتوسطة',G(['الأول','الثاني','الثالث'].map(x=>x+' المتوسط'),()=>[N('العامة'),N('الإسلامية',W())])),
+N('الإعدادية',G(['الرابع','الخامس','السادس'].map(x=>x+' الإعدادي'),()=>[N('العلمي',L(['الأحيائي','التطبيقي'])),N('الأدبي'),N('الإسلامي',W()),N('التمريض'),N('المهني',L(['الصناعي','التجاري','الزراعي']))])),
+N('الجامعة',G(['الطب','طب الأسنان','الصيدلة','الهندسة','القانون','التربية','الآداب','العلوم','الإدارة والاقتصاد','التمريض','الزراعة','الطب البيطري','الفنون الجميلة','الإعلام','العلوم الإسلامية'],()=>L(['المرحلة الأولى','المرحلة الثانية','المرحلة الثالثة','المرحلة الرابعة'])))];
+const lg=(n,w,t,g)=>({n,on:1,w,r:[{t:'نص للقراءة',x:t}],tip:['راجع كلماتك كل يوم 10 دقائق','تكلم مع نفسك بالمفردات الجديدة'],g});
+let S=JSON.parse(localStorage.lomek||'null')||{users:[],cur:null,tree:defTree(),posts:[],
+langs:[lg('الإنكليزية',[['Hello','مرحبا'],['Book','كتاب'],['School','مدرسة'],['Water','ماء'],['Friend','صديق']],'My name is Ali. I go to school every day.',['الفعل to be: I am / You are / He is']),
+lg('التركية',[['Merhaba','مرحبا'],['Kitap','كتاب'],['Okul','مدرسة'],['Su','ماء'],['Arkadaş','صديق']],'Benim adım Ali. Her gün okula giderim.',['الجمع بإضافة lar/ler']),
+lg('الفرنسية',[['Bonjour','مرحبا'],['Livre','كتاب'],['École','مدرسة'],['Eau','ماء'],['Ami','صديق']],"Je m'appelle Ali. Je vais à l'école.",['المذكر le والمؤنث la']),
+lg('الألمانية',[['Hallo','مرحبا'],['Buch','كتاب'],['Schule','مدرسة'],['Wasser','ماء'],['Freund','صديق']],'Ich heiße Ali. Ich gehe zur Schule.',['أدوات التعريف: der, die, das'])],
+aw:['قصص نجاح','تنظيم الوقت','تطوير الذات','الثقة بالنفس','التفكير الإيجابي'].map(n=>({n,items:[]})),
+cfg:{pin:'1234',price:{n:5000,p:10000},q:{f:2,n:5,p:50},lim:{f:1,n:3,p:999},cards:['','',''],income:0,off:{},prolang:1,api:''}};
+const sv=()=>{try{localStorage.lomek=JSON.stringify(S)}catch(e){alert('الذاكرة ممتلئة')}};
+let V=S.cur?'app':'login',P='home',ADM=0,RP=[],RL='',LG=null,CH=[],AP=[],RB=null,IMG=null;
+const U=()=>S.users.find(x=>x.id==S.cur),td=()=>new Date().toDateString(),PN={f:'مجاني',n:'عادي',p:'PRO'};
+const mk=o=>({id:Date.now()+Math.random().toString(36).slice(2,6),path:[],sub:null,sc:{},last:{},dl:{},q:{d:'',n:0},font:16,night:0,notif:1,snd:1,lang:'ar',...o});
+const pl=u=>!u.sub||(u.sub.type!='f'&&u.sub.end<Date.now())?'f':u.sub.type;
+const dl=u=>u.sub&&u.sub.end?Math.max(0,Math.ceil((u.sub.end-Date.now())/864e5)):0,fd=t=>t?new Date(t).toLocaleDateString('ar-IQ'):'—';
+const node=p=>{let ns=S.tree,c=null;for(const n of p){c=ns.find(x=>x.n==n);if(!c)return null;ns=c.k}return c};
+const vis=p=>{let ns=S.tree;for(const n of p){const c=ns.find(x=>x.n==n);if(!c||!c.on)return 0;ns=c.k}return 1};
+const sb=(f,t,c='')=>`<button class="btn ${c}" style="padding:4px 9px;font-size:13px" onclick="${f}">${t}</button>`,tg=(f,on)=>sb(f,on?'ON':'OFF',on?'':'br');
+function shr(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};i.src=r.result};r.readAsDataURL(f)}
+/* ---------- دخول وتسجيل ---------- */
+const login=()=>`<div class=c><div class=logo>LOMEK</div><div style="font-size:56px">🧑‍🎓😄</div><h2>مرحباً بك في LOMEK</h2><p>تعلّم، تدرّب، تفوّق</p></div>
+<input id=lu placeholder="رقم الهاتف أو البريد الإلكتروني"><div style="position:relative"><input id=lp type=password placeholder="كلمة المرور"><span onclick="eye()" style="position:absolute;left:12px;top:14px;cursor:pointer">👁</span></div>
+<button class="btn w" onclick="doLogin()">دخول</button><button class="btn bw w" onclick="guest()">دخول كضيف</button>
+<p class=c>ليس لديك حساب؟ <a class=cr onclick="V='reg';R()">إنشاء حساب جديد</a></p>
+<div class="card c" style="padding:6px;width:120px;margin:20px auto;cursor:pointer" onclick="admEnter()">🔒 الإدارة</div>`;
+const eye=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'password'};
+function doLogin(){const l=$('#lu').value.trim(),p=$('#lp').value,u=S.users.find(x=>x.login==l);
+if(!u){RL=l;V='reg';return R()}if(u.pass!=p)return alert('كلمة المرور غير صحيحة');S.cur=u.id;V='app';P='home';sv();R()}
+function guest(){let u=S.users.find(x=>x.guest);if(!u){u=mk({name:'ضيف',guest:1,login:'guest',pass:''});S.users.push(u)}S.cur=u.id;V='app';P='home';sv();R()}
+function adm(){const p=prompt('أدخل رمز المدير');if(p===null)return 0;if(p==S.cfg.pin){ADM=1;return 1}alert('الرمز غير صحيح');return 0}
+function admEnter(){if(adm()){guest();P='admin';R()}}
+const reg=()=>`<h2 class=c>إنشاء حساب جديد</h2><input id=rn placeholder="اسم الطالب"><input id=rl placeholder="رقم الهاتف أو البريد الإلكتروني" value="${esc(RL)}"><input id=rp type=password placeholder="كلمة السر"><div id=cs></div>
+<button class="btn w" onclick="doReg()">إنشاء الحساب</button><p class=c><a class=cr onclick="V='login';R()">لديك حساب؟ تسجيل الدخول</a></p>`;
+function casc(){let ns=S.tree,h='',i=0;while(ns&&ns.length){const on=ns.filter(x=>x.on);if(!on.length)break;
+h+=`<select onchange="RP=RP.slice(0,${i});RP[${i}]=this.value;casc()"><option value="">${i?'اختر (الصف / الفرع / الوقف / التخصص)':'المرحلة'}</option>${on.map(x=>`<option ${RP[i]==x.n?'selected':''}>${esc(x.n)}</option>`).join('')}</select>`;
+const c=on.find(x=>x.n==RP[i]);if(!c)break;ns=c.k;i++}$('#cs').innerHTML=h}
+function doReg(){const n=$('#rn').value.trim(),l=$('#rl').value.trim(),p=$('#rp').value;if(!n||!l||!p)return alert('أكمل الحقول');
+if(S.users.find(x=>x.login==l))return alert('هذا الحساب موجود، سجّل الدخول');
+const nd=node(RP);if(!nd||nd.k.some(x=>x.on))return alert('أكمل اختيار المرحلة والصف والفرع');
+const u=mk({name:n,login:l,pass:p,path:[...RP]});S.users.push(u);S.cur=u.id;RP=[];RL='';V='plan';sv();R()}
+/* ---------- الاشتراك ---------- */
+const det=u=>`<div class=card><h3>تفاصيل اشتراكك</h3>النوع: ${PN[pl(u)]}<br>تاريخ البدء: ${fd(u.sub&&u.sub.start)}<br>تاريخ الانتهاء: ${fd(u.sub&&u.sub.end)}<br>الأيام المتبقية: ${dl(u)}<div class=bar><i style="width:${Math.round(dl(u)/30*100)}%"></i></div></div>`;
+function plans(first){const u=U(),c=S.cfg;return `${first?'<h2 class=c>اختر اشتراكك</h2>':`<div class=card>اشتراكك الحالي: <b>${PN[pl(u)]}</b></div>`}
+<div class=card><h3>عادي</h3>${c.price.n} د.ع شهرياً - 30 يوم<br>${c.lim.n} كتب • ${c.q.n} أسئلة ذكاء باليوم • مع إعلانات<br><br><button class="btn b2" onclick="sub('n')">اختر العادي</button></div>
+<div class=card style="background:linear-gradient(160deg,#7a5c00,#0A1A33)"><h3>👑 PRO</h3>${c.price.p} د.ع شهرياً - 30 يوم<br>كل الكتب • ${c.q.p} سؤال باليوم • بدون إعلانات • شهادات • جدول خاص • لغات كاملة<br><br><button class="btn" onclick="sub('p')">اشترك بـ PRO الآن</button><br><small>7 أيام مجاناً - ألغِ أي وقت</small></div>
+${first?'<button class="btn bw w" onclick="sub(\'f\')">الدخول المجاني</button>':det(u)}
+<div class=card>💳 للتحويل (ماستر كارد):${c.cards.filter(x=>x).map(x=>`<div dir=ltr>${esc(x)}</div>`).join('')||'<div>سيضيفها المدير</div>'}</div>`}
+function sub(t){const u=U(),n=Date.now();u.sub=t=='f'?{type:'f',start:n,end:0}:{type:t,start:n,end:n+30*864e5};if(t!='f')S.cfg.income+=S.cfg.price[t];V='app';sv();R()}
+/* ---------- الرئيسية والكتب ---------- */
+const hdr=u=>`<div class=card><h3>مرحباً، ${esc(u.name)}</h3><small>${esc(u.path.join(' - '))}</small><div class=bar><i style="width:68%"></i></div><small>التقدم 68%</small></div>${pl(u)!='p'&&S.posts[0]?`<div class=card onclick="go('ads')" style="cursor:pointer">📢 إعلان: ${esc(S.posts[0].t.slice(0,60))}</div>`:''}`;
+const bl=u=>{const n=vis(u.path)&&node(u.path);return n?n.b.filter(x=>x.on):[]};
+function books(u){const b=bl(u),lim=S.cfg.lim[pl(u)];return `<div class=card><h3>📚 كتبي</h3>${b.length?b.map((x,i)=>i<lim?`<button class="btn b2 w" onclick="rdo(${i})">📕 ${esc(x.n)}</button>`:`<button class="btn w" disabled style="opacity:.5">🔒 ${esc(x.n)} (PRO)</button>`).join(''):'<p>لا توجد كتب لصفك حالياً</p>'}</div>`}
+const pgs=()=>RB.b.t?RB.b.t.split(/\n\s*\n/):[''];
+function rdo(i){const u=U(),b=bl(u)[i];RB={b,pg:u.last[b.n]||0,fs:18,nt:u.night};rdr()}
+function rdr(){const ps=pgs(),b=RB.b;$('#rd').innerHTML=`<div style="position:fixed;inset:0;z-index:50;background:${RB.nt?'#000':'#fffbea'};color:${RB.nt?'#ddd':'#222'};overflow:auto;padding:16px;max-width:520px;margin:auto"><button class="btn br" onclick="$('#rd').innerHTML=''">✖</button> <b>${esc(b.n)}</b>
+<div style="font-size:${RB.fs}px;line-height:2;margin:14px 0">${b.u?`<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" href="${esc(b.u)}">فتح الكتاب PDF</a><br><br>`:''}${esc(ps[RB.pg]||'').replace(/\n/g,'<br>')}</div>
+<div class=c><button class="btn b2" onclick="rg(-1)">السابق</button> ${RB.pg+1}/${ps.length} <button class="btn b2" onclick="rg(1)">التالي</button><br><br><button class="btn" onclick="rf(2)">A+</button> <button class="btn" onclick="rf(-2)">A-</button> <button class="btn bw" onclick="RB.nt^=1;rdr()">🌙</button></div></div>`}
+function rg(d){const n=pgs().length;RB.pg=Math.min(n-1,Math.max(0,RB.pg+d));U().last[RB.b.n]=RB.pg;sv();rdr()}
+const rf=d=>{RB.fs+=d;rdr()};
+const DY=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+function sched(u){let h='<tr><th></th>'+DY.map(d=>`<th>${d}</th>`).join('')+'</tr>';
+for(let p=0;p<6;p++)h+=`<tr><th>${p+1}</th>`+DY.map((d,i)=>`<td onclick="ec(${i},${p})">${esc(u.sc[i+'-'+p]||'+')}</td>`).join('')+'</tr>';
+return `<div class=card><h3>🗓 الجدول الأسبوعي</h3><div style="overflow:auto"><table>${h}</table></div></div>`}
+function ec(i,p){const k=i+'-'+p,v=prompt('المادة:',U().sc[k]||'');if(v!==null){U().sc[k]=v.trim();sv();R()}}
+/* ---------- الذكاء ---------- */
+const ai=u=>`<h2 class=c>🤖 لوميك - المساعد الذكي</h2><div class=card style="color:#FFD700">تنبيه: الإجابة من المنهج الدراسي فقط. كلما كان سؤالك رسمياً وواضحاً وجاداً، كان الجواب أسرع وأوضح وأدق.</div>
+<div id=ch class=card style="height:300px;overflow:auto">${CH.map(m=>`<div class="m ${m.r}">${m.i?`<img src="${m.i}" style="max-width:120px;display:block">`:''}${esc(m.t)}</div>`).join('')||'<small>اكتب سؤالك...</small>'}</div>
+<div>${['اشرح درساً','حل تمريناً','لخّص نصاً','اختبرني'].map(x=>`<button class="btn b2" style="padding:6px 10px;font-size:13px" onclick="$('#qi').value='${x}: ';$('#qi').focus()">${x}</button>`).join(' ')}</div>
+<div class=row><input id=qi placeholder="اكتب سؤالك" style="margin:0"><label class="btn b2" style="padding:10px">📷<input type=file accept="image/*" hidden onchange="pic(this)"></label><button class="btn b2" onclick="mic()">🎤</button><button class="btn" onclick="snd()">➤</button></div>`;
+function pic(el){const f=el.files[0];if(f)shr(f,d=>{IMG=d;alert('تم اختيار الصورة، اكتب سؤالك واضغط إرسال')})}
+function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('المتصفح لا يدعم المايك');const r=new SR();r.lang='ar-IQ';r.onresult=e=>{$('#qi').value=e.results[0][0].transcript};r.start()}
+async function snd(){const u=U(),q=$('#qi').value.trim();if(!q&&!IMG)return;const pn=pl(u),qt=u.q;if(qt.d!=td()){qt.d=td();qt.n=0}
+if(qt.n>=S.cfg.q[pn]){CH.push({r:'bot',t:'انتهت أسئلتك اليومية. اشترك لزيادة العدد.'});return R()}
+qt.n++;const im=IMG;IMG=null;CH.push({r:'me',t:q,i:im});sv();R();
+let a='المساعد غير مربوط بعد. المدير يربطه من لوحة المدير (رابط الذكاء).';
+if(S.cfg.api){try{const r=await fetch(S.cfg.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,img:im,grade:u.path.join(' - ')})});const j=await r.json();a=j.a||j.answer||j.text||a}catch(e){a='تعذر الاتصال، حاول لاحقاً'}}
+CH.push({r:'bot',t:a});R();const c=$('#ch');if(c)c.scrollTop=1e9}
+/* ---------- اللغات ---------- */
+const cl=()=>S.langs.filter(x=>x.on)[LG];
+function langs(u){if(S.cfg.prolang&&pl(u)!='p')return `<div class=card><h3>🌍 اللغات</h3>متاحة لمشتركي PRO.<br><br><button class="btn" onclick="go('pro')">اشترك الآن</button></div>`;
+const ls=S.langs.filter(x=>x.on);if(LG==null||!ls[LG])return `<h2 class=c>🌍 اختر اللغة</h2>`+ls.map((x,i)=>`<button class="btn w" onclick="LG=${i};R()">${esc(x.n)}</button>`).join('');
+const l=ls[LG];let d=u.dl[l.n];if(!d||d.d!=td())d=u.dl[l.n]={d:td(),n:0,w:[],r:0};const T=u.lvl=='a'?20:10,pc=Math.min(100,Math.round((d.n+d.r)/(T+1)*100));
+return `<button class="btn b2" onclick="LG=null;R()">↩ اللغات</button><h2 class=c>${esc(l.n)}</h2>
+<div class=card><h3>📖 كتاب الكلمات</h3>${l.w.map((x,j)=>`<div class=row><span dir=auto style="flex:1">${esc(x[0])} = ${esc(x[1])}</span>${sb(`lw(${j})`,d.w.includes(j)?'✔':'حفظت')}</div>`).join('')||'لا كلمات بعد'}</div>
+<div class=card><h3>📰 القراءة</h3>${l.r.map(r=>`<details><summary>${esc(r.t)}</summary><p dir=auto>${esc(r.x)}</p></details>`).join('')||'لا نصوص بعد'}</div>
+<div class=card><h3>💡 نصيحة اليوم</h3>${l.tip.length?esc(l.tip[new Date().getDate()%l.tip.length]):'لا نصائح بعد'}</div>
+<div class=card><h3>🎯 الإنجاز اليومي</h3>${sb("setLv('b')",'مبتدئ',u.lvl=='a'?'b2':'')} ${sb("setLv('a')",'متقدم',u.lvl=='a'?'':'b2')}<br>الهدف: ${T} كلمة + قاعدة (${d.n}/${T} كلمات، القاعدة ${d.r?'✔':'✖'})<div class=bar><i style="width:${pc}%"></i></div></div>
+<div class=card><h3>📐 القواعد</h3>${l.g.map(x=>`<p dir=auto>• ${esc(x)}</p>`).join('')||'لا قواعد بعد'}${sb('lr()','قرأت قاعدة اليوم')}</div>`}
+function lw(j){const u=U(),d=u.dl[cl().n];if(!d.w.includes(j)){d.w.push(j);d.n++}sv();R()}
+function lr(){U().dl[cl().n].r=1;sv();R()}
+const setLv=v=>{U().lvl=v;sv();R()};
+/* ---------- مكتبة الوعي ---------- */
+const aw=u=>`<h2 class=c>🧠 مكتبة الوعي - نور عقلك</h2>`+S.aw.map((c,i)=>`<div class=card><h3>${esc(c.n)}</h3><small>${c.items.length} مادة</small><br><br><button class="btn" onclick="ar(${i})">اقرأ الآن</button></div>`).join('');
+function ar(i){const c=S.aw[i];$('#rd').innerHTML=`<div style="position:fixed;inset:0;z-index:50;background:#0A1A33;overflow:auto;padding:16px;max-width:520px;margin:auto"><button class="btn br" onclick="$('#rd').innerHTML=''">✖</button><h2>${esc(c.n)}</h2>${c.items.map(x=>`<details class=card><summary><b>${esc(x.t)}</b></summary><p>${esc(x.x).replace(/\n/g,'<br>')}</p></details>`).join('')||'<p>لم يضف المدير محتوى بعد</p>'}</div>`}
+/* ---------- الإعلانات ---------- */
+const ads=u=>(ADM?`<div class=card><h3>نشر منشور</h3><textarea id=pt placeholder="النص"></textarea><input type=file accept="image/*" id=pi><button class="btn" onclick="pp()">نشر</button></div>`:'')+(S.posts.map((p,i)=>`<div class=card>${p.img?`<img src="${p.img}" style="width:100%;border-radius:12px">`:''}<p>${esc(p.t).replace(/\n/g,'<br>')}</p><small>${p.d}</small><br><button class="btn b2" onclick="lk(${i})">${p.l.includes(u.id)?'❤':'🤍'} ${p.l.length}</button> <button class="btn b2" onclick="cm(${i})">💬 ${p.c.length}</button>${p.c.map(c=>`<div class=cm><b>${esc(c.u)}:</b> ${esc(c.t)}</div>`).join('')}${ADM?`<br><br>${sb(`pd(${i})`,'حذف','br')}`:''}</div>`).join('')||'<p class=c>لا توجد منشورات</p>');
+function pp(){const t=$('#pt').value.trim(),f=$('#pi').files[0],add=im=>{S.posts.unshift({t,img:im||'',d:new Date().toLocaleDateString('ar-IQ'),l:[],c:[]});sv();R()};if(!t&&!f)return;f?shr(f,add):add()}
+const lk=i=>{const p=S.posts[i],id=U().id,k=p.l.indexOf(id);k<0?p.l.push(id):p.l.splice(k,1);sv();R()};
+function cm(i){const t=prompt('تعليقك:');if(t){S.posts[i].c.push({u:U().name,t});sv();R()}}
+const pd=i=>{if(confirm('حذف المنشور؟')){S.posts.splice(i,1);sv();R()}};
+/* ---------- الإعدادات ---------- */
+function set(u){const o=(k,a)=>a.map(([v,t])=>`<button class="btn ${u[k]==v?'':'b2'}" style="padding:6px 12px" onclick="st('${k}','${v}')">${t}</button>`).join(' ');
+return `<h2 class=c>⚙ الإعدادات</h2><div class=card><h3>حسابي</h3>👤 ${esc(u.name)}<br>${esc(u.login)}<br>${esc(u.path.join(' - '))}<br><br><button class="btn b2" onclick="ed()">تعديل</button></div>
+${det(u)}<button class="btn w" onclick="go('pro')">تجديد الاشتراك</button>
+<div class=card>اللغة: ${o('lang',[['ar','العربية'],['en','English']])}<br><br>الإشعارات: ${o('notif',[[1,'تشغيل'],[0,'إيقاف']])}<br><br>حجم الخط: ${o('font',[[14,'صغير'],[16,'متوسط'],[19,'كبير']])}<br><br>الوضع الليلي: ${o('night',[[1,'تشغيل'],[0,'إيقاف']])}<br><br>الصوت: ${o('snd',[[1,'تشغيل'],[0,'إيقاف']])}</div>
+<div class=card><h3>حول التطبيق</h3>LOMEK - تعلّم، تدرّب، تفوّق</div><button class="btn br w" onclick="out()">تسجيل الخروج</button><button class="btn br w" onclick="del()">حذف الحساب</button>`}
+const st=(k,v)=>{U()[k]=isNaN(v)?v:+v;sv();R()};
+function ed(){const u=U(),n=prompt('الاسم',u.name);if(n)u.name=n;const l=prompt('رقم الهاتف / البريد',u.login);if(l)u.login=l;sv();R()}
+const out=()=>{S.cur=null;ADM=0;V='login';P='home';sv();R()},del=()=>{if(confirm('حذف الحساب نهائياً؟')){S.users=S.users.filter(x=>x.id!=S.cur);out()}};
+/* ---------- المدير ---------- */
+function cur(){let ns=S.tree,nd=null;for(const i of AP){nd=ns[i];if(!nd){AP=[];return cur()}ns=nd.k}return{ns,nd}}
+const nms=()=>{let ns=S.tree;return AP.map(i=>{const x=ns[i];ns=x.k;return x.n})};
+const tOpen=i=>{AP.push(i);R()},tUp=j=>{AP=AP.slice(0,j);R()},tgl=x=>{x.on=x.on?0:1;sv();R()},tof=id=>{S.cfg.off[id]=S.cfg.off[id]?0:1;sv();R()};
+function tAdd(){const n=prompt('الاسم الجديد (مرحلة / صف / فرع / وقف / تخصص)');if(n){cur().ns.push(N(n));sv();R()}}
+function tRen(i){const x=cur().ns[i],n=prompt('الاسم الجديد',x.n);if(!n)return;const pre=[...nms(),x.n];S.users.forEach(u=>{if(pre.every((a,j)=>u.path[j]==a))u.path[pre.length-1]=n});x.n=n;sv();R()}
+function tDel(i){if(confirm('حذف؟')){cur().ns.splice(i,1);sv();R()}}
+function bAdd(){const n=prompt('اسم الكتاب');if(!n)return;const l=prompt('رابط PDF (اتركه فارغ لكتابة النص)')||'',t=l?'':prompt('نص الكتاب (افصل الصفحات بسطر فارغ)')||'';cur().nd.b.push({n,on:1,u:l,t});sv();R()}
+const bTog=i=>tgl(cur().nd.b[i]),bDel=i=>{cur().nd.b.splice(i,1);sv();R()};
+function lAdd(){const n=prompt('اسم اللغة');if(n){S.langs.push({n,on:1,w:[],r:[],tip:[],g:[]});sv();R()}}
+function lIt(i,t){const l=S.langs[i];if(t=='w'){const a=prompt('الكلمة'),b=a&&prompt('ترجمتها بالعربي');if(b)l.w.push([a,b])}else if(t=='r'){const a=prompt('عنوان النص'),b=a&&prompt('النص');if(b)l.r.push({t:a,x:b})}else{const a=prompt('النص');if(a)l[t].push(a)}sv();R()}
+function aAdd(i){const t=prompt('العنوان'),x=t&&prompt('النص');if(x){S.aw[i].items.push({t,x});sv();R()}}
+const inp=(l,v,f,t='')=>`<label>${l}</label><input ${t} value="${esc(v)}" onchange="${f};sv()">`;
+function admin(u){if(!ADM)return '<div class=card>للمدير فقط</div>';const c=S.cfg,{ns,nd}=cur();
+const pro=S.users.filter(x=>!x.guest&&pl(x)=='p').length,nor=S.users.filter(x=>!x.guest&&pl(x)=='n').length;
+return `<h2 class=c>👑 لوحة المدير</h2><div class=g3><div class=card>مشتركو PRO<br><b>${pro}</b></div><div class=card>مشتركو العادي<br><b>${nor}</b></div><div class=card>الدخل الكلي<br><b>${c.income}</b> د.ع</div></div>
+<div class=card><h3>💳 الماستر كارد (يظهر للطلاب عند الاشتراك)</h3>${c.cards.map((x,i)=>inp('بطاقة '+(i+1),x,`S.cfg.cards[${i}]=this.value`)).join('')}</div>
+<div class=card><h3>🏫 المراحل والصفوف والفروع والكتب</h3><a class=cr onclick="tUp(0)">الرئيسية</a>${nms().map((n,i)=>` ◂ <a class=cr onclick="tUp(${i+1})">${esc(n)}</a>`).join('')}
+${ns.map((x,i)=>`<div class=row><span onclick="tOpen(${i})" style="cursor:pointer;flex:1">${x.k.length?'📂':'📄'} ${esc(x.n)}</span>${tg(`tgl(cur().ns[${i}])`,x.on)}${sb(`tRen(${i})`,'✏')}${sb(`tDel(${i})`,'🗑','br')}</div>`).join('')}
+<button class="btn w" onclick="tAdd()">➕ إضافة</button>
+${nd?`<h4>📕 كتب: ${esc(nd.n)}</h4>`+nd.b.map((b,i)=>`<div class=row><span style="flex:1">${esc(b.n)}</span>${tg(`bTog(${i})`,b.on)}${sb(`bDel(${i})`,'🗑','br')}</div>`).join('')+`<button class="btn w" onclick="bAdd()">➕ إضافة كتاب</button>`:''}</div>
+<div class=card><h3>💰 الأسعار والذكاء والحدود</h3>${inp('سعر العادي (د.ع)',c.price.n,'S.cfg.price.n=+this.value','type=number')}${inp('سعر PRO (د.ع)',c.price.p,'S.cfg.price.p=+this.value','type=number')}
+${inp('أسئلة الذكاء باليوم - مجاني',c.q.f,'S.cfg.q.f=+this.value','type=number')}${inp('أسئلة الذكاء باليوم - عادي',c.q.n,'S.cfg.q.n=+this.value','type=number')}${inp('أسئلة الذكاء باليوم - PRO',c.q.p,'S.cfg.q.p=+this.value','type=number')}
+${inp('عدد الكتب المتاحة - مجاني',c.lim.f,'S.cfg.lim.f=+this.value','type=number')}${inp('عدد الكتب المتاحة - عادي',c.lim.n,'S.cfg.lim.n=+this.value','type=number')}
+<div class=row>اللغات لـ PRO فقط ${tg('S.cfg.prolang^=1;sv();R()',c.prolang)}</div>${inp('رابط الذكاء الاصطناعي (API)',c.api,'S.cfg.api=this.value.trim()')}${inp('رمز المدير',c.pin,'S.cfg.pin=this.value||"1234"')}</div>
+<div class=card><h3>👁 تشغيل / إطفاء الواجهات</h3>${[['books','كتبي'],['ai','الذكاء'],['sched','الجدول'],['langs','اللغات'],['aw','مكتبة الوعي'],['ads','الإعلانات'],['pro','PRO']].map(([id,t])=>`<div class=row><span style="flex:1">${t}</span>${tg(`tof('${id}')`,!c.off[id])}</div>`).join('')}</div>
+<div class=card><h3>🌍 اللغات</h3>${S.langs.map((l,i)=>`<div class=row><b style="flex:1">${esc(l.n)}</b>${tg(`tgl(S.langs[${i}])`,l.on)}</div><div>${sb(`lIt(${i},'w')`,'+كلمة')} ${sb(`lIt(${i},'r')`,'+نص')} ${sb(`lIt(${i},'tip')`,'+نصيحة')} ${sb(`lIt(${i},'g')`,'+قاعدة')}</div>`).join('')}<br><button class="btn w" onclick="lAdd()">➕ إضافة لغة</button></div>
+<div class=card><h3>🧠 مكتبة الوعي</h3>${S.aw.map((x,i)=>`<div class=row><span style="flex:1">${esc(x.n)}</span>${sb(`aAdd(${i})`,'➕ إضافة محتوى')}</div>`).join('')}</div>
+<p class=c>المنشورات: من صفحة الإعلانات (تظهر لك نموذج النشر).</p>`}
+/* ---------- التنقل والعرض ---------- */
+const NV=[['home','الرئيسية'],['books','كتبي'],['ai','الذكاء'],['sched','الجدول'],['langs','اللغات'],['aw','مكتبة الوعي'],['ads','الإعلانات'],['admin','المدير'],['set','الإعدادات'],['pro','PRO']];
+const nav=()=>`<nav>${NV.filter(x=>!S.cfg.off[x[0]]).map(x=>`<a class="${P==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</a>`).join('')}</nav>`;
+const go=p=>{if(p=='admin'&&!ADM&&!adm())return;P=p;R();scrollTo(0,0)};
+const PG={home:u=>hdr(u)+books(u)+sched(u),books:u=>hdr(u)+books(u),ai,sched:u=>sched(u),langs,aw,ads,admin,set,pro:u=>plans(0)};
+function R(){const u=U();document.body.classList.toggle('nt',!!(u&&u.night));if(S.cfg.off[P])P='home';
+$('#app').style.fontSize=(u?u.font:16)+'px';
+$('#app').innerHTML=V=='reg'?reg():!u||V=='login'?login():V=='plan'?plans(1):PG[P](u)+nav();if(V=='reg')casc()}
+R();
 </script></body></html>
