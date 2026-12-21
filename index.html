@@ -6,54 +6,49 @@
 <title>LOMEK</title>
 <style>
 *{box-sizing:border-box;font-family:Segoe UI,sans-serif}
-body{margin:0;background:#0A1A33;color:#fff}
+body{margin:0;background:#0A1A33;color:#fff;background-image:radial-gradient(circle at 20% 10%,rgba(255,215,0,.25),transparent 40%),radial-gradient(circle at 90% 90%,rgba(0,119,255,.3),transparent 40%)}
 .app{max-width:520px;margin:auto;padding:12px 12px 110px}
-.card{background:linear-gradient(160deg,#0B4CC8,#071F4A);border:2px solid #FFD700;border-radius:18px;padding:16px;margin:12px 0}
+.logo{text-align:center;cursor:pointer}.logo h1{color:#FFD700;font-size:38px;margin:8px 0;text-shadow:0 0 22px #FFD700}
+.card{background:linear-gradient(160deg,#0B4CC8,#071F4A);border:2px solid #FFD700;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 0 25px rgba(255,215,0,.35)}
 input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;margin:6px 0;font-size:15px}
 button{cursor:pointer}
-.btn{width:100%;padding:14px;border:none;border-radius:14px;background:#FFD700;font-weight:900;font-size:17px;margin:7px 0}
-.btn2{width:100%;padding:12px;border-radius:14px;background:#fff;color:#111;border:2px solid #FFD700;font-weight:800;margin:6px 0}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#FFD700,#FFAA00);font-weight:900;font-size:17px;margin:7px 0;box-shadow:0 0 18px #FFD700;color:#111}
+.btn2{width:100%;padding:11px;border-radius:14px;background:#fff;color:#111;border:2px solid #FFD700;font-weight:800;margin:6px 0}
+.btnS{padding:7px 12px;border-radius:10px;border:1px solid #FFD700;background:#fff;font-weight:800;margin:2px}
 .page{display:none}.page.active{display:block}
-.logo{text-align:center}.logo h1{color:#FFD700;font-size:36px;margin:8px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#071F4A;border-top:2px solid #FFD700;display:flex;justify-content:space-around;padding:6px 0;z-index:100}
-.nav button{background:none;border:none;color:#fff;font-size:11px;padding:6px}
-.nav button.on{color:#FFD700;font-weight:900}
-.msg{padding:9px;border-radius:12px;margin:6px 0;font-size:14px;max-width:85%}
-.me{background:#FFD700;color:#111;margin-left:auto}
-.ai{background:#fff;color:#111}
+.nav button{background:none;border:none;color:#fff;font-size:11px;padding:6px}.nav button.on{color:#FFD700;font-weight:900}
+.msg{padding:9px;border-radius:12px;margin:6px 0;font-size:14px;max-width:85%}.me{background:#FFD700;color:#111;margin-left:auto}.ai{background:#fff;color:#111}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #FFD700;padding:4px;text-align:center}td input{padding:4px;margin:0}
+.box{border:2px solid #FFD700;border-radius:14px;padding:10px;margin:8px 0;background:#02102A}
+.gradeRow{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px;border-bottom:1px solid #FFD700}
 </style>
 </head>
 <body>
 <div class="app">
 
 <div id="p-login" class="page active">
-<div class="logo"><h1>📘 LOMEK</h1><p>تعلم • تدرب • تفوق</p></div>
+<div class="logo" onclick="logoTap()"><h1>📘 LOMEK</h1><p style="color:#CDE8FF">تعلم • تدرب • تفوق - اضغط 3 مرات للادارة</p></div>
 <div class="card"><h2>مرحباً بك في LOMEK</h2>
 <input id="liUser" placeholder="رقم الهاتف أو البريد الإلكتروني">
 <input id="liPass" type="password" placeholder="كلمة المرور">
 <button type="button" class="btn" onclick="goHome()">دخول ✨</button>
 <button type="button" class="btn2" onclick="goHome()">دخول كضيف</button>
-<p style="text-align:center">ليس لديك حساب؟ <b style="color:#FFD700" onclick="go('p-register')">إنشاء حساب جديد</b></p>
-</div>
-<div class="card" style="text-align:center"><h3>👑 الإدارة</h3><button type="button" class="btn2" onclick="go('p-adminlogin')">دخول الإدارة</button></div>
+<p style="text-align:center">ليس لديك حساب؟ <b style="color:#FFD700" onclick="go('p-register')">إنشاء حساب جديد</b></p></div>
 </div>
 
 <div id="p-register" class="page">
-<div class="logo"><h1>LOMEK</h1><p>إنشاء حساب جديد</p></div>
+<div class="logo" onclick="logoTap()"><h1>LOMEK</h1><p>إنشاء حساب جديد</p></div>
 <div class="card">
 <input id="rName" placeholder="اسم الطالب">
 <input id="rPhone" placeholder="رقم الهاتف أو البريد">
 <input id="rPass" type="password" placeholder="كلمة السر">
-<select id="rStage" onchange="onStage()">
-<option value="">اختر المرحلة</option><option>الابتدائية</option><option>المتوسطة</option><option>الإعدادية</option><option>الجامعة</option>
-</select>
+<select id="rStage" onchange="onStage()"><option value="">اختر المرحلة</option><option>الابتدائية</option><option>المتوسطة</option><option>الإعدادية</option><option>الجامعة</option></select>
 <select id="rGrade"><option>اختر الصف</option></select>
 <select id="rBranch" style="display:none"><option>اختر الفرع</option></select>
 <select id="rWaqf" style="display:none"><option>وقف سني</option><option>وقف شيعي</option></select>
 <button type="button" class="btn" onclick="go('p-plan')">إنشاء الحساب ✨</button>
-<button type="button" class="btn2" onclick="go('p-login')">رجوع</button>
-</div>
+<button type="button" class="btn2" onclick="go('p-login')">رجوع</button></div>
 </div>
 
 <div id="p-plan" class="page">
@@ -64,18 +59,16 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #FFD700;padding
 </div>
 
 <div id="p-home" class="page">
-<h2 id="hName">مرحباً احمد محمد</h2><p id="hStage">الرابع الاعدادي - الاسلامي - وقف سني</p><p>اشتراكك: <b id="hPlan">عادي</b> • تقدمك 68%</p>
-<div class="card" onclick="go('p-books')"><h3>📚 الكتب PDF</h3><p>بس كتبك انت - اضغط هنا</p><p>الرياضيات • الانكليزية • العلوم • الفقه</p><button type="button" class="btn" onclick="event.stopPropagation();go('p-books')">افتح كتبي</button></div>
+<h2 id="hName">مرحباً احمد محمد</h2><p>الرابع الاعدادي - الاسلامي - وقف سني • اشتراكك: <b id="hPlan">عادي</b> • تقدمك 68%</p>
+<div class="card" onclick="go('p-books')"><h3>📚 الكتب PDF</h3><p>بس كتبك انت - اضغط هنا - الطالب يقرأ فقط</p><p>الرياضيات • الانكليزية • العلوم • الفقه</p><button type="button" class="btn" onclick="event.stopPropagation();go('p-books')">افتح كتبي</button></div>
 <div class="card" onclick="go('p-sched')"><h3>📅 الجدول الأسبوعي</h3><p>السبت - الخميس • 6 حصص • انت تترسه</p><button type="button" class="btn" onclick="event.stopPropagation();go('p-sched')">عدّل جدولي</button></div>
 <div class="card" onclick="go('p-ai')"><h3>🤖 لوميك الذكي</h3><button type="button" class="btn2" onclick="event.stopPropagation();go('p-ai')">افتح الذكاء</button></div>
 <div class="card" onclick="go('p-lang')"><h3>🌍 تعلم اللغات</h3><button type="button" class="btn2" onclick="event.stopPropagation();go('p-lang')">افتح اللغات</button></div>
 <div class="card" onclick="go('p-aware')"><h3>💡 مكتبة الوعي</h3><button type="button" class="btn2" onclick="event.stopPropagation();go('p-aware')">افتح المكتبة</button></div>
 </div>
 
-<div id="p-books" class="page">
-<h2>📚 كتبي</h2><div id="bookBox"></div>
-<div class="card"><h3>📖 القارئ</h3><p id="reader">اختر كتاب حتى ينفتح هنا</p><p id="pg">صفحة 1 من 48</p><button type="button" class="btn2" onclick="chgPg(-1)">السابق</button><button type="button" class="btn2" onclick="chgPg(1)">التالي</button></div>
-</div>
+<div id="p-books" class="page"><h2>📚 كتبي - قراءة فقط</h2><p>الطالب يقرأ فقط، ما يقدر يضيف ولا يحذف</p><div id="bookBox"></div>
+<div class="card"><h3>📖 القارئ</h3><p id="reader">اختر كتاب حتى ينفتح هنا</p><p id="pg">صفحة 1 من 48</p><button type="button" class="btn2" onclick="chgPg(-1)">السابق</button><button type="button" class="btn2" onclick="chgPg(1)">التالي</button></div></div>
 
 <div id="p-sched" class="page"><h2>📅 الجدول الأسبوعي</h2><div class="card"><table id="sched"></table><button type="button" class="btn" onclick="alert('تم حفظ جدولك ✅')">حفظ الجدول</button></div></div>
 
@@ -85,73 +78,63 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #FFD700;padding
 <div id="chat" class="card"><div class="msg ai">اهلا، انا لوميك، اسألني اي شي من المنهج، او ارسل صورة وانا احلها</div></div>
 <input id="aiIn" placeholder="اكتب سؤالك هنا...">
 <button type="button" class="btn" onclick="sendAI()">ارسال ✨</button>
-<button type="button" class="btn2" onclick="alert('اختر صورة من جهازك، والذكاء راح يحلها لك')">📷 ارسل صورة للذكاء</button>
-<button type="button" class="btn2" onclick="quickQ()">اشرح درس الكسور</button>
+<button type="button" class="btn2" onclick="alert('اختر صورة، والذكاء راح يحلها')">📷 ارسل صورة للذكاء</button>
 <p id="aiCount">اسئلتك اليوم: 0</p>
 </div>
 
 <div id="p-lang" class="page">
 <h2>🌍 تعلم اللغات</h2><p>اختار اللغة اللي تريد تتعلمها</p>
-<button type="button" class="btn2" onclick="setLang('الانكليزية')">الانكليزية</button>
-<button type="button" class="btn2" onclick="setLang('التركية')">التركية</button>
-<button type="button" class="btn2" onclick="setLang('الفرنسية')">الفرنسية</button>
+<button type="button" class="btn2" onclick="setLang('الانكليزية')">الانكليزية</button><button type="button" class="btn2" onclick="setLang('التركية')">التركية</button><button type="button" class="btn2" onclick="setLang('الفرنسية')">الفرنسية</button>
 <p id="langNow">اللغة: الانكليزية</p>
 <div class="card"><h3>📖 كتاب الكلمات</h3><p id="words">Apple - تفاحة • Book - كتاب • School - مدرسة</p></div>
-<div class="card"><h3>📚 القراءة</h3><p>I love my school - انا احب مدرستي</p></div>
+<div class="card"><h3>📚 القراءة</h3><p>I love my school</p></div>
 <div class="card"><h3>💡 نصيحة اليوم</h3><p>احفظ الكلمة بجملة مو وحدها</p></div>
-<div class="card"><h3>🏆 الانجاز اليومي</h3><p>10 كلمات + قاعدة للمبتدئ • 20 كلمة + قاعدة للمتقدم</p></div>
+<div class="card"><h3>🏆 الانجاز اليومي</h3><p>10 كلمات + قاعدة للمبتدئ • 20 + قاعدة للمتقدم</p></div>
 </div>
 
 <div id="p-aware" class="page">
 <h2>💡 مكتبة الوعي - نور عقلك</h2>
-<div class="card"><h3>🏆 قصص نجاح</h3><button type="button" class="btn2" onclick="alert('قصة نجاح: طالب كان يرسب وصار الاول')">اقرأ الآن</button></div>
+<div class="card"><h3>🏆 قصص نجاح</h3><button type="button" class="btn2" onclick="alert('قصة نجاح كاملة')">اقرأ الآن</button></div>
 <div class="card"><h3>⏰ تنظيم الوقت</h3><button type="button" class="btn2" onclick="alert('ادرس 25 دقيقة وارتاح 5')">اقرأ الآن</button></div>
 <div class="card"><h3>🌱 تطوير الذات</h3><button type="button" class="btn2" onclick="alert('طور نفسك يوم بعد يوم')">اقرأ الآن</button></div>
-<div class="card"><h3>👑 الثقة بالنفس</h3><button type="button" class="btn2" onclick="alert('كن واثقا بنفسك، انت تقدر')">اقرأ الآن</button></div>
+<div class="card"><h3>👑 الثقة بالنفس</h3><button type="button" class="btn2" onclick="alert('كن واثقا بنفسك')">اقرأ الآن</button></div>
 <div class="card"><h3>☀️ التفكير الإيجابي</h3><button type="button" class="btn2" onclick="alert('فكر بإيجابية')">اقرأ الآن</button></div>
 </div>
 
-<div id="p-ads" class="page">
-<h2>📢 الاعلانات</h2>
-<div class="card"><h3>منشور من المدير</h3><p>تم اضافة كتب جديدة للرابع الاعدادي - وقف سني ❤️</p>
-<button type="button" class="btn2" onclick="alert('تم الاعجاب ❤️')">❤️ اعجاب</button>
-<button type="button" class="btn2" onclick="var c=prompt('اكتب تعليقك');if(c)alert('تم نشر تعليقك: '+c)">💬 تعليق - الطالب يعلق فقط</button></div>
-</div>
+<div id="p-ads" class="page"><h2>📢 الاعلانات</h2><div class="card"><h3>منشور من المدير</h3><p>تم اضافة كتب جديدة ❤️</p><button type="button" class="btn2" onclick="alert('تم الاعجاب ❤️')">❤️ اعجاب</button><button type="button" class="btn2" onclick="var c=prompt('اكتب تعليقك');if(c)alert('تم نشر تعليقك: '+c)">💬 تعليق - الطالب يعلق فقط</button></div></div>
 
 <div id="p-settings" class="page">
 <h2>⚙️ اعدادات الطالب</h2>
-<div class="card"><h3 id="sName">احمد محمد</h3><p>0770 123 4567</p><p>الرابع الاعدادي - الاسلامي - وقف سني</p></div>
+<div class="card"><h3 id="sName">احمد محمد</h3><p>0770 123 4567 • الرابع الاعدادي - الاسلامي - وقف سني</p></div>
 <div class="card"><h3>اشتراكك: <span id="sPlan">عادي</span></h3><p>باقي <b>12 يوم</b> ويخلص • ينتهي 2027-01-15</p><button type="button" class="btn" onclick="go('p-sub')">تجديد الاشتراك</button></div>
-<div class="card"><p>اللغة: العربية</p><p>الاشعارات: تشغيل</p><p>حجم الخط: متوسط</p><p>الوضع الليلي: تشغيل</p></div>
+<div class="card"><p>اللغة: العربية • الاشعارات: تشغيل • حجم الخط: متوسط • الوضع الليلي: تشغيل</p></div>
 <button type="button" class="btn2" style="background:#ff2d2d;color:#fff" onclick="go('p-login')">تسجيل الخروج</button>
 </div>
 
 <div id="p-sub" class="page">
 <h2>⭐ الاشتراك</h2><p>اشتراكك الحالي: <b id="subNow">عادي</b></p>
-<div class="card"><h3>العادي - 5000 د.ع / 30 يوم</h3><p>3 كتب • 5 اسئلة باليوم • مع اعلانات</p><button type="button" class="btn2" onclick="pickPlan('عادي')">اختر العادي</button></div>
-<div class="card"><h3>⭐ PRO - 10000 د.ع / 30 يوم</h3><p>كل الكتب • 50 سؤال • بدون اعلانات • شهادات • لغات</p><button type="button" class="btn" onclick="pickPlan('PRO')">اشترك بـ PRO</button><p>7 ايام مجانا - الغي اي وقت</p></div>
-<div class="card"><h3>تفاصيل اشتراكك</h3><p>النوع: <span id="dType">عادي</span> • البدء: 01/12/2026 • الانتهاء: 01/01/2027 • المتبقي: 12 يوم</p></div>
+<div class="card"><h3>العادي - 5000 د.ع / 30 يوم</h3><button type="button" class="btn2" onclick="pickPlan('عادي')">اختر العادي</button></div>
+<div class="card"><h3>⭐ PRO - 10000 د.ع / 30 يوم</h3><button type="button" class="btn" onclick="pickPlan('PRO')">اشترك بـ PRO</button><p>7 ايام مجانا</p></div>
+<div class="card"><p>النوع: <span id="dType">عادي</span> • البدء: 01/12/2026 • الانتهاء: 01/01/2027 • المتبقي: 12 يوم</p></div>
 </div>
 
 <div id="p-adminlogin" class="page">
-<div class="card"><h2>👑 دخول الإدارة</h2><input id="aCode" type="password" placeholder="رمز المدير - 1234"><button type="button" class="btn" onclick="adminGo()">دخول الادارة</button><button type="button" class="btn2" onclick="go('p-login')">رجوع</button></div>
+<div class="card"><h2>👑 دخول الإدارة - سري</h2><input id="aCode" type="password" placeholder="رمز المدير - 1234"><button type="button" class="btn" onclick="adminGo()">دخول الادارة</button><button type="button" class="btn2" onclick="go('p-login')">رجوع</button></div>
 </div>
 
 <div id="p-admin" class="page">
-<h2>👑 المدير</h2>
-<div class="card"><p>مشتركين PRO: 18 • عادي: 110 • الدخل: 280,000 د.ع</p></div>
-<div class="card"><h3>💳 الماستر كارت</h3><input placeholder="رقم الماستر 1"><input placeholder="رقم الماستر 2"><input placeholder="رقم الماستر 3"><button type="button" class="btn2" onclick="alert('تم حفظ الماستر ✅')">حفظ الماستر</button></div>
+<h2>👑 المدير - التحكم الكامل</h2>
+<div class="card"><p>PRO: 18 • عادي: 110 • الدخل: 280,000 د.ع • طلاب: 128</p></div>
+<div class="card"><h3>💳 الماستر كارت - 3 بطاقات</h3><input placeholder="ماستر 1"><input placeholder="ماستر 2"><input placeholder="ماستر 3"><button type="button" class="btn2" onclick="alert('تم حفظ الماستر ✅')">حفظ</button></div>
 <div class="card"><h3>💰 سعر الاشتراك - انا احدده</h3><p>العادي 5000 • البرو 10000 • اسئلة العادي 5 • البرو 50</p><button type="button" class="btn2" onclick="alert('تم حفظ الاسعار ✅')">حفظ الاسعار</button></div>
-<div class="card"><h3>📚 المراحل - ON / OFF + اضافة كتاب</h3>
-<p>الابتدائية <button type="button" class="btn2" onclick="tog(this)">ON ✅</button> <button type="button" class="btn2" onclick="addBook('الابتدائية')">+ اضف كتاب</button></p>
-<p>المتوسطة <button type="button" class="btn2" onclick="tog(this)">ON ✅</button> <button type="button" class="btn2" onclick="addBook('المتوسطة')">+ اضف كتاب</button></p>
-<p>الإعدادية <button type="button" class="btn2" onclick="tog(this)">ON ✅</button> <button type="button" class="btn2" onclick="addBook('الإعدادية')">+ اضف كتاب</button></p>
-<p>الجامعة <button type="button" class="btn2" onclick="tog(this)">ON ✅</button> <button type="button" class="btn2" onclick="addBook('الجامعة')">+ اضف كتاب</button></p>
-<p>مثال: الاعدادية > الرابع > الاسلامي > الوقف السني > كتبه - كل فرع له ON/OFF</p>
-</div>
-<div class="card"><h3>➕ اضف فرع جديد</h3><input id="nb" placeholder="اسم فرع جديد - مثال مهني"><button type="button" class="btn" onclick="alert('تم اضافة فرع: '+document.getElementById('nb').value)">اضف فرع</button></div>
-<div class="card"><h3>🌍 اضف لغة</h3><input placeholder="لغة جديدة"><button type="button" class="btn2" onclick="alert('تم اضافة لغة ✅')">اضف لغة</button></div>
-<div class="card"><h3>📢 انشر منشور</h3><input placeholder="اكتب منشور"><button type="button" class="btn" onclick="alert('تم النشر للطلاب ✅')">نشر</button></div>
+
+<div class="card"><h3>📚 الابتدائية - 6 صفوف</h3><div id="admPrim"></div></div>
+<div class="card"><h3>📚 المتوسطة</h3><b>العامة - 3 صفوف</b><div id="admMidGen"></div><b>الاسلامية - وقف سني - 3 صفوف</b><div id="admMidSun"></div><b>الاسلامية - وقف شيعي - 3 صفوف</b><div id="admMidShia"></div></div>
+<div class="card"><h3>📚 الاعدادية - 4 فروع</h3><b>العلمي - 3 صفوف</b><div id="admPrepSci"></div><b>الادبي - 3 صفوف</b><div id="admPrepLit"></div><b>التمريض - 3 صفوف</b><div id="admPrepNur"></div><b>الاسلامي - وقف سني - 3 صفوف</b><div id="admPrepSun"></div><b>الاسلامي - وقف شيعي - 3 صفوف</b><div id="admPrepShia"></div></div>
+<div class="card"><h3>🎓 الجامعة - 20 قسم - انت تسميهن</h3><p>كل قسم 4 مراحل: اولى، ثانية، ثالثة، رابعة</p><div id="admUni"></div><input id="uniName" placeholder="اسم قسم جديد - مثال الطب"><button type="button" class="btn" onclick="addUni()">+ اضف قسم جامعي</button></div>
+
+<div class="card"><h3>🌍 اللغات - المدير يضيف</h3><input placeholder="لغة جديدة"><button type="button" class="btn2" onclick="alert('تم اضافة لغة ✅')">اضف لغة</button></div>
+<div class="card"><h3>📢 انشر منشور</h3><input placeholder="اكتب منشور"><button type="button" class="btn" onclick="alert('تم النشر ✅')">نشر</button></div>
 <div class="card"><h3>🔐 تغيير رمز المدير</h3><input id="nc" placeholder="رمز جديد"><button type="button" class="btn2" onclick="changeCode()">تغيير الرمز</button></div>
 <button type="button" class="btn2" onclick="go('p-login')">خروج من الادارة</button>
 </div>
@@ -165,53 +148,43 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #FFD700;padding
 <button type="button" onclick="go('p-lang')">🌍<br>اللغات</button>
 <button type="button" onclick="go('p-aware')">💡<br>الوعي</button>
 <button type="button" onclick="go('p-ads')">📢<br>اعلانات</button>
-<button type="button" onclick="go('p-adminlogin')">👑<br>المدير</button>
 <button type="button" onclick="go('p-settings')">⚙️<br>اعدادات</button>
 <button type="button" onclick="go('p-sub')">⭐<br>PRO</button>
 </div>
 
 <script>
 var books=["الرياضيات - 120 صفحة","الانكليزية - 92 صفحة","العلوم - 86 صفحة","الفقه - 64 صفحة"];
-var pg=1, aiQ=0, adminPass="1234";
-function go(id){
-  var all=document.querySelectorAll(".page");
-  for(var i=0;i<all.length;i++){all[i].classList.remove("active");}
-  document.getElementById(id).classList.add("active");
-  var nav=document.getElementById("navBar");
-  if(id==="p-login"||id==="p-register"||id==="p-plan"||id==="p-adminlogin"){nav.style.display="none";}
-  else{nav.style.display="flex";}
-  window.scrollTo(0,0);
-  if(id==="p-books") renderBooks();
-  if(id==="p-sched") renderSched();
+var pg=1, aiQ=0, adminPass="1234", taps=0, uniCount=20;
+function go(id){var all=document.querySelectorAll(".page");for(var i=0;i<all.length;i++)all[i].classList.remove("active");document.getElementById(id).classList.add("active");var nav=document.getElementById("navBar");if(id==="p-login"||id==="p-register"||id==="p-plan"||id==="p-adminlogin"||id==="p-admin")nav.style.display="none";else nav.style.display="flex";window.scrollTo(0,0);if(id==="p-books")renderBooks();if(id==="p-sched")renderSched();if(id==="p-admin")renderAdmin();}
+function logoTap(){taps++;if(taps>=3){taps=0;go("p-adminlogin");}setTimeout(function(){taps=0},1500);}
+function goHome(){var n=document.getElementById("liUser").value;if(n){document.getElementById("hName").innerText="مرحباً "+n;document.getElementById("sName").innerText=n;}go("p-home");}
+function pickPlan(p){document.getElementById("hPlan").innerText=p;document.getElementById("sPlan").innerText=p;document.getElementById("subNow").innerText=p;document.getElementById("dType").innerText=p;alert("تم اختيار: "+p+" ✅");go("p-home");}
+function onStage(){var s=document.getElementById("rStage").value;var g=document.getElementById("rGrade"),b=document.getElementById("rBranch"),w=document.getElementById("rWaqf");g.innerHTML="";var arr=[];if(s==="الابتدائية")arr=["الاول الابتدائي","الثاني","الثالث","الرابع","الخامس","السادس"];if(s==="المتوسطة")arr=["الاول المتوسط","الثاني المتوسط","الثالث المتوسط"];if(s==="الإعدادية")arr=["الرابع الاعدادي","الخامس الاعدادي","السادس الاعدادي"];if(s==="الجامعة")arr=["المرحلة الاولى","الثانية","الثالثة","الرابعة"];for(var i=0;i<arr.length;i++){var o=document.createElement("option");o.text=arr[i];g.appendChild(o);}if(s==="المتوسطة"){b.style.display="block";b.innerHTML="<option>العامة</option><option>الإسلامية</option>";b.onchange=function(){w.style.display=(b.value==="الإسلامية")?"block":"none";};}else if(s==="الإعدادية"){b.style.display="block";b.innerHTML="<option>العلمي</option><option>الأدبي</option><option>الإسلامي</option><option>التمريض</option>";b.onchange=function(){w.style.display=(b.value==="الإسلامي")?"block":"none";};}else if(s==="الجامعة"){b.style.display="block";b.innerHTML="<option>الطب</option><option>الهندسة</option><option>القانون</option><option>التربية</option>";w.style.display="none";}else{b.style.display="none";w.style.display="none";}}
+function renderBooks(){var h="";for(var i=0;i<books.length;i++){h+='<div class="card"><b>'+books[i]+'</b><br><button type="button" class="btn2" onclick="openBook(\''+books[i]+'\')">افتح الكتاب - قراءة فقط</button></div>';}document.getElementById("bookBox").innerHTML=h;}
+function openBook(b){document.getElementById("reader").innerText="انت تقرأ: "+b+" - درس كامل من المنهج";}
+function chgPg(d){pg=pg+d;if(pg<1)pg=1;document.getElementById("pg").innerText="صفحة "+pg+" من 48";}
+function renderSched(){var days=["السبت","الاحد","الاثنين","الثلاثاء","الاربعاء","الخميس"];var h="<tr><th>الحصة</th>";for(var j=0;j<days.length;j++)h+="<th>"+days[j]+"</th>";h+="</tr>";for(var i=1;i<=6;i++){h+="<tr><td>"+i+"</td>";for(var k=0;k<6;k++)h+="<td><input placeholder='مادة'></td>";h+="</tr>";}document.getElementById("sched").innerHTML=h;}
+function sendAI(){var v=document.getElementById("aiIn").value;if(!v)return;aiQ++;var c=document.getElementById("chat");c.innerHTML+='<div class="msg me">'+v+'</div><div class="msg ai">جواب من المنهج: '+v+' - شرح واضح، مثال من الكتاب.</div>';document.getElementById("aiIn").value="";document.getElementById("aiCount").innerText="اسئلتك اليوم: "+aiQ;}
+function setLang(l){document.getElementById("langNow").innerText="اللغة: "+l;if(l==="التركية"){document.getElementById("words").innerText="Kitap - كتاب • Okul - مدرسة • Elma - تفاحة";}else{document.getElementById("words").innerText="Apple - تفاحة • Book - كتاب • School - مدرسة";}}
+function adminGo(){var c=document.getElementById("aCode").value;if(c===adminPass){go("p-admin");}else{alert("الرمز غلط - الافتراضي 1234");}}
+function changeCode(){var n=document.getElementById("nc").value;if(n){adminPass=n;alert("تم تغيير الرمز الى: "+n);}}
+function tog(btn){if(btn.innerText.indexOf("ON")>=0){btn.innerText="OFF ❌";}else{btn.innerText="ON ✅";}}
+function addBookAdmin(label){var b=prompt("اكتب اسم الكتاب الجديد لـ "+label);if(b){books.push(b+" - "+label);alert("تم اضافة كتاب "+b+" لـ "+label+" وطلع عند الطلاب فورا ✅");}}
+function gradeRows(prefix,names){var h="";for(var i=0;i<names.length;i++){h+='<div class="gradeRow"><b>'+names[i]+'</b><span><button type="button" class="btnS" onclick="tog(this)">ON ✅</button><button type="button" class="btnS" onclick="addBookAdmin(\''+prefix+' - '+names[i]+'\')">+ زائد اضف كتاب</button></span></div>';}return h;}
+function renderAdmin(){
+document.getElementById("admPrim").innerHTML=gradeRows("الابتدائية",["الاول","الثاني","الثالث","الرابع","الخامس","السادس"]);
+document.getElementById("admMidGen").innerHTML=gradeRows("المتوسطة العامة",["الاول","الثاني","الثالث"]);
+document.getElementById("admMidSun").innerHTML=gradeRows("المتوسطة الاسلامية وقف سني",["الاول","الثاني","الثالث"]);
+document.getElementById("admMidShia").innerHTML=gradeRows("المتوسطة الاسلامية وقف شيعي",["الاول","الثاني","الثالث"]);
+document.getElementById("admPrepSci").innerHTML=gradeRows("الاعدادية العلمي",["الرابع","الخامس","السادس"]);
+document.getElementById("admPrepLit").innerHTML=gradeRows("الاعدادية الادبي",["الرابع","الخامس","السادس"]);
+document.getElementById("admPrepNur").innerHTML=gradeRows("الاعدادية التمريض",["الرابع","الخامس","السادس"]);
+document.getElementById("admPrepSun").innerHTML=gradeRows("الاعدادية الاسلامي وقف سني",["الرابع","الخامس","السادس"]);
+document.getElementById("admPrepShia").innerHTML=gradeRows("الاعدادية الاسلامي وقف شيعي",["الرابع","الخامس","السادس"]);
+var u="";for(var i=1;i<=uniCount;i++){u+='<div class="box"><b>قسم '+i+' - انت تسميه</b><br><input placeholder="اسم القسم '+i+' - مثال الطب">'+gradeRows("الجامعة قسم "+i,["المرحلة الاولى","الثانية","الثالثة","الرابعة"])+'</div>';}
+document.getElementById("admUni").innerHTML=u;
 }
-function goHome(){ var n=document.getElementById("liUser").value; if(n){document.getElementById("hName").innerText="مرحباً "+n; document.getElementById("sName").innerText=n;} go("p-home"); }
-function pickPlan(p){ document.getElementById("hPlan").innerText=p; document.getElementById("sPlan").innerText=p; document.getElementById("subNow").innerText=p; document.getElementById("dType").innerText=p; alert("تم اختيار: "+p+" ✅"); go("p-home"); }
-function onStage(){
-  var s=document.getElementById("rStage").value;
-  var g=document.getElementById("rGrade"), b=document.getElementById("rBranch"), w=document.getElementById("rWaqf");
-  g.innerHTML=""; var arr=[];
-  if(s==="الابتدائية") arr=["الاول الابتدائي","الثاني","الثالث","الرابع","الخامس","السادس"];
-  if(s==="المتوسطة") arr=["الاول المتوسط","الثاني المتوسط","الثالث المتوسط"];
-  if(s==="الإعدادية") arr=["الرابع الاعدادي","الخامس الاعدادي","السادس الاعدادي"];
-  if(s==="الجامعة") arr=["المرحلة الاولى","الثانية","الثالثة","الرابعة"];
-  for(var i=0;i<arr.length;i++){var o=document.createElement("option");o.text=arr[i];g.appendChild(o);}
-  if(s==="المتوسطة"){b.style.display="block";b.innerHTML="<option>العامة</option><option>الإسلامية</option>";b.onchange=function(){w.style.display=(b.value==="الإسلامية")?"block":"none";};}
-  else if(s==="الإعدادية"){b.style.display="block";b.innerHTML="<option>العلمي</option><option>الأدبي</option><option>الإسلامي</option><option>التمريض</option><option>المهني</option>";b.onchange=function(){w.style.display=(b.value==="الإسلامي")?"block":"none";};}
-  else if(s==="الجامعة"){b.style.display="block";b.innerHTML="<option>الطب</option><option>الهندسة</option><option>القانون</option><option>التربية</option>";w.style.display="none";}
-  else{b.style.display="none";w.style.display="none";}
-}
-function renderBooks(){ var h=""; for(var i=0;i<books.length;i++){h+='<div class="card"><b>'+books[i]+'</b><br><button type="button" class="btn2" onclick="openBook(\''+books[i]+'\')">افتح الكتاب</button></div>';} h+='<input id="newB" placeholder="اسم كتاب جديد"><button type="button" class="btn" onclick="addBook2()">+ اضف كتاب</button>'; document.getElementById("bookBox").innerHTML=h; }
-function addBook2(){ var v=document.getElementById("newB").value; if(v){books.push(v);renderBooks();} }
-function openBook(b){ document.getElementById("reader").innerText="انت تقرأ: "+b+" - درس كامل من المنهج"; }
-function chgPg(d){ pg=pg+d; if(pg<1)pg=1; document.getElementById("pg").innerText="صفحة "+pg+" من 48"; }
-function renderSched(){ var days=["السبت","الاحد","الاثنين","الثلاثاء","الاربعاء","الخميس"]; var h="<tr><th>الحصة</th>"; for(var j=0;j<days.length;j++)h+="<th>"+days[j]+"</th>"; h+="</tr>"; for(var i=1;i<=6;i++){h+="<tr><td>"+i+"</td>"; for(var k=0;k<6;k++)h+="<td><input placeholder='مادة'></td>"; h+="</tr>";} document.getElementById("sched").innerHTML=h; }
-function sendAI(){ var v=document.getElementById("aiIn").value; if(!v)return; aiQ++; var c=document.getElementById("chat"); c.innerHTML+='<div class="msg me">'+v+'</div><div class="msg ai">جواب من المنهج: '+v+' - شرح واضح، مثال من الكتاب، خطوة بخطوة.</div>'; document.getElementById("aiIn").value=""; document.getElementById("aiCount").innerText="اسئلتك اليوم: "+aiQ; }
-function quickQ(){ document.getElementById("aiIn").value="اشرح درس الكسور"; sendAI(); }
-function setLang(l){ document.getElementById("langNow").innerText="اللغة: "+l; if(l==="التركية"){document.getElementById("words").innerText="Kitap - كتاب • Okul - مدرسة • Elma - تفاحة";} else {document.getElementById("words").innerText="Apple - تفاحة • Book - كتاب • School - مدرسة";} }
-function adminGo(){ var c=document.getElementById("aCode").value; if(c===adminPass){go("p-admin");}else{alert("الرمز غلط - الافتراضي 1234");} }
-function changeCode(){ var n=document.getElementById("nc").value; if(n){adminPass=n;alert("تم تغيير الرمز الى: "+n);} }
-function tog(btn){ if(btn.innerText.indexOf("ON")>=0){btn.innerText="OFF ❌";}else{btn.innerText="ON ✅";} }
-function addBook(s){ var b=prompt("اكتب اسم الكتاب الجديد لـ "+s); if(b){books.push(b+" - "+s); alert("تم اضافة كتاب "+b+" لـ "+s+" وطلع عند الطلاب فورا ✅");} }
+function addUni(){var n=document.getElementById("uniName").value||"قسم جديد";uniCount++;renderAdmin();alert("تم اضافة قسم جامعي: "+n);}
 </script>
 </body>
 </html>
