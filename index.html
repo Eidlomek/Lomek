@@ -4,1162 +4,509 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>LOMEK 2027 | تعلم • تدرب • تفوق</title>
-  <!-- اللوجو الخارجي الرسمي للتطبيق (ضع ملف 7229.jpg باسم lomek-logo.jpg بجانب index.html) -->
   <link rel="icon" type="image/jpeg" href="./lomek-logo.jpg" />
   <link rel="apple-touch-icon" href="./lomek-logo.jpg" />
   <style>
     :root {
-      --bg-navy: #0A1A33;
-      --bg-navy-deep: #061021;
-      --card-grad: linear-gradient(155deg, rgba(16, 62, 145, 0.85) 0%, rgba(7, 29, 68, 0.92) 100%);
-      --gold-main: #E6C253;
-      --gold-glass: linear-gradient(135deg, rgba(255, 245, 190, 0.92) 0%, rgba(230, 194, 83, 0.88) 50%, rgba(196, 150, 40, 0.9) 100%);
-      --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(3, 10, 22, 0.45);
-      --gold-border: 1.5px solid rgba(230, 194, 83, 0.72);
-      --text-white: #F8FAFC;
-      --text-muted: #CBD5E1;
+      --navy: #0A1A33;
+      --navy-deep: #050E1D;
+      --card: linear-gradient(155deg, rgba(16, 62, 145, 0.86) 0%, rgba(7, 29, 68, 0.94) 100%);
+      --gold-glass: linear-gradient(135deg, rgba(255, 246, 198, 0.95) 0%, rgba(230, 194, 83, 0.9) 52%, rgba(188, 140, 32, 0.92) 100%);
+      --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 22px rgba(2, 8, 19, 0.48);
+      --border-gold: 1.5px solid rgba(230, 194, 83, 0.72);
       --font-scale: 1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      font-size: calc(16px * var(--font-scale));
-    }
-
-    body {
-      background: linear-gradient(180deg, #0D2347 0%, #0A1A33 55%, #061124 100%);
-      color: var(--text-white);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
-    }
-
-    body.light-mode {
-      background: linear-gradient(180deg, #163363 0%, #0E2447 100%);
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 520px;
-      min-height: 100vh;
-      background: var(--bg-navy);
-      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-left: 1px solid rgba(230, 194, 83, 0.22);
-      border-right: 1px solid rgba(230, 194, 83, 0.22);
-    }
-
-    /* سحب الصفحة من الأعلى للأسفل مثل فيسبوك وانستقرام */
-    .scroll-stage {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding: 12px 0 92px;
-      position: relative;
-    }
-
-    .pull-indicator {
-      text-align: center;
-      font-size: 0.78rem;
-      color: #E6C253;
-      height: 0;
-      overflow: hidden;
-      transition: height 0.2s ease;
-      font-weight: 700;
-    }
-
-    .pull-indicator.visible {
-      height: 30px;
-    }
-
-    /* شريط شعار خفيف قابل للنقر 3 مرات للإدارة دون حجب الشاشة */
-    .compact-brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px 4px;
-    }
-
-    .logo-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .brand-logo-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1.5px solid rgba(230, 194, 83, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      background: var(--gold-glass);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.05;
-    }
-
-    .brand-tagline {
-      font-size: 0.72rem;
-      color: #E8D282;
-      font-weight: 700;
-    }
-
-    /* لمعة زجاجية مريحة للعين بدون توهج قوي */
-    .gold-card {
-      background: var(--card-grad);
-      border: var(--gold-border);
-      border-radius: 20px;
-      box-shadow: var(--glass-sheen);
-      padding: 15px;
-      margin: 10px 14px;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(8px);
-    }
-
-    .gold-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .btn-gold {
-      width: 100%;
-      background: var(--gold-glass);
-      color: #081529;
-      font-weight: 900;
-      font-size: 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 15px;
-      padding: 13px 16px;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.32);
-      transition: transform 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-gold:active {
-      transform: scale(0.97);
-    }
-
-    .btn-white {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.95);
-      color: #0A1A33;
-      font-weight: 800;
-      font-size: 0.95rem;
-      border: 1.5px solid rgba(230, 194, 83, 0.8);
-      border-radius: 15px;
-      padding: 11px 14px;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      transition: transform 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-white:active {
-      transform: scale(0.97);
-    }
-
-    .btn-sm {
-      padding: 7px 11px;
-      font-size: 0.82rem;
-      border-radius: 11px;
-      width: auto;
-    }
-
-    .input-group {
-      margin-bottom: 11px;
-    }
-
-    .input-label {
-      display: block;
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: #E8D282;
-      margin-bottom: 4px;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-field {
-      width: 100%;
-      background: #FFFFFF;
-      color: #0A1A33;
-      border: 1.5px solid rgba(230, 194, 83, 0.85);
-      border-radius: 13px;
-      padding: 11px 40px;
-      font-size: 0.93rem;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .input-icon-right {
-      position: absolute;
-      right: 12px;
-      color: #0A1A33;
-      pointer-events: none;
-    }
-
-    .input-icon-left {
-      position: absolute;
-      left: 12px;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .view-section {
-      display: none;
-      animation: swipeIn 0.24s ease;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes swipeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* الشريط السفلي المطلوب: الرئيسية / التحديثات / مكتبتي / الوعي / لوميك */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 520px;
-      background: rgba(7, 22, 48, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1.5px solid rgba(230, 194, 83, 0.65);
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 7px 6px;
-      z-index: 50;
-    }
-
-    .bottom-nav.hidden {
-      display: none !important;
-    }
-
-    .nav-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #CBD5E1;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 6px 4px;
-      border-radius: 14px;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      transition: all 0.18s ease;
-    }
-
-    .nav-item .nav-ico {
-      font-size: 1.32rem;
-      margin-bottom: 2px;
-    }
-
-    .nav-item.active {
-      color: #081529;
-      background: var(--gold-glass);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    /* زر التحديثات بارز وواضح */
-    .nav-item.updates-btn {
-      font-size: 0.8rem;
-      border: 1px solid rgba(230, 194, 83, 0.45);
-    }
-
-    .badge-gold {
-      display: inline-block;
-      background: var(--gold-glass);
-      color: #081529;
-      font-weight: 900;
-      font-size: 0.74rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      border: 1px solid rgba(230, 194, 83, 0.6);
-      overflow: hidden;
-      margin: 7px 0;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--gold-glass);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-      margin: 10px 0;
-    }
-
-    .book-3d-card {
-      background: linear-gradient(160deg, rgba(16, 62, 145, 0.9) 0%, rgba(6, 23, 56, 0.95) 100%);
-      border: 1.5px solid rgba(230, 194, 83, 0.75);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .book-cover-3d {
-      width: 68px;
-      height: 88px;
-      margin: 0 auto 8px;
-      border-radius: 6px 12px 12px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.9rem;
-      border: 1.5px solid rgba(230, 194, 83, 0.85);
-    }
-
-    .schedule-table-wrap {
-      overflow-x: auto;
-      margin: 10px 0;
-      border-radius: 14px;
-      border: 1px solid rgba(230, 194, 83, 0.65);
-    }
-
-    .schedule-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.74rem;
-      text-align: center;
-      background: rgba(5, 14, 29, 0.72);
-    }
-
-    .schedule-table th {
-      background: var(--gold-glass);
-      color: #081529;
-      font-weight: 900;
-      padding: 7px 4px;
-    }
-
-    .schedule-table td {
-      border: 1px solid rgba(230, 194, 83, 0.3);
-      padding: 7px 3px;
-      min-width: 56px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    /* واجهة لوميك للمراسلة تأخذ الشاشة بالكامل */
-    .lomek-full-screen {
-      display: flex;
-      flex-direction: column;
-      min-height: calc(100vh - 125px);
-      margin: 6px 10px 0;
-      background: rgba(6, 18, 39, 0.9);
-      border: 1.5px solid rgba(230, 194, 83, 0.72);
-      border-radius: 20px;
-      box-shadow: var(--glass-sheen);
-      overflow: hidden;
-    }
-
-    .lomek-top-quota {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 13px;
-      background: rgba(16, 62, 145, 0.55);
-      border-bottom: 1px solid rgba(230, 194, 83, 0.45);
-      font-size: 0.84rem;
-      font-weight: 800;
-    }
-
-    .lomek-drawer {
-      display: none;
-      padding: 8px 12px;
-      background: rgba(10, 26, 51, 0.95);
-      border-bottom: 1px solid rgba(230, 194, 83, 0.35);
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .lomek-drawer.open {
-      display: flex;
-    }
-
-    .chat-box-full {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .msg-student {
-      align-self: flex-start;
-      background: var(--gold-glass);
-      color: #081529;
-      font-weight: 800;
-      padding: 10px 13px;
-      border-radius: 16px 16px 4px 16px;
-      max-width: 84%;
-      font-size: 0.9rem;
-    }
-
-    .msg-ai {
-      align-self: flex-end;
-      background: #FFFFFF;
-      color: #0A1A33;
-      font-weight: 700;
-      padding: 10px 13px;
-      border-radius: 16px 16px 16px 4px;
-      max-width: 86%;
-      border: 1.5px solid rgba(230, 194, 83, 0.8);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .lomek-composer {
-      display: flex;
-      gap: 6px;
-      padding: 9px 10px;
-      background: rgba(7, 22, 48, 0.95);
-      border-top: 1px solid rgba(230, 194, 83, 0.4);
-      align-items: center;
-    }
-
-    .chip-btn {
-      background: rgba(230, 194, 83, 0.16);
-      border: 1px solid rgba(230, 194, 83, 0.7);
-      color: #F3DF93;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* قراءة الكتب والوعي بسحب عمودي طبيعي من الأعلى للأسفل */
-    .pdf-scroll-reader {
-      background: #FFFDF7;
-      color: #0A1A33;
-      border-radius: 16px;
-      padding: 16px;
-      max-height: 64vh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1.5px solid rgba(230, 194, 83, 0.85);
-      line-height: 1.85;
-      font-weight: 600;
-    }
-
-    .pdf-scroll-reader.dark-reader {
-      background: #061021;
-      color: #F1F5F9;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 9, 20, 0.86);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 485px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--card-grad);
-      border: 1.5px solid rgba(230, 194, 83, 0.85);
-      border-radius: 20px;
-      box-shadow: var(--glass-sheen);
-      padding: 16px;
-    }
-
-    .admin-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    .admin-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    .admin-box {
-      background: rgba(5, 14, 29, 0.8);
-      border: 1px solid rgba(230, 194, 83, 0.65);
-      border-radius: 13px;
-      padding: 9px;
-      text-align: center;
-    }
-
-    .toggle-pill {
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      cursor: pointer;
-      border: none;
-    }
-
-    .toggle-on { background: #22C55E; color: #052E16; }
-    .toggle-off { background: #EF4444; color: #FFF; }
-
-    .gold-toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--gold-glass);
-      color: #081529;
-      font-weight: 900;
-      padding: 9px 18px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      z-index: 200;
-      display: none;
-      font-size: 0.86rem;
-      text-align: center;
-      max-width: 92%;
-    }
-
-    .quick-links-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body { background: linear-gradient(180deg, #0D2347 0%, var(--navy) 55%, var(--navy-deep) 100%); color: #F8FAFC; min-height: 100vh; display: flex; justify-content: center; overflow-x: hidden; }
+    body.light-mode { background: linear-gradient(180deg, #163363 0%, #0E2447 100%); }
+
+    .app-shell { width: 100%; max-width: 520px; min-height: 100vh; background: var(--navy); display: flex; flex-direction: column; position: relative; border-left: 1px solid rgba(230,194,83,0.22); border-right: 1px solid rgba(230,194,83,0.22); box-shadow: 0 0 40px rgba(0,0,0,0.65); }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px 6px; background: rgba(7, 22, 48, 0.85); border-bottom: 1px solid rgba(230,194,83,0.22); z-index: 30; }
+    .logo-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .logo-img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1.5px solid rgba(230,194,83,0.85); }
+    .brand-title { font-size: 1.25rem; font-weight: 900; letter-spacing: 2px; background: var(--gold-glass); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.05; }
+    .brand-sub { font-size: 0.72rem; color: #E8D282; font-weight: 700; }
+
+    /* درج الأزرار القابل للفتح والإغلاق حتى لا تبقى الشاشة مشوشة */
+    .drawer-panel { display: none; padding: 10px 14px; background: rgba(5, 16, 36, 0.96); border-bottom: 1px solid rgba(230,194,83,0.35); gap: 8px; flex-wrap: wrap; animation: slideDown 0.2s ease; }
+    .drawer-panel.open { display: flex; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .scroll-stage { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: 10px 0 94px; position: relative; }
+    .pull-bar { height: 0; overflow: hidden; text-align: center; font-size: 0.78rem; color: #E8D282; font-weight: 800; transition: height 0.2s; }
+    .pull-bar.show { height: 28px; }
+
+    .view-section { display: none; animation: swipeFade 0.24s ease; }
+    .view-section.active { display: block; }
+    @keyframes swipeFade { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+
+    .gold-card { background: var(--card); border: var(--border-gold); border-radius: 20px; box-shadow: var(--glass-sheen); padding: 15px; margin: 10px 14px; position: relative; overflow: hidden; }
+    .gold-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 36%, transparent 65%); pointer-events: none; }
+
+    .btn-gold { width: 100%; background: var(--gold-glass); color: #081529; font-weight: 900; font-size: 0.98rem; border: 1px solid rgba(255,255,255,0.35); border-radius: 15px; padding: 12px 16px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px rgba(0,0,0,0.3); transition: transform 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-gold:active { transform: scale(0.97); }
+    .btn-white { width: 100%; background: rgba(255,255,255,0.95); color: #0A1A33; font-weight: 800; font-size: 0.93rem; border: 1.5px solid rgba(230,194,83,0.8); border-radius: 15px; padding: 11px 14px; cursor: pointer; transition: transform 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-white:active { transform: scale(0.97); }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 11px; width: auto; }
+    .chip-btn { background: rgba(230,194,83,0.15); border: 1px solid rgba(230,194,83,0.68); color: #F4E19A; padding: 6px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; cursor: pointer; }
+    .badge-gold { display: inline-block; background: var(--gold-glass); color: #081529; font-weight: 900; font-size: 0.73rem; padding: 3px 10px; border-radius: 999px; }
+
+    .input-group { margin-bottom: 10px; }
+    .input-label { display: block; font-size: 0.82rem; font-weight: 700; color: #E8D282; margin-bottom: 4px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-field { width: 100%; background: #FFF; color: #0A1A33; border: 1.5px solid rgba(230,194,83,0.85); border-radius: 13px; padding: 10px 38px; font-size: 0.92rem; font-weight: 700; outline: none; }
+    .input-icon-r { position: absolute; right: 12px; color: #0A1A33; pointer-events: none; }
+    .input-icon-l { position: absolute; left: 12px; background: none; border: none; cursor: pointer; }
+
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 520px; background: rgba(6, 20, 44, 0.95); backdrop-filter: blur(12px); border-top: 1.5px solid rgba(230,194,83,0.68); display: flex; justify-content: space-around; align-items: center; padding: 7px 6px; z-index: 50; }
+    .bottom-nav.hidden { display: none !important; }
+    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #CBD5E1; font-size: 0.73rem; font-weight: 800; padding: 6px 3px; border-radius: 14px; border: none; background: transparent; cursor: pointer; transition: 0.18s; }
+    .nav-item .ico { font-size: 1.3rem; margin-bottom: 2px; }
+    .nav-item.active { color: #081529; background: var(--gold-glass); }
+    .nav-item.updates-tab { font-size: 0.8rem; border: 1px solid rgba(230,194,83,0.45); }
+
+    .progress-bg { width: 100%; height: 12px; background: rgba(255,255,255,0.14); border-radius: 999px; border: 1px solid rgba(230,194,83,0.6); overflow: hidden; margin: 7px 0; }
+    .progress-fill { height: 100%; background: var(--gold-glass); border-radius: 999px; transition: width 0.35s; }
+
+    .books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+    .book-card { background: linear-gradient(160deg, rgba(16,62,145,0.92), rgba(6,23,56,0.96)); border: 1.5px solid rgba(230,194,83,0.75); border-radius: 16px; padding: 11px; text-align: center; cursor: pointer; }
+    .book-cover { width: 64px; height: 84px; margin: 0 auto 7px; border-radius: 6px 12px 12px 6px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; border: 1.5px solid rgba(230,194,83,0.85); }
+
+    .sched-wrap { overflow-x: auto; margin: 10px 0; border-radius: 13px; border: 1px solid rgba(230,194,83,0.65); }
+    .sched-tbl { width: 100%; border-collapse: collapse; font-size: 0.73rem; text-align: center; background: rgba(5,14,29,0.75); }
+    .sched-tbl th { background: var(--gold-glass); color: #081529; font-weight: 900; padding: 7px 4px; }
+    .sched-tbl td { border: 1px solid rgba(230,194,83,0.3); padding: 7px 3px; min-width: 54px; cursor: pointer; font-weight: 700; }
+
+    .lomek-screen { display: flex; flex-direction: column; min-height: calc(100vh - 135px); margin: 6px 10px 0; background: rgba(6, 18, 39, 0.92); border: 1.5px solid rgba(230,194,83,0.72); border-radius: 20px; overflow: hidden; }
+    .lomek-quota { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: rgba(16,62,145,0.55); border-bottom: 1px solid rgba(230,194,83,0.45); font-size: 0.84rem; font-weight: 800; }
+    .lomek-drawer { display: none; padding: 8px 10px; background: rgba(10,26,51,0.96); border-bottom: 1px solid rgba(230,194,83,0.35); gap: 6px; flex-wrap: wrap; }
+    .lomek-drawer.open { display: flex; }
+    .chat-full { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .msg-student { align-self: flex-start; background: var(--gold-glass); color: #081529; font-weight: 800; padding: 10px 13px; border-radius: 16px 16px 4px 16px; max-width: 84%; font-size: 0.9rem; }
+    .msg-ai { align-self: flex-end; background: #FFF; color: #0A1A33; font-weight: 700; padding: 10px 13px; border-radius: 16px 16px 16px 4px; max-width: 86%; border: 1.5px solid rgba(230,194,83,0.8); font-size: 0.9rem; line-height: 1.55; }
+    .lomek-bar { display: flex; gap: 6px; padding: 9px; background: rgba(7,22,48,0.96); border-top: 1px solid rgba(230,194,83,0.4); align-items: center; }
+
+    .pdf-scroll { background: #FFFDF7; color: #0A1A33; border-radius: 15px; padding: 15px; max-height: 65vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid rgba(230,194,83,0.85); line-height: 1.85; font-weight: 600; }
+    .pdf-scroll.dark { background: #061021; color: #F1F5F9; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(3,9,20,0.86); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-overlay.open { display: flex; }
+    .modal-card { width: 100%; max-width: 490px; max-height: 90vh; overflow-y: auto; background: var(--card); border: 1.5px solid rgba(230,194,83,0.85); border-radius: 20px; padding: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+    .box-dark { background: rgba(5,14,29,0.82); border: 1px solid rgba(230,194,83,0.62); border-radius: 13px; padding: 9px; text-align: center; }
+    .pill { padding: 4px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; border: none; cursor: pointer; }
+    .pill-on { background: #22C55E; color: #052E16; }
+    .pill-off { background: #EF4444; color: #FFF; }
+
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--gold-glass); color: #081529; font-weight: 900; padding: 9px 18px; border-radius: 999px; z-index: 200; display: none; font-size: 0.85rem; max-width: 92%; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
   </style>
 </head>
 <body>
 
-<div id="goldToast" class="gold-toast"></div>
+<div id="toast" class="toast"></div>
 
 <div class="app-shell">
-  <!-- شريط شعار خفيف بدون حجب الصفحة (الضغط 3 مرات يفتح الإدارة) -->
-  <div class="compact-brand-bar">
-    <div class="logo-trigger" id="lomekLogoBtn" title="LOMEK 2027">
-      <img
-        id="officialLogoImg"
-        class="brand-logo-img"
-        src="./lomek-logo.jpg"
-        alt="LOMEK Logo"
-        onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230A1A33%22/><text x=%2250%22 y=%2264%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23E6C253%22 font-family=%22Arial%22 font-weight=%22bold%22>L</text></svg>'"
-      />
+  <!-- الشريط العلوي الخفيف (3 نقرات على اللوجو تفتح الإدارة) -->
+  <div class="top-bar">
+    <div class="logo-trigger" id="logoBtn">
+      <img class="logo-img" src="./lomek-logo.jpg" alt="LOMEK" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230A1A33%22/><text x=%2250%22 y=%2265%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23E6C253%22 font-family=%22Arial%22 font-weight=%22bold%22>L</text></svg>'" />
       <div>
         <div class="brand-title">LOMEK</div>
-        <div class="brand-tagline">تعلم • تدرب • تفوق</div>
+        <div class="brand-sub">تعلم • تدرب • تفوق</div>
       </div>
     </div>
-    <div style="display:flex; gap:6px;">
-      <button type="button" class="chip-btn" onclick="switchView('view-languages')">🌐 اللغات</button>
-      <button type="button" class="chip-btn" onclick="switchView('view-pro')">👑 الاشتراكات</button>
-      <button type="button" class="chip-btn" onclick="switchView('view-settings')">⚙️</button>
-    </div>
+    <button type="button" class="chip-btn" onclick="toggleTopDrawer()">☰ القائمة</button>
+  </div>
+
+  <!-- درج أزرار يخرج ويفوت حتى لا تبقى الشاشة مشوشة -->
+  <div id="topDrawer" class="drawer-panel">
+    <button type="button" class="chip-btn" onclick="switchView('view-languages'); toggleTopDrawer();">🌐 اللغات</button>
+    <button type="button" class="chip-btn" onclick="switchView('view-pro'); toggleTopDrawer();">👑 الاشتراكات</button>
+    <button type="button" class="chip-btn" onclick="switchView('view-settings'); toggleTopDrawer();">⚙️ الإعدادات</button>
+    <button type="button" class="chip-btn" onclick="logoutStudent(); toggleTopDrawer();">🚪 خروج</button>
   </div>
 
   <div id="scrollStage" class="scroll-stage">
-    <div id="pullIndicator" class="pull-indicator">⬇️ اسحب للتحديث...</div>
+    <div id="pullBar" class="pull-bar">⬇️ اسحب للتحديث...</div>
 
-    <!-- =========================================================
-         الواجهة 1: تسجيل الدخول
-         ========================================================= -->
+    <!-- 1. تسجيل الدخول -->
     <section id="view-login" class="view-section active">
       <div class="gold-card">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <img
-            src="./lomek-logo.jpg"
-            alt="LOMEK"
-            style="width:68px; height:68px; border-radius:18px; object-fit:cover; border:1.5px solid rgba(230,194,83,0.85);"
-            onerror="this.style.display='none'"
-          />
+          <img src="./lomek-logo.jpg" alt="LOMEK" style="width:66px; height:66px; border-radius:17px; object-fit:cover; border:1.5px solid rgba(230,194,83,0.85);" onerror="this.style.display='none'" />
           <div>
-            <h1 style="font-size:1.35rem; color:#E8D282;">مرحبا بك في LOMEK</h1>
-            <p style="font-size:0.86rem; color:#E2E8F0;">سجل دخولك لمتابعة رحلتك التعليمية.</p>
+            <h1 style="font-size:1.3rem; color:#E8D282;">مرحبا بك في LOMEK</h1>
+            <p style="font-size:0.84rem; color:#E2E8F0;">سجل دخولك لمتابعة رحلتك التعليمية.</p>
           </div>
         </div>
-
         <div class="input-group">
           <label class="input-label">رقم الهاتف أو البريد الإلكتروني</label>
-          <div class="input-wrap">
-            <span class="input-icon-right">👤</span>
-            <input type="text" id="loginIdentifier" class="input-field" placeholder="07701234567 أو eid@gmail.com" />
-          </div>
+          <div class="input-wrap"><span class="input-icon-r">👤</span><input type="text" id="loginId" class="input-field" placeholder="07701234567 أو eid@gmail.com" /></div>
         </div>
-
         <div class="input-group">
           <label class="input-label">كلمة المرور</label>
-          <div class="input-wrap">
-            <span class="input-icon-right">🔒</span>
-            <input type="password" id="loginPassword" class="input-field" placeholder="أدخل كلمة المرور" />
-            <button type="button" class="input-icon-left" onclick="togglePass('loginPassword', this)">👁️</button>
-          </div>
+          <div class="input-wrap"><span class="input-icon-r">🔒</span><input type="password" id="loginPass" class="input-field" placeholder="أدخل كلمة المرور" /><button type="button" class="input-icon-l" onclick="togglePass('loginPass',this)">👁️</button></div>
         </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0 14px; font-size:0.84rem;">
-          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:#E8D282; font-weight:700;">
-            <input type="checkbox" id="rememberMe" checked style="accent-color:#E6C253;" /> تذكرني
-          </label>
-          <a href="javascript:void(0)" onclick="handleForgotPass()" style="color:#E8D282; text-decoration:underline; font-weight:700;">نسيت كلمة المرور؟</a>
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin:8px 0 12px;">
+          <label style="color:#E8D282; font-weight:700;"><input type="checkbox" checked style="accent-color:#E6C253;" /> تذكرني</label>
+          <a href="javascript:void(0)" onclick="toast('تم إرسال رمز الاستعادة')" style="color:#E8D282;">نسيت كلمة المرور؟</a>
         </div>
-
-        <button type="button" class="btn-gold" onclick="handleLogin()" style="margin-bottom:9px;">دخول ⬅️</button>
+        <button type="button" class="btn-gold" onclick="handleLogin()" style="margin-bottom:8px;">دخول ⬅️</button>
         <button type="button" class="btn-white" onclick="loginAsGuest()" style="margin-bottom:12px;">👤 دخول كضيف</button>
-
-        <div style="text-align:center; font-size:0.9rem; margin-bottom:10px;">
-          <span>ليس لديك حساب؟ </span>
-          <a href="javascript:void(0)" onclick="switchView('view-register')" style="color:#E8D282; font-weight:900; text-decoration:underline;">إنشاء حساب جديد</a>
-        </div>
-
-        <div style="display:flex; justify-content:space-around; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px; font-size:0.75rem; color:#E8D282;">
-          <span>🛡️ آمن وموثوق</span>
-          <span>✨ محتوى تعليمي مميز</span>
-          <span>🚀 تجربة رائعة</span>
+        <div style="text-align:center; font-size:0.88rem; margin-bottom:10px;">ليس لديك حساب؟ <a href="javascript:void(0)" onclick="switchView('view-register')" style="color:#E8D282; font-weight:900;">إنشاء حساب جديد</a></div>
+        <div style="display:flex; justify-content:space-around; border-top:1px solid rgba(230,194,83,0.25); padding-top:9px; font-size:0.74rem; color:#E8D282;">
+          <span>🛡️ آمن وموثوق</span><span>✨ محتوى مميز</span><span>🚀 تجربة رائعة</span>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         صفحة إنشاء حساب جديد
-         ========================================================= -->
+    <!-- إنشاء حساب -->
     <section id="view-register" class="view-section">
       <div class="gold-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <h2 style="color:#E8D282; font-size:1.25rem;">إنشاء حساب جديد</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="color:#E8D282; font-size:1.2rem;">إنشاء حساب جديد</h2>
           <button type="button" class="btn-white btn-sm" onclick="switchView('view-login')">رجوع</button>
         </div>
-        <p style="font-size:0.84rem; color:#E2E8F0; margin-bottom:12px;">أنشئ حسابك وابدأ رحلة التعلم.</p>
-
-        <div class="input-group">
-          <label class="input-label">اسم الطالب</label>
-          <div class="input-wrap">
-            <span class="input-icon-right">🎓</span>
-            <input type="text" id="regName" class="input-field" placeholder="مثال: احمد محمد" />
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label">رقم الهاتف أو البريد الإلكتروني</label>
-          <div class="input-wrap">
-            <span class="input-icon-right">📱</span>
-            <input type="text" id="regIdentifier" class="input-field" placeholder="07701234567 أو eid@gmail.com" />
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label">كلمة السر</label>
-          <div class="input-wrap">
-            <span class="input-icon-right">🔒</span>
-            <input type="password" id="regPassword" class="input-field" placeholder="اختر كلمة سر" />
-            <button type="button" class="input-icon-left" onclick="togglePass('regPassword', this)">👁️</button>
-          </div>
-        </div>
-
+        <div class="input-group"><label class="input-label">اسم الطالب</label><div class="input-wrap"><span class="input-icon-r">🎓</span><input type="text" id="regName" class="input-field" placeholder="مثال: احمد محمد" /></div></div>
+        <div class="input-group"><label class="input-label">رقم الهاتف أو البريد</label><div class="input-wrap"><span class="input-icon-r">📱</span><input type="text" id="regId" class="input-field" placeholder="07701234567" /></div></div>
+        <div class="input-group"><label class="input-label">كلمة السر</label><div class="input-wrap"><span class="input-icon-r">🔒</span><input type="password" id="regPass" class="input-field" placeholder="كلمة السر" /><button type="button" class="input-icon-l" onclick="togglePass('regPass',this)">👁️</button></div></div>
         <div class="input-group">
           <label class="input-label">المرحلة</label>
-          <div class="input-wrap">
-            <span class="input-icon-right">🏫</span>
-            <select id="regStage" class="input-field" onchange="onStageChange()">
-              <option value="primary">الابتدائية</option>
-              <option value="intermediate">المتوسطة</option>
-              <option value="preparatory" selected>الإعدادية</option>
-              <option value="university">الجامعة</option>
-            </select>
-          </div>
+          <select id="regStage" class="input-field" onchange="onStageChange()">
+            <option value="primary">الابتدائية</option>
+            <option value="intermediate">المتوسطة</option>
+            <option value="preparatory" selected>الإعدادية</option>
+            <option value="university">الجامعة</option>
+          </select>
         </div>
-
-        <div id="dynamicAcademicFields"></div>
-
+        <div id="dynamicRegFields"></div>
         <button type="button" class="btn-gold" onclick="handleRegister()" style="margin-top:8px;">✨ إنشاء الحساب</button>
-        <p style="text-align:center; font-size:0.74rem; color:#CBD5E1; margin-top:10px;">
-          بالضغط على إنشاء الحساب أنت توافق على الشروط والأحكام وسياسة الخصوصية.
-        </p>
       </div>
     </section>
 
-    <!-- =========================================================
-         صفحة اختيار الاشتراك بعد التسجيل
-         ========================================================= -->
-    <section id="view-post-register-sub" class="view-section">
+    <!-- اختيار الاشتراك بعد التسجيل -->
+    <section id="view-post-sub" class="view-section">
       <div class="gold-card" style="text-align:center;">
-        <h2 style="color:#E8D282; margin-bottom:5px;">🎉 تم إنشاء حسابك بنجاح</h2>
-        <p style="font-size:0.84rem; color:#E2E8F0; margin-bottom:10px;">اختر نوع الاشتراك للبدء:</p>
-
-        <div class="gold-card" style="margin:8px 0; text-align:right;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>🆓 الاشتراك المجاني</h3>
-            <span class="badge-gold">بلاش</span>
-          </div>
-          <p style="font-size:0.8rem; color:#CBD5E1; margin:5px 0;">بدون كتب PDF • أول يوم 5 أسئلة مجانية • أول 7 أيام مجاني.</p>
-          <button type="button" class="btn-white" onclick="choosePlanAndEnter('free')">اختر المجاني</button>
-        </div>
-
-        <div class="gold-card" style="margin:8px 0; text-align:right;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="color:#E8D282;">⭐ الاشتراك العادي</h3>
-            <span class="badge-gold" id="postRegBasicPrice">5000 د.ع</span>
-          </div>
-          <p style="font-size:0.8rem; color:#CBD5E1; margin:5px 0;" id="postRegBasicDesc">كتب PDF + أسئلة محددة من الإدارة + جدول (5000).</p>
-          <button type="button" class="btn-white" onclick="choosePlanAndEnter('basic')">اختر العادي</button>
-        </div>
-
-        <div class="gold-card" style="margin:8px 0; text-align:right;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="color:#E8D282;">👑 اشتراك برو PRO</h3>
-            <span class="badge-gold" id="postRegProPrice">10000 د.ع</span>
-          </div>
-          <p style="font-size:0.8rem; color:#FFF; margin:5px 0;">كل ميزات التطبيق + 50 سؤال باليوم.</p>
-          <button type="button" class="btn-gold" onclick="choosePlanAndEnter('pro')">اشترك بـ PRO الآن</button>
-        </div>
+        <h2 style="color:#E8D282; margin-bottom:6px;">اختر اشتراكك للبدء</h2>
+        <div class="gold-card" style="margin:8px 0; text-align:right;"><h3>🆓 المجاني</h3><p id="postFreeTxt" style="font-size:0.8rem; color:#CBD5E1; margin:5px 0;"></p><button type="button" class="btn-white" onclick="choosePlan('free')">تفعيل المجاني</button></div>
+        <div class="gold-card" style="margin:8px 0; text-align:right;"><h3>⭐ العادي</h3><p id="postBasicTxt" style="font-size:0.8rem; color:#CBD5E1; margin:5px 0;"></p><button type="button" class="btn-white" onclick="choosePlan('basic')">تفعيل العادي</button></div>
+        <div class="gold-card" style="margin:8px 0; text-align:right;"><h3 style="color:#E8D282;">👑 برو PRO</h3><p id="postProTxt" style="font-size:0.8rem; color:#FFF; margin:5px 0;"></p><button type="button" class="btn-gold" onclick="choosePlan('pro')">تفعيل PRO</button></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         الواجهة 1 (أسفل): الرئيسية
-         ========================================================= -->
+    <!-- الرئيسية -->
     <section id="view-home" class="view-section">
       <div class="gold-card" style="display:flex; align-items:center; gap:11px;">
-        <div style="width:54px; height:54px; border-radius:50%; border:1.5px solid #E6C253; background:var(--gold-glass); color:#081529; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0;">🎓</div>
+        <div style="width:52px; height:52px; border-radius:50%; background:var(--gold-glass); color:#081529; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;">🎓</div>
         <div style="flex:1;">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <h2 id="homeStudentName" style="font-size:1.1rem; color:#E8D282;">احمد محمد</h2>
-            <span id="homePlanBadge" class="badge-gold">مجاني</span>
-          </div>
-          <p id="homeStudentMeta" style="font-size:0.8rem; color:#E2E8F0; margin-top:2px;">الصف الرابع الاعدادي</p>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><h2 id="homeName" style="font-size:1.08rem; color:#E8D282;">احمد محمد</h2><span id="homePlanBadge" class="badge-gold">مجاني</span></div>
+          <p id="homeMeta" style="font-size:0.79rem; color:#E2E8F0; margin-top:2px;"></p>
         </div>
       </div>
 
       <div class="gold-card">
-        <div style="display:flex; justify-content:space-between;">
-          <span style="font-weight:800; color:#E8D282;">📊 تقدمي هذا الأسبوع</span>
-          <span style="font-weight:900;">68%</span>
-        </div>
-        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:68%;"></div></div>
-        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#E8D282;">
-          <span>✅ 12 درس من 18 مكتمل</span>
-          <span>⏳ المتبقي 6 دروس</span>
-        </div>
+        <div style="display:flex; justify-content:space-between;"><span style="font-weight:800; color:#E8D282;">📊 تقدمي هذا الأسبوع</span><strong>68%</strong></div>
+        <div class="progress-bg"><div class="progress-fill" style="width:68%;"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.77rem; color:#E8D282;"><span>✅ 12 من 18 درس</span><span>⏳ المتبقي 6</span></div>
       </div>
 
       <div class="gold-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h3 style="color:#E8D282; font-size:1.08rem;">📚 الكتب PDF</h3>
-            <p style="font-size:0.78rem; color:#CBD5E1;">يعرض كتبك فقط حسب صفك واشتراكك</p>
-          </div>
-          <span class="badge-gold" id="homeBooksCountBadge">0 كتب</span>
+          <div><h3 style="color:#E8D282; font-size:1.06rem;">📚 الكتب PDF</h3><p style="font-size:0.77rem; color:#CBD5E1;">حسب صفك وصلاحيات اشتراكك</p></div>
+          <span id="homeBooksBadge" class="badge-gold">0</span>
         </div>
         <div id="homeBooksGrid" class="books-grid"></div>
         <button type="button" class="btn-gold" onclick="switchView('view-books')">📖 افتح مكتبتي</button>
       </div>
 
-      <div class="gold-card">
-        <h3 style="color:#E8D282; font-size:1.08rem;">🗓️ الجدول الأسبوعي</h3>
-        <p style="font-size:0.78rem; color:#CBD5E1;">السبت - الخميس • 6 حصص يومياً</p>
-        <div class="schedule-table-wrap">
-          <table class="schedule-table" id="homeScheduleTable"></table>
-        </div>
-        <button type="button" class="btn-gold" onclick="openScheduleEditorModal()">✏️ عدّل جدولي</button>
+      <div id="homeScheduleCard" class="gold-card">
+        <h3 style="color:#E8D282; font-size:1.06rem;">🗓️ الجدول الأسبوعي</h3>
+        <div class="sched-wrap"><table class="sched-tbl" id="homeScheduleTable"></table></div>
+        <button type="button" class="btn-gold" onclick="openScheduleModal()">✏️ عدّل جدولي</button>
       </div>
     </section>
 
-    <!-- =========================================================
-         صفحة مكتبتي (الكتب PDF الخاصة بالطالب)
-         ========================================================= -->
+    <!-- مكتبتي -->
     <section id="view-books" class="view-section">
       <div class="gold-card">
-        <h2 style="color:#E8D282; font-size:1.2rem;">📚 مكتبتي الدراسية</h2>
-        <p id="booksSubtitle" style="font-size:0.82rem; color:#E2E8F0; margin:4px 0 10px;"></p>
+        <h2 style="color:#E8D282; font-size:1.18rem;">📚 مكتبتي الدراسية</h2>
+        <p id="booksNote" style="font-size:0.8rem; color:#CBD5E1; margin:4px 0 10px;"></p>
         <div id="fullBooksGrid" class="books-grid"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         الواجهة 2 (أسفل): التحديثات (الإعلانات والمنشورات)
-         ========================================================= -->
+    <!-- التحديثات -->
     <section id="view-posts" class="view-section">
       <div class="gold-card">
-        <h2 style="color:#E8D282; font-size:1.2rem;">📢 التحديثات والإعلانات</h2>
-        <p style="font-size:0.8rem; color:#CBD5E1; margin-bottom:8px;">النشر من الإدارة فقط • تفاعل كامل للطالب (إعجاب، تعليق، مشاركة)</p>
-        <div id="postsFeedList"></div>
+        <h2 style="color:#E8D282; font-size:1.18rem;">📢 التحديثات</h2>
+        <p style="font-size:0.78rem; color:#CBD5E1; margin-bottom:8px;">النشر من الإدارة فقط • تفاعل كامل للطالب</p>
+        <div id="postsFeed"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         الواجهة 4 (أسفل): مكتبة الوعي (5 كتب PDF من الإدارة)
-         ========================================================= -->
+    <!-- مكتبة الوعي (5 كتب PDF) -->
     <section id="view-awareness" class="view-section">
       <div class="gold-card">
-        <h2 style="color:#E8D282; font-size:1.2rem;">💡 مكتبة الوعي</h2>
-        <p style="font-size:0.82rem; color:#E8D282; margin-bottom:10px;">5 كتب PDF معتمدة من الإدارة — تصفح بالسحب من الأعلى للأسفل</p>
-        <div id="awarenessBooksList"></div>
+        <h2 style="color:#E8D282; font-size:1.18rem;">💡 مكتبة الوعي</h2>
+        <p style="font-size:0.8rem; color:#E8D282; margin-bottom:8px;">5 كتب PDF من الإدارة — سحب عمودي من الأعلى للأسفل</p>
+        <div id="awarenessList"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         الواجهة 5 (أسفل): لوميك (واجهة مراسلة كاملة الشاشة)
-         ========================================================= -->
+    <!-- لوميك (واجهة مراسلة كاملة الشاشة) -->
     <section id="view-ai" class="view-section">
-      <div class="lomek-full-screen">
-        <div class="lomek-top-quota">
+      <div class="lomek-screen">
+        <div class="lomek-quota">
           <span>💬 لوميك LOMEK</span>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span id="aiCounterBadge" class="badge-gold">1 / 5</span>
-            <button type="button" class="chip-btn" onclick="toggleLomekDrawer()">☰ الأدوات</button>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span id="aiQuotaBadge" class="badge-gold">1 / 5</span>
+            <button type="button" class="chip-btn" onclick="toggleLomekDrawer()">☰ أزرار لوميك</button>
           </div>
         </div>
-
         <div id="lomekDrawer" class="lomek-drawer">
           <button type="button" class="chip-btn" onclick="sendQuickAI('اشرح درسا')">📖 اشرح درساً</button>
           <button type="button" class="chip-btn" onclick="sendQuickAI('حل تمرين')">✍️ حل تمرين</button>
           <button type="button" class="chip-btn" onclick="sendQuickAI('لخص نصا')">📝 لخص نصاً</button>
           <button type="button" class="chip-btn" onclick="sendQuickAI('اختبرني')">🎯 اختبرني</button>
-          <span style="font-size:0.73rem; color:#E8D282; width:100%;">تنبيه: الإجابة من المنهج الدراسي فقط.</span>
         </div>
-
-        <div id="aiChatBox" class="chat-box-full"></div>
-
-        <div class="lomek-composer">
-          <input type="file" id="aiImageInput" accept="image/*" style="display:none;" onchange="handleAIImageUpload(event)" />
-          <button type="button" class="btn-white btn-sm" onclick="document.getElementById('aiImageInput').click()">📷</button>
-          <button type="button" class="btn-white btn-sm" onclick="handleVoiceInput()">🎤</button>
-          <input type="text" id="aiQuestionInput" class="input-field" style="padding:9px 12px;" placeholder="راسل لوميك LOMEK..." onkeydown="if(event.key==='Enter') sendAIMessage()" />
-          <button type="button" class="btn-gold btn-sm" onclick="sendAIMessage()">إرسال</button>
+        <div id="aiChat" class="chat-full"></div>
+        <div class="lomek-bar">
+          <input type="file" id="aiImgInput" accept="image/*" style="display:none;" onchange="handleImg(event)" />
+          <button type="button" class="btn-white btn-sm" onclick="document.getElementById('aiImgInput').click()">📷</button>
+          <button type="button" class="btn-white btn-sm" onclick="toast('🎤 اكتب سؤالك'); document.getElementById('aiInp').focus();">🎤</button>
+          <input type="text" id="aiInp" class="input-field" style="padding:8px 11px;" placeholder="راسل لوميك LOMEK..." onkeydown="if(event.key==='Enter') sendAI()" />
+          <button type="button" class="btn-gold btn-sm" onclick="sendAI()">إرسال</button>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         صفحة اللغات (الإنجليزية ظاهرة افتراضياً للطلاب)
-         ========================================================= -->
+    <!-- اللغات -->
     <section id="view-languages" class="view-section">
       <div class="gold-card">
         <h2 style="color:#E8D282; font-size:1.18rem;">🌍 اللغات</h2>
-        <div id="languagesSelectorList" style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;"></div>
-        <div id="selectedLanguageWorkspace"></div>
+        <div id="langTabs" style="display:flex; gap:6px; flex-wrap:wrap; margin:8px 0;"></div>
+        <div id="langBody"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         صفحة الاشتراكات (قابلة للتعديل من الإدارة)
-         ========================================================= -->
+    <!-- الاشتراكات -->
     <section id="view-pro" class="view-section">
       <div class="gold-card">
         <div style="text-align:center; margin-bottom:10px;">
-          <span style="font-size:0.82rem; color:#CBD5E1;">اشتراكك الحالي:</span>
-          <div id="proCurrentStatusTitle" style="font-size:1.2rem; font-weight:900; color:#E8D282;">مجاني</div>
+          <span style="font-size:0.8rem; color:#CBD5E1;">اشتراكك الحالي:</span>
+          <div id="curPlanTitle" style="font-size:1.2rem; font-weight:900; color:#E8D282;">مجاني</div>
         </div>
-
-        <div id="studentMastercardBox" style="background:rgba(5,14,29,0.75); border:1px solid rgba(230,194,83,0.65); border-radius:14px; padding:10px; margin-bottom:10px; font-size:0.8rem;">
-          <div style="font-weight:900; color:#E8D282; margin-bottom:4px;">💳 أرقام الماستر كارد للتحويل:</div>
-          <div id="studentMastercardList"></div>
+        <div class="box-dark" style="text-align:right; margin-bottom:10px; font-size:0.8rem;">
+          <div style="color:#E8D282; font-weight:900; margin-bottom:4px;">💳 الماستر كارد للتحويل:</div>
+          <div id="mcStudentList"></div>
         </div>
-
-        <div class="gold-card" style="margin:8px 0;">
-          <div style="display:flex; justify-content:space-between;"><h3>🆓 المجاني</h3><span class="badge-gold">بلاش</span></div>
-          <p style="font-size:0.82rem; color:#CBD5E1; margin:6px 0;" id="freePlanDesc"></p>
-          <button type="button" class="btn-white" onclick="activateSubscription('free')">تفعيل المجاني</button>
-        </div>
-
-        <div class="gold-card" style="margin:8px 0;">
-          <div style="display:flex; justify-content:space-between;"><h3 style="color:#E8D282;">⭐ العادي</h3><span class="badge-gold" id="proViewBasicPrice">5000 د.ع</span></div>
-          <p style="font-size:0.82rem; color:#CBD5E1; margin:6px 0;" id="basicPlanDesc"></p>
-          <button type="button" class="btn-white" onclick="activateSubscription('basic')">اختر العادي</button>
-        </div>
-
-        <div class="gold-card" style="margin:8px 0;">
-          <div style="display:flex; justify-content:space-between;"><h3 style="color:#E8D282;">👑 برو PRO</h3><span class="badge-gold" id="proViewProPrice">10000 د.ع</span></div>
-          <p style="font-size:0.82rem; color:#FFF; margin:6px 0;" id="proPlanDesc"></p>
-          <button type="button" class="btn-gold" onclick="activateSubscription('pro')">اشترك بـ PRO الآن</button>
-        </div>
+        <div class="gold-card" style="margin:8px 0;"><div style="display:flex;justify-content:space-between;"><h3>🆓 المجاني</h3><span class="badge-gold">بلاش</span></div><p id="subFreeInfo" style="font-size:0.8rem;color:#CBD5E1;margin:5px 0;"></p><button type="button" class="btn-white" onclick="choosePlan('free')">تفعيل المجاني</button></div>
+        <div class="gold-card" style="margin:8px 0;"><div style="display:flex;justify-content:space-between;"><h3 style="color:#E8D282;">⭐ العادي</h3><span id="subBasicBadge" class="badge-gold">5000</span></div><p id="subBasicInfo" style="font-size:0.8rem;color:#CBD5E1;margin:5px 0;"></p><button type="button" class="btn-white" onclick="choosePlan('basic')">تفعيل العادي</button></div>
+        <div class="gold-card" style="margin:8px 0;"><div style="display:flex;justify-content:space-between;"><h3 style="color:#E8D282;">👑 برو PRO</h3><span id="subProBadge" class="badge-gold">10000</span></div><p id="subProInfo" style="font-size:0.8rem;color:#FFF;margin:5px 0;"></p><button type="button" class="btn-gold" onclick="choosePlan('pro')">تفعيل PRO</button></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         صفحة الإعدادات
-         ========================================================= -->
+    <!-- الإعدادات -->
     <section id="view-settings" class="view-section">
       <div class="gold-card">
-        <h2 style="color:#E8D282; font-size:1.18rem; margin-bottom:10px;">⚙️ الإعدادات</h2>
+        <h2 style="color:#E8D282; margin-bottom:8px;">⚙️ الإعدادات</h2>
         <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(230,194,83,0.2);">
-          <div>
-            <div id="setStudentName" style="font-weight:900; color:#E8D282;">احمد محمد</div>
-            <div id="setStudentStage" style="font-size:0.78rem; color:#CBD5E1;">الإعدادية</div>
-          </div>
-          <button type="button" class="btn-white btn-sm" onclick="openEditProfileModal()">✏️ تعديل</button>
+          <div><div id="setName" style="font-weight:900; color:#E8D282;">احمد محمد</div><div id="setMeta" style="font-size:0.78rem; color:#CBD5E1;"></div></div>
+          <button type="button" class="btn-white btn-sm" onclick="openEditProfile()">✏️ تعديل</button>
         </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(230,194,83,0.2);">
-          <span>🔔 الإشعارات</span>
-          <button type="button" id="toggleNotifBtn" class="toggle-pill toggle-on" onclick="togglePref('notif')">تشغيل</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(230,194,83,0.2);">
-          <span>🔠 حجم الخط</span>
-          <div style="display:flex; gap:4px;">
-            <button type="button" class="chip-btn" onclick="setFontScale(0.9)">صغير</button>
-            <button type="button" class="chip-btn" onclick="setFontScale(1)">متوسط</button>
-            <button type="button" class="chip-btn" onclick="setFontScale(1.15)">كبير</button>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(230,194,83,0.2);">
-          <span>🌙 الوضع الليلي</span>
-          <button type="button" id="toggleDarkBtn" class="toggle-pill toggle-on" onclick="togglePref('dark')">تشغيل</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0;">
-          <span>🔊 الصوت</span>
-          <button type="button" id="toggleSoundBtn" class="toggle-pill toggle-on" onclick="togglePref('sound')">تشغيل</button>
-        </div>
-
-        <div class="quick-links-row">
-          <button type="button" onclick="logoutStudent()" style="flex:1; background:#DC2626; color:#FFF; font-weight:900; border:none; border-radius:13px; padding:11px; cursor:pointer;">تسجيل الخروج</button>
-          <button type="button" onclick="deleteStudentAccount()" style="flex:1; background:#450A0A; color:#FCA5A5; font-weight:800; border:1px solid #EF4444; border-radius:13px; padding:11px; cursor:pointer;">حذف الحساب</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(230,194,83,0.2);"><span>🔔 الإشعارات</span><button type="button" id="prefNotif" class="pill pill-on" onclick="togglePref('notif')">تشغيل</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(230,194,83,0.2);"><span>🔠 الخط</span><div style="display:flex;gap:4px;"><button type="button" class="chip-btn" onclick="setFont(0.9)">صغير</button><button type="button" class="chip-btn" onclick="setFont(1)">متوسط</button><button type="button" class="chip-btn" onclick="setFont(1.15)">كبير</button></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(230,194,83,0.2);"><span>🌙 ليلي</span><button type="button" id="prefDark" class="pill pill-on" onclick="togglePref('dark')">تشغيل</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0;"><span>🔊 الصوت</span><button type="button" id="prefSound" class="pill pill-on" onclick="togglePref('sound')">تشغيل</button></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" onclick="logoutStudent()" style="flex:1; background:#DC2626; color:#FFF; font-weight:900; border:none; border-radius:13px; padding:10px; cursor:pointer;">خروج</button>
+          <button type="button" onclick="deleteAccount()" style="flex:1; background:#450A0A; color:#FCA5A5; font-weight:800; border:1px solid #EF4444; border-radius:13px; padding:10px; cursor:pointer;">حذف الحساب</button>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         لوحة تحكم الإدارة 100% (مخفية - دخول بـ 3 نقرات على الشعار)
+         لوحة تحكم الإدارة الكاملة 100% (مخفية - 3 نقرات على اللوجو)
          ========================================================= -->
     <section id="view-admin" class="view-section">
       <div class="gold-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div>
-            <h2 style="color:#E8D282; font-size:1.2rem;">🛡️ تحكم الإدارة 100%</h2>
-            <p style="font-size:0.76rem; color:#CBD5E1;">إضافة • حذف • تعديل الاسم • تشغيل / إطفاء</p>
+          <div><h2 style="color:#E8D282; font-size:1.18rem;">🛡️ لوحة تحكم الإدارة الكاملة</h2><p style="font-size:0.74rem; color:#CBD5E1;">صلاحيات الاشتراكات • كل المراحل والصفوف والفروع • الكتب • اللغات</p></div>
+          <button type="button" class="btn-white btn-sm" onclick="exitAdmin()">خروج</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="box-dark"><div style="font-size:0.72rem;">PRO</div><div id="admProCount" style="font-weight:900;color:#E8D282;">0</div></div>
+          <div class="box-dark"><div style="font-size:0.72rem;">العادي</div><div id="admBasicCount" style="font-weight:900;">0</div></div>
+          <div class="box-dark"><div style="font-size:0.72rem;">الدخل</div><div id="admIncome" style="font-weight:900;color:#4ADE80;">0</div></div>
+        </div>
+
+        <!-- 1. تحديد صلاحيات كل اشتراك (المجاني / العادي / برو) -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">1️⃣ صلاحيات وأسعار الاشتراكات</h3>
+          <div class="grid-2">
+            <div><label class="input-label">المجاني: أسئلة اليوم 1</label><input type="number" id="pFreeAi" class="input-field" style="padding:6px;" /></div>
+            <div><label class="input-label">المجاني: أيام مجانية</label><input type="number" id="pFreeDays" class="input-field" style="padding:6px;" /></div>
+            <div><label class="input-label">العادي / الجدول (د.ع)</label><input type="number" id="pBasicPrice" class="input-field" style="padding:6px;" /></div>
+            <div><label class="input-label">أسئلة العادي اليومية</label><input type="number" id="pBasicAi" class="input-field" style="padding:6px;" /></div>
+            <div><label class="input-label">سعر برو PRO (د.ع)</label><input type="number" id="pProPrice" class="input-field" style="padding:6px;" /></div>
+            <div><label class="input-label">أسئلة برو اليومية</label><input type="number" id="pProAi" class="input-field" style="padding:6px;" /></div>
           </div>
-          <button type="button" class="btn-white btn-sm" onclick="exitAdminPanel()">خروج</button>
+          <div id="planPermissionsMatrix" style="margin-top:8px; font-size:0.78rem;"></div>
+          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:8px;" onclick="savePricingAndPerms()">💾 حفظ الاشتراكات والصلاحيات</button>
         </div>
 
-        <div class="admin-grid-3">
-          <div class="admin-box"><div style="font-size:0.72rem;">PRO</div><div id="statProCount" style="font-weight:900; color:#E8D282;">0</div></div>
-          <div class="admin-box"><div style="font-size:0.72rem;">العادي</div><div id="statBasicCount" style="font-weight:900;">0</div></div>
-          <div class="admin-box"><div style="font-size:0.72rem;">الدخل</div><div id="statTotalIncome" style="font-weight:900; color:#4ADE80;">0</div></div>
+        <!-- 2. تحكم الواجهات والأزرار السفلية -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">2️⃣ الواجهات (تشغيل / إطفاء / إعادة تسمية)</h3>
+          <div id="admModulesGrid" class="grid-2"></div>
         </div>
 
-        <!-- تحكم كامل بالواجهات والأزرار السفلية -->
-        <div style="margin-top:12px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">🎛️ تحكم الواجهات (إطفاء / تشغيل / إعادة تسمية)</h3>
-          <div id="adminModulesToggles" class="admin-grid-2"></div>
+        <!-- 3. الماستر كارد (3 بطاقات) -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">3️⃣ أرقام الماستر كارد (3)</h3>
+          <div id="admMcGrid" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="saveMc()">💾 حفظ البطاقات</button>
         </div>
 
-        <!-- تحكم الاشتراكات والأسعار -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">💰 الاشتراكات والأسعار والأسئلة</h3>
-          <div class="admin-grid-2">
-            <div><label class="input-label">المجاني: أسئلة اليوم الأول</label><input type="number" id="admFreeAiLimit" class="input-field" style="padding:7px;" /></div>
-            <div><label class="input-label">المجاني: أيام مجانية</label><input type="number" id="admFreeDays" class="input-field" style="padding:7px;" /></div>
-            <div><label class="input-label">سعر العادي / الجدول</label><input type="number" id="admBasicPrice" class="input-field" style="padding:7px;" /></div>
-            <div><label class="input-label">أسئلة العادي اليومية</label><input type="number" id="admBasicAiLimit" class="input-field" style="padding:7px;" /></div>
-            <div><label class="input-label">سعر برو PRO</label><input type="number" id="admProPrice" class="input-field" style="padding:7px;" /></div>
-            <div><label class="input-label">أسئلة برو اليومية</label><input type="number" id="admProAiLimit" class="input-field" style="padding:7px;" /></div>
-          </div>
-          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="saveAdminPricing()">💾 حفظ إعدادات الاشتراكات</button>
+        <!-- 4. كل المراحل بصفوفها وفروعها وأوقافها والجامعة -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">4️⃣ المراحل والصفوف والفروع والجامعة + الكتب</h3>
+          <div id="admHierarchyBox"></div>
         </div>
 
-        <!-- ماستر كارد -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">💳 أرقام الماستر كارد (3)</h3>
-          <div id="adminMastercardsContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
-          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="saveMastercards()">💾 حفظ البطاقات</button>
-        </div>
-
-        <!-- إدارة 5 كتب PDF في مكتبة الوعي -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">💡 كتب مكتبة الوعي PDF (5 كتب)</h3>
-          <div id="adminAwarenessBooksList"></div>
+        <!-- 5. مكتبة الوعي (5 كتب PDF) -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">5️⃣ كتب مكتبة الوعي PDF (5)</h3>
+          <div id="admAwareBox"></div>
           <div style="display:flex; gap:6px; margin-top:6px;">
-            <input type="text" id="admAwareBookTitle" class="input-field" style="padding:7px;" placeholder="اسم كتاب الوعي PDF" />
-            <button type="button" class="btn-gold btn-sm" onclick="adminAddAwarenessBook()">+ إضافة</button>
+            <input type="text" id="admAwareTitle" class="input-field" style="padding:6px;" placeholder="اسم كتاب الوعي" />
+            <button type="button" class="btn-gold btn-sm" onclick="addAwareBook()">+ إضافة</button>
           </div>
         </div>
 
-        <!-- إدارة اللغات (إضافة / حذف / تشغيل / إطفاء) -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">🌍 إدارة اللغات</h3>
-          <div id="adminLanguagesContainer"></div>
-          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="adminAddNewLanguage()">+ إضافة لغة جديدة</button>
+        <!-- 6. اللغات -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">6️⃣ اللغات</h3>
+          <div id="admLangBox"></div>
+          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="addLanguage()">+ إضافة لغة جديدة</button>
         </div>
 
-        <!-- المراحل والصفوف والكتب -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">🏫 المراحل والصفوف والكتب</h3>
-          <div id="adminHierarchyContainer"></div>
+        <!-- 7. نشر منشور في التحديثات -->
+        <div class="gold-card" style="margin:10px 0;">
+          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">7️⃣ نشر منشور في التحديثات</h3>
+          <input type="text" id="admPostImg" class="input-field" style="padding:6px; margin-bottom:6px;" placeholder="إيموجي أو رابط صورة" />
+          <textarea id="admPostTxt" class="input-field" style="padding:6px; height:58px;" placeholder="نص المنشور..."></textarea>
+          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="publishPost()">🚀 نشر</button>
         </div>
 
-        <!-- نشر منشور في التحديثات -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <h3 style="color:#E8D282; font-size:0.98rem; margin-bottom:6px;">📢 نشر منشور في التحديثات</h3>
-          <input type="text" id="admPostImage" class="input-field" style="padding:7px; margin-bottom:6px;" placeholder="إيموجي أو رابط صورة (مثال: 📚✨)" />
-          <textarea id="admPostText" class="input-field" style="padding:7px; height:60px;" placeholder="اكتب المنشور..."></textarea>
-          <button type="button" class="btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="adminPublishPost()">🚀 نشر الآن</button>
-        </div>
-
-        <!-- تغيير رمز المدير -->
-        <div style="margin-top:12px; border-top:1px solid rgba(230,194,83,0.28); padding-top:10px;">
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="admNewPin" class="input-field" style="padding:7px;" placeholder="رمز المدير الجديد" />
-            <button type="button" class="btn-gold btn-sm" onclick="adminChangePin()">تغيير الرمز</button>
-          </div>
+        <!-- 8. رمز المدير -->
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <input type="text" id="admNewPin" class="input-field" style="padding:6px;" placeholder="رمز المدير الجديد" />
+          <button type="button" class="btn-gold btn-sm" onclick="changePin()">تغيير الرمز</button>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- الشريط السفلي الثابت المطلوب -->
-  <nav id="studentBottomNav" class="bottom-nav hidden">
-    <button type="button" class="nav-item active" id="nav-home" data-target="view-home" onclick="switchView('view-home')">
-      <span class="nav-ico">🏠</span>
-      <span>الرئيسية</span>
-    </button>
-    <button type="button" class="nav-item updates-btn" id="nav-posts" data-target="view-posts" onclick="switchView('view-posts')">
-      <span class="nav-ico">📢</span>
-      <span>التحديثات</span>
-    </button>
-    <button type="button" class="nav-item" id="nav-books" data-target="view-books" onclick="switchView('view-books')">
-      <span class="nav-ico">📚</span>
-      <span>مكتبتي</span>
-    </button>
-    <button type="button" class="nav-item" id="nav-awareness" data-target="view-awareness" onclick="switchView('view-awareness')">
-      <span class="nav-ico">💡</span>
-      <span>الوعي</span>
-    </button>
-    <button type="button" class="nav-item" id="nav-ai" data-target="view-ai" onclick="switchView('view-ai')">
-      <span class="nav-ico">💬</span>
-      <span>لوميك</span>
-    </button>
+  <!-- الشريط السفلي الثابت (5 أزرار مطلوبة) -->
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button type="button" class="nav-item active" id="nav-home" data-target="view-home" onclick="switchView('view-home')"><span class="ico">🏠</span><span>الرئيسية</span></button>
+    <button type="button" class="nav-item updates-tab" id="nav-posts" data-target="view-posts" onclick="switchView('view-posts')"><span class="ico">📢</span><span>التحديثات</span></button>
+    <button type="button" class="nav-item" id="nav-books" data-target="view-books" onclick="switchView('view-books')"><span class="ico">📚</span><span>مكتبتي</span></button>
+    <button type="button" class="nav-item" id="nav-awareness" data-target="view-awareness" onclick="switchView('view-awareness')"><span class="ico">💡</span><span>الوعي</span></button>
+    <button type="button" class="nav-item" id="nav-ai" data-target="view-ai" onclick="switchView('view-ai')"><span class="ico">💬</span><span>لوميك</span></button>
   </nav>
 </div>
 
-<!-- قارئ الكتب / كتب الوعي (سحب عمودي طبيعي من الأعلى للأسفل) -->
-<div id="bookReaderModal" class="modal-overlay">
+<!-- قارئ الكتب / الوعي (سحب عمودي) -->
+<div id="readerModal" class="modal-overlay">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h3 id="readerBookTitle" style="color:#E8D282; font-size:1rem;">الكتاب</h3>
-      <button type="button" class="btn-white btn-sm" onclick="closeModal('bookReaderModal')">✖ إغلاق</button>
+      <h3 id="readerTitle" style="color:#E8D282; font-size:1rem;">الكتاب</h3>
+      <button type="button" class="btn-white btn-sm" onclick="closeModal('readerModal')">✖ إغلاق</button>
     </div>
     <div style="display:flex; gap:6px; margin-bottom:8px;">
       <button type="button" class="chip-btn" onclick="changeReaderFont(2)">A+</button>
       <button type="button" class="chip-btn" onclick="changeReaderFont(-2)">A-</button>
-      <button type="button" class="chip-btn" onclick="toggleReaderNight()">🌙 ليلي</button>
+      <button type="button" class="chip-btn" onclick="document.getElementById('readerScroll').classList.toggle('dark')">🌙 ليلي</button>
     </div>
-    <div id="readerScrollContent" class="pdf-scroll-reader"></div>
+    <div id="readerScroll" class="pdf-scroll"></div>
   </div>
 </div>
 
 <!-- تعديل الجدول -->
-<div id="scheduleModal" class="modal-overlay">
+<div id="schedModal" class="modal-overlay">
   <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h3 style="color:#E8D282;">🗓️ تعديل الجدول</h3>
-      <button type="button" class="btn-white btn-sm" onclick="closeModal('scheduleModal')">إغلاق</button>
-    </div>
-    <div id="fullScheduleEditorContainer"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><h3 style="color:#E8D282;">🗓️ تعديل الجدول</h3><button type="button" class="btn-white btn-sm" onclick="closeModal('schedModal')">إغلاق</button></div>
+    <div id="schedEditorBody"></div>
   </div>
 </div>
 
 <!-- تعديل الحساب -->
-<div id="editProfileModal" class="modal-overlay">
+<div id="editProfModal" class="modal-overlay">
   <div class="modal-card">
     <h3 style="color:#E8D282; margin-bottom:8px;">✏️ تعديل الحساب</h3>
-    <div class="input-group"><label class="input-label">الاسم</label><input type="text" id="editProfName" class="input-field" style="padding:9px;" /></div>
-    <div class="input-group"><label class="input-label">الهاتف / البريد</label><input type="text" id="editProfPhone" class="input-field" style="padding:9px;" /></div>
-    <div style="display:flex; gap:8px;">
-      <button type="button" class="btn-gold" onclick="saveEditedProfile()">حفظ</button>
-      <button type="button" class="btn-white" onclick="closeModal('editProfileModal')">إلغاء</button>
-    </div>
+    <div class="input-group"><label class="input-label">الاسم</label><input type="text" id="epName" class="input-field" style="padding:8px;" /></div>
+    <div class="input-group"><label class="input-label">الهاتف / البريد</label><input type="text" id="epId" class="input-field" style="padding:8px;" /></div>
+    <div style="display:flex; gap:8px;"><button type="button" class="btn-gold" onclick="saveProfile()">حفظ</button><button type="button" class="btn-white" onclick="closeModal('editProfModal')">إلغاء</button></div>
   </div>
 </div>
 
 <!-- رمز المدير -->
-<div id="adminPinModal" class="modal-overlay">
+<div id="pinModal" class="modal-overlay">
   <div class="modal-card" style="text-align:center;">
-    <h3 style="color:#E8D282; margin-bottom:6px;">🛡️ رمز الإدارة</h3>
-    <input type="password" id="adminPinInput" class="input-field" style="text-align:center; letter-spacing:5px; padding:9px;" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
-    <div style="display:flex; gap:8px; margin-top:10px;">
-      <button type="button" class="btn-gold" onclick="verifyAdminPin()">دخول</button>
-      <button type="button" class="btn-white" onclick="closeModal('adminPinModal')">إلغاء</button>
-    </div>
+    <h3 style="color:#E8D282; margin-bottom:8px;">🛡️ رمز الإدارة</h3>
+    <input type="password" id="pinInp" class="input-field" style="text-align:center; letter-spacing:5px;" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()" />
+    <div style="display:flex; gap:8px; margin-top:10px;"><button type="button" class="btn-gold" onclick="checkPin()">دخول</button><button type="button" class="btn-white" onclick="closeModal('pinModal')">إلغاء</button></div>
   </div>
 </div>
 
 <script>
-  const STORAGE_KEY = 'LOMEK_2027_MASTER_STATE_V2';
+  const STORE_KEY = 'LOMEK_2027_FULL_V3';
+  const UNI_NAMES = ['الطب','طب الاسنان','الصيدلة','الهندسة','القانون','التربية','الآداب','العلوم','الادارة والاقتصاد','التمريض','الزراعة','الطب البيطري','الفنون الجميلة','الاعلام','العلوم الاسلامية','تقنيات الحاسوب','اللغات','التربية البدنية','العلوم السياسية','التقنيات الطبية'];
 
-  function createInitialState() {
+  function makeInitialState() {
+    const primary = [1,2,3,4,5,6].map(n => ({
+      id: 'p'+n, name: `الصف ${n} الابتدائي`, enabled: true,
+      books: [{ id: 'bp'+n, title: `منهج الابتدائي ${n} PDF`, pages: 120+n*10, color: '#1D4ED8', icon: '📘' }]
+    }));
+
+    const interGrades = (prefix, tag) => [1,2,3].map(n => ({
+      id: prefix+n, name: `الصف ${n} المتوسط (${tag})`, enabled: true,
+      books: [{ id: 'b'+prefix+n, title: `كتاب ${tag} ${n} PDF`, pages: 150, color: '#047857', icon: '📗' }]
+    }));
+
+    const prepGrades = (prefix, tag) => [4,5,6].map(n => ({
+      id: prefix+n, name: `الصف ${n} الاعدادي (${tag})`, enabled: true,
+      books: [{ id: 'b'+prefix+n, title: `كتاب ${tag} ${n} PDF`, pages: 190, color: '#B45309', icon: '📙' }]
+    }));
+
+    const university = UNI_NAMES.map((name, i) => ({
+      id: 'uni_'+i, name, enabled: true,
+      stages: [1,2,3,4].map(s => ({
+        id: `u_${i}_${s}`, name: `المرحلة ${s}`, enabled: true,
+        books: [{ id: `bu_${i}_${s}`, title: `${name} - م${s} PDF`, pages: 210, color: '#4F46E5', icon: '🎓' }]
+      }))
+    }));
+
     return {
       adminPin: '1234',
       mastercards: [
-        { holder: 'إدارة منصة LOMEK التعليمية', number: '5392 •••• •••• 8841' },
-        { holder: 'حساب الاشتراكات الرسمي - العراق', number: '5411 •••• •••• 3092' },
-        { holder: 'الدعم المالي المباشر LOMEK', number: '5289 •••• •••• 7710' }
+        { holder: 'إدارة LOMEK التعليمية', number: '5392 •••• •••• 8841' },
+        { holder: 'الاشتراكات - العراق', number: '5411 •••• •••• 3092' },
+        { holder: 'الدعم المباشر', number: '5289 •••• •••• 7710' }
       ],
-      pricing: {
-        freeAiLimit: 5,
-        freeDays: 7,
-        basicPrice: 5000,
-        basicAiLimit: 13,
-        proPrice: 10000,
-        proAiLimit: 50
+      pricing: { freeAi: 5, freeDays: 7, basicPrice: 5000, basicAi: 13, proPrice: 10000, proAi: 50 },
+      planPerms: {
+        free: { books: false, schedule: false, awareness: true, posts: true, languages: false },
+        basic: { books: true, schedule: true, awareness: true, posts: true, languages: true },
+        pro: { books: true, schedule: true, awareness: true, posts: true, languages: true }
       },
       modules: {
         home: { label: 'الرئيسية', enabled: true },
@@ -1170,731 +517,101 @@
         languages: { label: 'اللغات', enabled: true }
       },
       hierarchy: {
-        primary: [
-          { id: 'p1', name: 'الاول الابتدائي', enabled: true, books: [{ id: 'bp1', title: 'قراءتي PDF', pages: 120, color: '#1D4ED8', icon: '📖' }] },
-          { id: 'p6', name: 'السادس الابتدائي', enabled: true, books: [{ id: 'bp6', title: 'الرياضيات PDF', pages: 180, color: '#B45309', icon: '📊' }] }
-        ],
-        preparatory: [
-          {
-            id: 'islamic',
-            name: 'الإسلامي',
-            enabled: true,
-            grades: [
-              {
-                id: 'pis4', name: 'الرابع الاعدادي', enabled: true,
-                books: [
-                  { id: 'bpis1', title: 'الرياضيات PDF', pages: 160, color: '#1D4ED8', icon: '📐' },
-                  { id: 'bpis2', title: 'اللغة الانكليزية PDF', pages: 135, color: '#4F46E5', icon: '🔤' },
-                  { id: 'bpis3', title: 'الفقه PDF', pages: 180, color: '#047857', icon: '🕌' }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'sci',
-            name: 'العلمي',
-            enabled: true,
-            grades: [
-              {
-                id: 'ps6', name: 'السادس الاعدادي', enabled: true,
-                books: [
-                  { id: 'bps1', title: 'الرياضيات العلمي PDF', pages: 260, color: '#1D4ED8', icon: '📐' },
-                  { id: 'bps2', title: 'الفيزياء العلمي PDF', pages: 245, color: '#B91C1C', icon: '⚡' }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      awarenessBooks: [
-        { id: 'awb1', title: 'كتاب قصص النجاح PDF', pages: 95, enabled: true, summary: 'فصول كاملة من قصص النجاح الواقعية، قابلة للسحب والقراءة من الأعلى للأسفل.' },
-        { id: 'awb2', title: 'كتاب تنظيم الوقت الذكي PDF', pages: 80, enabled: true, summary: 'دليل عملي لتقسيم اليوم الدراسي والمراجعة الفعالة.' },
-        { id: 'awb3', title: 'كتاب تطوير الذات PDF', pages: 110, enabled: true, summary: 'أساسيات بناء العادات اليومية وتطوير المهارات.' },
-        { id: 'awb4', title: 'كتاب الثقة بالنفس PDF', pages: 75, enabled: true, summary: 'خطوات عملية لتجاوز رهبة الامتحانات.' },
-        { id: 'awb5', title: 'كتاب التفكير الإيجابي PDF', pages: 88, enabled: true, summary: 'أدوات ذهنية للتعامل مع الضغوط الدراسية.' }
-      ],
-      languages: [
-        {
-          id: 'lang_en',
-          name: 'الإنجليزية',
-          flag: '🇬🇧',
-          enabled: true,
-          words: [{ foreign: 'Apple', arabic: 'تفاحة' }, { foreign: 'Success', arabic: 'نجاح' }],
-          reading: { title: 'Daily Study', foreignText: 'Consistent effort leads to excellence.', arabicTrans: 'الجهد المستمر يقود إلى التفوق.' },
-          tip: 'احفظ الكلمة في جملة.',
-          grammar: 'Present Simple للوقائع والعادات.'
+        primary,
+        intermediate: {
+          general: interGrades('ig', 'العامة'),
+          islamic: { sunni: interGrades('is', 'وقف سني'), shia: interGrades('ish', 'وقف شيعي') }
         },
-        {
-          id: 'lang_tr',
-          name: 'التركية',
-          flag: '🇹🇷',
-          enabled: false,
-          words: [{ foreign: 'Kitap', arabic: 'كتاب' }, { foreign: 'Başarı', arabic: 'نجاح' }],
-          reading: { title: 'Her Gün', foreignText: 'Başarı sabır ister.', arabicTrans: 'النجاح يتطلب الصبر.' },
-          tip: 'كرر الكلمات بصوت واضح.',
-          grammar: 'التوافق الصوتي.'
-        }
+        preparatory: [
+          { id: 'sci', name: 'العلمي', enabled: true, grades: prepGrades('ps', 'العلمي') },
+          { id: 'lit', name: 'الأدبي', enabled: true, grades: prepGrades('pl', 'الأدبي') },
+          { id: 'islamic', name: 'الإسلامي', enabled: true, waqf: { sunni: prepGrades('pis', 'وقف سني'), shia: prepGrades('pish', 'وقف شيعي') } },
+          { id: 'nursing', name: 'التمريض', enabled: true, grades: prepGrades('pn', 'التمريض') }
+        ],
+        university
+      },
+      awarenessBooks: [1,2,3,4,5].map(n => ({ id: 'aw'+n, title: `كتاب الوعي ${n} PDF`, pages: 80+n*10, enabled: true, summary: `محتوى كتاب الوعي رقم ${n} جاهز للسحب العمودي.` })),
+      languages: [
+        { id: 'lang_en', name: 'الإنجليزية', flag: '🇬🇧', enabled: true, words: [{ foreign: 'Apple', arabic: 'تفاحة' }, { foreign: 'Success', arabic: 'نجاح' }], reading: { title: 'Daily Study', foreignText: 'Consistency builds mastery.', arabicTrans: 'الاستمرارية تبني الإتقان.' }, tip: 'احفظ الكلمة بجملة.', grammar: 'Present Simple.' },
+        { id: 'lang_tr', name: 'التركية', flag: '🇹🇷', enabled: false, words: [{ foreign: 'Kitap', arabic: 'كتاب' }], reading: { title: 'Okuma', foreignText: 'Başarı seninle.', arabicTrans: 'النجاح معك.' }, tip: 'كرر النطق.', grammar: 'التوافق الصوتي.' }
       ],
       posts: [
-        {
-          id: 'post_1',
-          image: '📚✨',
-          text: 'تحديث LOMEK 2027: تم تفعيل القراءة بالسحب العمودي وتحديث مكتبة الوعي بـ 5 كتب PDF.',
-          date: '2026-12-22',
-          likes: 120,
-          shares: 19,
-          likedByMe: false,
-          comments: [{ author: 'إدارة LOMEK', text: 'بالتوفيق لجميع الطلبة.' }]
-        }
+        { id: 'p1', image: '🎓✨', text: 'تحديث LOMEK 2027: سحب يمين ويسار، تحكم إداري كامل، و5 كتب PDF للوعي.', date: '2026-12-22', likes: 95, shares: 14, likedByMe: false, comments: [{ author: 'إدارة LOMEK', text: 'أهلاً بكم.' }] }
       ],
       registeredUsers: [],
-      stats: { proSubscribers: 124, basicSubscribers: 340, totalIncome: 2940000 }
+      stats: { pro: 124, basic: 340, income: 2940000 }
     };
   }
 
-  let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || createInitialState();
-  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+  let state = JSON.parse(localStorage.getItem(STORE_KEY)) || makeInitialState();
+  function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
-  let currentUser = JSON.parse(localStorage.getItem('LOMEK_CURRENT_USER')) || null;
-  let userPrefs = JSON.parse(localStorage.getItem('LOMEK_USER_PREFS')) || { notif: true, dark: true, sound: true, fontScale: 1 };
-  let userSchedule = JSON.parse(localStorage.getItem('LOMEK_USER_SCHEDULE')) || {};
-  let aiUsageToday = JSON.parse(localStorage.getItem('LOMEK_AI_USAGE')) || { date: new Date().toISOString().slice(0, 10), count: 1 };
-  let activeLangId = 'lang_en';
-  let readerFontSize = 16;
+  let user = JSON.parse(localStorage.getItem('LOMEK_USER')) || null;
+  let prefs = JSON.parse(localStorage.getItem('LOMEK_PREFS')) || { notif: true, dark: true, sound: true, font: 1 };
+  let sched = JSON.parse(localStorage.getItem('LOMEK_SCHED')) || {};
+  let aiUsage = JSON.parse(localStorage.getItem('LOMEK_AI_USAGE')) || { date: new Date().toISOString().slice(0,10), count: 1 };
+  let activeLang = 'lang_en';
+  let readerFont = 16;
 
-  function saveCurrentUser() {
-    if (currentUser) localStorage.setItem('LOMEK_CURRENT_USER', JSON.stringify(currentUser));
-    else localStorage.removeItem('LOMEK_CURRENT_USER');
-  }
+  function saveUser() { if (user) localStorage.setItem('LOMEK_USER', JSON.stringify(user)); else localStorage.removeItem('LOMEK_USER'); }
+  function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2600); }
+  function toggleTopDrawer() { document.getElementById('topDrawer').classList.toggle('open'); }
+  function toggleLomekDrawer() { document.getElementById('lomekDrawer').classList.toggle('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  function showToast(msg) {
-    const t = document.getElementById('goldToast');
-    t.textContent = msg;
-    t.style.display = 'block';
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
-  }
+  const SWIPE_ORDER = ['view-home', 'view-posts', 'view-books', 'view-awareness', 'view-ai'];
 
-  function applyModuleLabelsAndVisibility() {
-    const map = [
-      ['nav-home', 'home', '🏠'],
-      ['nav-posts', 'posts', '📢'],
-      ['nav-books', 'books', '📚'],
-      ['nav-awareness', 'awareness', '💡'],
-      ['nav-ai', 'ai', '💬']
-    ];
-    map.forEach(([btnId, key, ico]) => {
-      const btn = document.getElementById(btnId);
-      const mod = appState.modules[key];
-      if (!btn || !mod) return;
-      btn.style.display = mod.enabled ? 'flex' : 'none';
-      btn.innerHTML = `<span class="nav-ico">${ico}</span><span>${mod.label}</span>`;
+  function applyModules() {
+    const map = [['nav-home','home','🏠'],['nav-posts','posts','📢'],['nav-books','books','📚'],['nav-awareness','awareness','💡'],['nav-ai','ai','💬']];
+    map.forEach(([id,k,ico]) => {
+      const el = document.getElementById(id);
+      if (!el || !state.modules[k]) return;
+      el.style.display = state.modules[k].enabled ? 'flex' : 'none';
+      el.innerHTML = `<span class="ico">${ico}</span><span>${state.modules[k].label}</span>`;
     });
   }
 
   function switchView(viewId) {
-    const modKeyMap = {
-      'view-home': 'home',
-      'view-posts': 'posts',
-      'view-books': 'books',
-      'view-awareness': 'awareness',
-      'view-ai': 'ai',
-      'view-languages': 'languages'
-    };
-    const mk = modKeyMap[viewId];
-    if (mk && appState.modules[mk] && !appState.modules[mk].enabled) {
-      showToast('هذا القسم متوقف حالياً من الإدارة');
-      return;
-    }
+    const modMap = { 'view-home':'home','view-posts':'posts','view-books':'books','view-awareness':'awareness','view-ai':'ai','view-languages':'languages' };
+    if (modMap[viewId] && state.modules[modMap[viewId]] && !state.modules[modMap[viewId]].enabled) return toast('هذا القسم مطفي من الإدارة');
 
     document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-    const target = document.getElementById(viewId);
-    if (target) target.classList.add('active');
+    document.getElementById(viewId)?.classList.add('active');
 
-    const studentPages = ['view-home', 'view-posts', 'view-books', 'view-awareness', 'view-ai', 'view-languages', 'view-pro', 'view-settings'];
-    const nav = document.getElementById('studentBottomNav');
-    if (studentPages.includes(viewId)) {
+    const nav = document.getElementById('bottomNav');
+    if (['view-home','view-posts','view-books','view-awareness','view-ai','view-languages','view-pro','view-settings'].includes(viewId)) {
       nav.classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.target === viewId));
-    } else {
-      nav.classList.add('hidden');
-    }
+    } else nav.classList.add('hidden');
 
     document.getElementById('scrollStage').scrollTop = 0;
 
-    if (viewId === 'view-home') renderHomeView();
-    if (viewId === 'view-books') renderBooksView();
-    if (viewId === 'view-posts') renderPostsView();
-    if (viewId === 'view-awareness') renderAwarenessView();
-    if (viewId === 'view-ai') renderAIView();
-    if (viewId === 'view-languages') renderLanguagesView();
-    if (viewId === 'view-pro') renderProView();
-    if (viewId === 'view-settings') renderSettingsView();
-    if (viewId === 'view-admin') renderAdminPanel();
+    if (viewId === 'view-home') renderHome();
+    if (viewId === 'view-books') renderBooks();
+    if (viewId === 'view-posts') renderPosts();
+    if (viewId === 'view-awareness') renderAwareness();
+    if (viewId === 'view-ai') renderAI();
+    if (viewId === 'view-languages') renderLanguages();
+    if (viewId === 'view-pro') renderPro();
+    if (viewId === 'view-settings') renderSettings();
+    if (viewId === 'view-admin') renderAdmin();
   }
 
-  /* سحب الصفحة من الأعلى للأسفل مثل فيسبوك وانستقرام */
-  (function initPullToRefresh() {
+  /* سحب الشاشة يمين ويسار لتغيير الواجهات + سحب للأسفل للتحديث */
+  (function initGestures() {
     const stage = document.getElementById('scrollStage');
-    const ind = document.getElementById('pullIndicator');
-    let startY = 0;
-    stage.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
-    stage.addEventListener('touchmove', (e) => {
-      if (stage.scrollTop <= 0 && e.touches[0].clientY - startY > 65) {
-        ind.classList.add('visible');
-      }
+    const bar = document.getElementById('pullBar');
+    let sx = 0, sy = 0;
+    stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchmove', e => {
+      if (stage.scrollTop <= 0 && e.touches[0].clientY - sy > 65) bar.classList.add('show');
     }, { passive: true });
-    stage.addEventListener('touchend', () => {
-      if (ind.classList.contains('visible')) {
-        setTimeout(() => {
-          ind.classList.remove('visible');
-          showToast('تم التحديث ✓');
-        }, 450);
-      }
-    });
-  })();
-
-  function togglePass(id, btn) {
-    const inp = document.getElementById(id);
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-    btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
-  }
-
-  function handleForgotPass() {
-    const val = document.getElementById('loginIdentifier').value.trim();
-    showToast(val ? 'تم إرسال رمز الاستعادة إلى ' + val : 'اكتب رقم الهاتف أو البريد أولاً');
-  }
-
-  function handleLogin() {
-    const idVal = document.getElementById('loginIdentifier').value.trim();
-    if (!idVal) return showToast('أدخل رقم الهاتف أو البريد أولاً');
-    const found = appState.registeredUsers.find(u => u.identifier === idVal);
-    if (!found) {
-      document.getElementById('regIdentifier').value = idVal;
-      onStageChange();
-      switchView('view-register');
-      showToast('أنشئ حساباً أولاً');
-      return;
-    }
-    currentUser = found;
-    saveCurrentUser();
-    applyModuleLabelsAndVisibility();
-    switchView('view-home');
-  }
-
-  function loginAsGuest() {
-    currentUser = { name: 'ضيف', identifier: 'guest', stage: 'preparatory', branchId: 'islamic', gradeIndex: 0, gradeName: 'الرابع الاعدادي', plan: 'free', isGuest: true };
-    saveCurrentUser();
-    applyModuleLabelsAndVisibility();
-    switchView('view-home');
-  }
-
-  function onStageChange() {
-    const stage = document.getElementById('regStage').value;
-    const wrap = document.getElementById('dynamicAcademicFields');
-    if (stage === 'primary') {
-      wrap.innerHTML = `<div class="input-group"><label class="input-label">الصف</label><select id="regGrade" class="input-field">${appState.hierarchy.primary.map(g => `<option value="${g.id}">${g.name}</option>`).join('')}</select></div>`;
-    } else if (stage === 'preparatory') {
-      wrap.innerHTML = `<div class="input-group"><label class="input-label">الفرع</label><select id="regPrepBranch" class="input-field">${appState.hierarchy.preparatory.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select></div>`;
-    } else {
-      wrap.innerHTML = `<div class="input-group"><label class="input-label">القسم / التخصص</label><input type="text" id="regDept" class="input-field" placeholder="مثال: الطب أو الهندسة" /></div>`;
-    }
-  }
-
-  function handleRegister() {
-    const name = document.getElementById('regName').value.trim() || 'طالب جديد';
-    const identifier = document.getElementById('regIdentifier').value.trim() || ('0770' + Math.floor(1000000 + Math.random() * 9000000));
-    const stage = document.getElementById('regStage').value;
-    const user = {
-      name, identifier, stage, gradeIndex: 0,
-      branchId: document.getElementById('regPrepBranch')?.value || 'islamic',
-      gradeId: document.getElementById('regGrade')?.value || 'p1',
-      gradeName: stage === 'primary' ? 'الابتدائية' : stage === 'preparatory' ? 'الإعدادية' : 'الجامعة',
-      plan: 'free'
-    };
-    appState.registeredUsers = appState.registeredUsers.filter(u => u.identifier !== identifier);
-    appState.registeredUsers.push(user);
-    saveState();
-    currentUser = user;
-    saveCurrentUser();
-    document.getElementById('postRegBasicPrice').textContent = appState.pricing.basicPrice + ' د.ع';
-    document.getElementById('postRegProPrice').textContent = appState.pricing.proPrice + ' د.ع';
-    switchView('view-post-register-sub');
-  }
-
-  function choosePlanAndEnter(plan) {
-    currentUser.plan = plan;
-    saveCurrentUser();
-    applyModuleLabelsAndVisibility();
-    switchView('view-home');
-  }
-
-  function getStudentBooks() {
-    if (!currentUser || currentUser.plan === 'free') return []; // المجاني بدون كتب PDF حسب المطلوب
-    if (currentUser.stage === 'primary') {
-      const g = appState.hierarchy.primary.find(x => x.id === currentUser.gradeId) || appState.hierarchy.primary[0];
-      return g && g.enabled ? g.books : [];
-    }
-    const br = appState.hierarchy.preparatory.find(b => b.id === currentUser.branchId) || appState.hierarchy.preparatory[0];
-    const g = br?.grades?.[0];
-    return br && br.enabled && g && g.enabled ? g.books : [];
-  }
-
-  function renderHomeView() {
-    if (!currentUser) return;
-    document.getElementById('homeStudentName').textContent = currentUser.name;
-    document.getElementById('homeStudentMeta').textContent = currentUser.gradeName || 'طالب LOMEK';
-    const labels = { free: 'مجاني', basic: 'عادي ⭐', pro: 'PRO 👑' };
-    document.getElementById('homePlanBadge').textContent = labels[currentUser.plan] || 'مجاني';
-
-    const books = getStudentBooks();
-    document.getElementById('homeBooksCountBadge').textContent = books.length + ' كتب';
-    const grid = document.getElementById('homeBooksGrid');
-    if (currentUser.plan === 'free') {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:12px; font-size:0.84rem; color:#E8D282;">الاشتراك المجاني لا يتضمن كتب PDF. فعّل العادي أو PRO لعرض كتبك.</div>`;
-    } else {
-      grid.innerHTML = books.map(b => bookCardHTML(b)).join('');
-    }
-    renderScheduleTable();
-  }
-
-  function renderBooksView() {
-    const grid = document.getElementById('fullBooksGrid');
-    if (!currentUser || currentUser.plan === 'free') {
-      document.getElementById('booksSubtitle').textContent = 'الاشتراك المجاني لا يتضمن كتب PDF.';
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:14px;"><button type="button" class="btn-gold" onclick="switchView('view-pro')">ترقية الاشتراك لعرض الكتب</button></div>`;
-      return;
-    }
-    const books = getStudentBooks();
-    document.getElementById('booksSubtitle').textContent = 'كتبك المعتمدة فقط';
-    grid.innerHTML = books.map(b => bookCardHTML(b)).join('');
-  }
-
-  function bookCardHTML(b) {
-    return `<div class="book-3d-card" onclick="openScrollBookReader('${b.title.replace(/'/g, "\\'")}', ${b.pages}, 'محتوى الكتاب الدراسي PDF متاح للسحب والقراءة من الأعلى للأسفل.')">
-      <div class="book-cover-3d" style="background:linear-gradient(145deg,${b.color},#061021);"><span>${b.icon}</span></div>
-      <div style="font-weight:900; color:#E8D282; font-size:0.88rem;">${b.title}</div>
-      <div style="font-size:0.74rem; color:#CBD5E1;">${b.pages} صفحة</div>
-    </div>`;
-  }
-
-  function openScrollBookReader(title, pages, summary) {
-    document.getElementById('readerBookTitle').textContent = '📖 ' + title;
-    const box = document.getElementById('readerScrollContent');
-    box.style.fontSize = readerFontSize + 'px';
-    let pagesHtml = `<p style="margin-bottom:10px; color:#B45309; font-weight:900;">${summary}</p>`;
-    for (let i = 1; i <= Math.min(pages, 12); i++) {
-      pagesHtml += `<div style="margin-bottom:14px; padding-bottom:10px; border-bottom:1px dashed rgba(180,83,9,0.35);">
-        <strong>صفحة ${i}</strong> — نص الدرس والمفاهيم المقررة في ${title} مع الأمثلة والشرح المبسط.
-      </div>`;
-    }
-    box.innerHTML = pagesHtml;
-    box.scrollTop = 0;
-    document.getElementById('bookReaderModal').classList.add('open');
-  }
-
-  function changeReaderFont(d) {
-    readerFontSize = Math.min(24, Math.max(13, readerFontSize + d));
-    document.getElementById('readerScrollContent').style.fontSize = readerFontSize + 'px';
-  }
-
-  function toggleReaderNight() {
-    document.getElementById('readerScrollContent').classList.toggle('dark-reader');
-  }
-
-  const DAYS_LIST = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
-  function renderScheduleTable() {
-    const tbl = document.getElementById('homeScheduleTable');
-    let html = `<thead><tr><th>الحصة</th>${DAYS_LIST.map(d => `<th>${d}</th>`).join('')}</tr></thead><tbody>`;
-    for (let p = 1; p <= 6; p++) {
-      html += `<tr><td style="color:#E8D282;">حصة ${p}</td>`;
-      for (let d = 0; d < 6; d++) {
-        const k = `${d}_${p}`;
-        html += `<td onclick="editScheduleCell('${k}', '${DAYS_LIST[d]} - حصة ${p}')">${userSchedule[k] || '+'}</td>`;
-      }
-      html += `</tr>`;
-    }
-    tbl.innerHTML = html + '</tbody>';
-  }
-
-  function editScheduleCell(k, label) {
-    const val = prompt('اكتب المادة لـ ' + label, userSchedule[k] || '');
-    if (val !== null) {
-      userSchedule[k] = val.trim();
-      localStorage.setItem('LOMEK_USER_SCHEDULE', JSON.stringify(userSchedule));
-      renderScheduleTable();
-    }
-  }
-
-  function openScheduleEditorModal() {
-    const wrap = document.getElementById('fullScheduleEditorContainer');
-    wrap.innerHTML = DAYS_LIST.map((d, dIdx) => `
-      <div style="margin-bottom:10px; border:1px solid rgba(230,194,83,0.4); border-radius:12px; padding:8px;">
-        <div style="font-weight:900; color:#E8D282; margin-bottom:5px;">${d}</div>
-        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:5px;">
-          ${[1,2,3,4,5,6].map(p => `<input type="text" class="input-field" style="padding:6px; font-size:0.8rem;" placeholder="حصة ${p}" value="${userSchedule[dIdx+'_'+p]||''}" onchange="userSchedule['${dIdx}_${p}']=this.value.trim();localStorage.setItem('LOMEK_USER_SCHEDULE',JSON.stringify(userSchedule));renderScheduleTable();" />`).join('')}
-        </div>
-      </div>
-    `).join('');
-    document.getElementById('scheduleModal').classList.add('open');
-  }
-
-  /* التحديثات: تفاعل كامل للطالب (لايك، تعليق، مشاركة) */
-  function renderPostsView() {
-    const feed = document.getElementById('postsFeedList');
-    feed.innerHTML = appState.posts.map((post, i) => `
-      <div class="gold-card" style="margin:10px 0;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span class="badge-gold">إدارة LOMEK</span>
-          <span style="font-size:0.75rem; color:#CBD5E1;">${post.date}</span>
-        </div>
-        <div style="background:rgba(5,14,29,0.7); border-radius:12px; padding:12px; text-align:center; font-size:1.8rem; margin-bottom:8px;">${post.image}</div>
-        <p style="font-size:0.9rem; line-height:1.6; margin-bottom:10px;">${post.text}</p>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="${post.likedByMe ? 'btn-gold btn-sm' : 'btn-white btn-sm'}" style="flex:1;" onclick="toggleLikePost(${i})">👍 إعجاب (${post.likes})</button>
-          <button type="button" class="btn-white btn-sm" style="flex:1;" onclick="document.getElementById('cInp_${i}').focus()">💬 تعليق (${post.comments.length})</button>
-          <button type="button" class="btn-white btn-sm" style="flex:1;" onclick="sharePost(${i})">↗️ مشاركة (${post.shares || 0})</button>
-        </div>
-        <div style="margin-top:8px; display:flex; flex-direction:column; gap:5px;">
-          ${post.comments.map(c => `<div style="background:rgba(5,14,29,0.65); padding:6px 9px; border-radius:9px; font-size:0.8rem;"><strong style="color:#E8D282;">${c.author}:</strong> ${c.text}</div>`).join('')}
-        </div>
-        <div style="display:flex; gap:6px; margin-top:7px;">
-          <input type="text" id="cInp_${i}" class="input-field" style="padding:7px 10px; font-size:0.82rem;" placeholder="اكتب تعليقك..." onkeydown="if(event.key==='Enter') addComment(${i})" />
-          <button type="button" class="btn-gold btn-sm" onclick="addComment(${i})">إرسال</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function toggleLikePost(i) {
-    const p = appState.posts[i];
-    p.likedByMe = !p.likedByMe;
-    p.likes += p.likedByMe ? 1 : -1;
-    saveState(); renderPostsView();
-  }
-  function sharePost(i) {
-    appState.posts[i].shares = (appState.posts[i].shares || 0) + 1;
-    saveState(); renderPostsView(); showToast('تم نسخ رابط المنشور للمشاركة ↗️');
-  }
-  function addComment(i) {
-    const inp = document.getElementById('cInp_' + i);
-    const txt = inp.value.trim();
-    if (!txt) return;
-    appState.posts[i].comments.push({ author: currentUser?.name || 'طالب', text: txt });
-    saveState(); renderPostsView();
-  }
-
-  /* مكتبة الوعي: 5 كتب PDF */
-  function renderAwarenessView() {
-    const wrap = document.getElementById('awarenessBooksList');
-    const books = appState.awarenessBooks.filter(b => b.enabled);
-    wrap.innerHTML = books.map(b => `
-      <div class="gold-card" style="margin:9px 0;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h3 style="color:#E8D282; font-size:1rem;">📕 ${b.title}</h3>
-            <p style="font-size:0.78rem; color:#CBD5E1;">${b.pages} صفحة • سحب عمودي</p>
-          </div>
-          <button type="button" class="btn-gold btn-sm" onclick="openScrollBookReader('${b.title.replace(/'/g, "\\'")}', ${b.pages}, '${b.summary.replace(/'/g, "\\'")}')">قراءة</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  /* لوميك LOMEK */
-  function getAILimit() {
-    if (!currentUser) return appState.pricing.freeAiLimit;
-    if (currentUser.plan === 'pro') return Number(appState.pricing.proAiLimit);
-    if (currentUser.plan === 'basic') return Number(appState.pricing.basicAiLimit);
-    return Number(appState.pricing.freeAiLimit);
-  }
-
-  function renderAIView() {
-    const today = new Date().toISOString().slice(0, 10);
-    if (aiUsageToday.date !== today) aiUsageToday = { date: today, count: 0 };
-    document.getElementById('aiCounterBadge').textContent = `${aiUsageToday.count} / ${getAILimit()}`;
-    const box = document.getElementById('aiChatBox');
-    if (!box.innerHTML.trim()) {
-      box.innerHTML = `<div class="msg-ai">أهلاً بك في <strong>لوميك LOMEK</strong>. اسأل عن أي مادة من المنهج الدراسي.</div>`;
-    }
-  }
-
-  function toggleLomekDrawer() {
-    document.getElementById('lomekDrawer').classList.toggle('open');
-  }
-
-  function sendQuickAI(prefix) {
-    const inp = document.getElementById('aiQuestionInput');
-    inp.value = prefix + ': ';
-    inp.focus();
-    document.getElementById('lomekDrawer').classList.remove('open');
-  }
-
-  function sendAIMessage(customText = null) {
-    const inp = document.getElementById('aiQuestionInput');
-    const txt = customText || inp.value.trim();
-    if (!txt) return;
-    const limit = getAILimit();
-    if (aiUsageToday.count >= limit) return showToast(`وصلت للحد اليومي (${limit})`);
-
-    const box = document.getElementById('aiChatBox');
-    box.innerHTML += `<div class="msg-student">${txt}</div>`;
-    if (!customText) inp.value = '';
-    aiUsageToday.count += 1;
-    localStorage.setItem('LOMEK_AI_USAGE', JSON.stringify(aiUsageToday));
-    document.getElementById('aiCounterBadge').textContent = `${aiUsageToday.count} / ${limit}`;
-
-    box.innerHTML += `<div class="msg-ai"><strong>لوميك LOMEK:</strong> إجابة منهجية واضحة لـ "${txt}" خطوة بخطوة.</div>`;
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function handleAIImageUpload(e) {
-    const f = e.target.files?.[0];
-    if (f) sendAIMessage('📷 صورة تمرين: ' + f.name);
-    e.target.value = '';
-  }
-
-  function handleVoiceInput() {
-    showToast('🎤 اكتب سؤالك في حقل المراسلة');
-    document.getElementById('aiQuestionInput').focus();
-  }
-
-  /* اللغات: الإنجليزية ظاهرة افتراضياً للطلاب */
-  function renderLanguagesView() {
-    const enabled = appState.languages.filter(l => l.enabled);
-    if (!enabled.some(l => l.id === activeLangId)) activeLangId = enabled[0]?.id || 'lang_en';
-    document.getElementById('languagesSelectorList').innerHTML = enabled.map(l => `
-      <button type="button" class="${l.id === activeLangId ? 'btn-gold btn-sm' : 'btn-white btn-sm'}" onclick="activeLangId='${l.id}';renderLanguagesView();">${l.flag} ${l.name}</button>
-    `).join('');
-
-    const lang = enabled.find(l => l.id === activeLangId);
-    if (!lang) return;
-    document.getElementById('selectedLanguageWorkspace').innerHTML = `
-      <div class="gold-card" style="margin:8px 0;">
-        <h3 style="color:#E8D282;">كتاب الكلمات</h3>
-        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px;">
-          ${lang.words.map(w => `<div class="admin-box"><strong>${w.foreign}</strong><div style="font-size:0.82rem; color:#CBD5E1;">${w.arabic}</div></div>`).join('')}
-        </div>
-      </div>
-      <div class="gold-card" style="margin:8px 0;">
-        <h3 style="color:#E8D282;">القراءة والنصيحة والقاعدة</h3>
-        <p style="margin-top:6px; font-size:0.88rem;" dir="ltr">${lang.reading.foreignText}</p>
-        <p style="font-size:0.82rem; color:#CBD5E1;">${lang.reading.arabicTrans}</p>
-        <p style="margin-top:6px; font-size:0.82rem; color:#E8D282;">💡 ${lang.tip} • 📐 ${lang.grammar}</p>
-      </div>
-    `;
-  }
-
-  /* الاشتراكات */
-  function renderProView() {
-    const plan = currentUser?.plan || 'free';
-    const names = { free: 'مجاني', basic: 'عادي ⭐', pro: 'PRO 👑' };
-    document.getElementById('proCurrentStatusTitle').textContent = names[plan];
-    document.getElementById('proViewBasicPrice').textContent = appState.pricing.basicPrice + ' د.ع';
-    document.getElementById('proViewProPrice').textContent = appState.pricing.proPrice + ' د.ع';
-    document.getElementById('freePlanDesc').textContent = `بدون كتب PDF • أول يوم ${appState.pricing.freeAiLimit} أسئلة مجانية • أول ${appState.pricing.freeDays} أيام مجاني.`;
-    document.getElementById('basicPlanDesc').textContent = `كتب PDF + ${appState.pricing.basicAiLimit} سؤال يومياً • الجدول ${appState.pricing.basicPrice} د.ع.`;
-    document.getElementById('proPlanDesc').textContent = `كل ميزات التطبيق + ${appState.pricing.proAiLimit} سؤال باليوم.`;
-    document.getElementById('studentMastercardList').innerHTML = appState.mastercards.map((m, i) => `<div>💳 ${i + 1}: ${m.number} (${m.holder})</div>`).join('');
-  }
-
-  function activateSubscription(plan) {
-    if (!currentUser) return;
-    currentUser.plan = plan;
-    saveCurrentUser();
-    renderProView();
-    showToast('تم تحديث الاشتراك ✓');
-  }
-
-  /* الإعدادات */
-  function renderSettingsView() {
-    if (!currentUser) return;
-    document.getElementById('setStudentName').textContent = currentUser.name;
-    document.getElementById('setStudentStage').textContent = currentUser.gradeName || '';
-    updatePrefUI();
-  }
-
-  function openEditProfileModal() {
-    document.getElementById('editProfName').value = currentUser?.name || '';
-    document.getElementById('editProfPhone').value = currentUser?.identifier || '';
-    document.getElementById('editProfileModal').classList.add('open');
-  }
-
-  function saveEditedProfile() {
-    currentUser.name = document.getElementById('editProfName').value.trim() || currentUser.name;
-    currentUser.identifier = document.getElementById('editProfPhone').value.trim() || currentUser.identifier;
-    saveCurrentUser();
-    closeModal('editProfileModal');
-    renderSettingsView();
-  }
-
-  function togglePref(k) {
-    userPrefs[k] = !userPrefs[k];
-    localStorage.setItem('LOMEK_USER_PREFS', JSON.stringify(userPrefs));
-    updatePrefUI();
-  }
-
-  function setFontScale(s) {
-    userPrefs.fontScale = s;
-    localStorage.setItem('LOMEK_USER_PREFS', JSON.stringify(userPrefs));
-    updatePrefUI();
-  }
-
-  function updatePrefUI() {
-    document.documentElement.style.setProperty('--font-scale', userPrefs.fontScale || 1);
-    document.body.classList.toggle('light-mode', !userPrefs.dark);
-    const el = document.getElementById('toggleNotifBtn');
-    if (el) { el.textContent = userPrefs.notif ? 'تشغيل' : 'إيقاف'; el.className = 'toggle-pill ' + (userPrefs.notif ? 'toggle-on' : 'toggle-off'); }
-    const elD = document.getElementById('toggleDarkBtn');
-    if (elD) { elD.textContent = userPrefs.dark ? 'تشغيل' : 'إيقاف'; elD.className = 'toggle-pill ' + (userPrefs.dark ? 'toggle-on' : 'toggle-off'); }
-    const elS = document.getElementById('toggleSoundBtn');
-    if (elS) { elS.textContent = userPrefs.sound ? 'تشغيل' : 'إيقاف'; elS.className = 'toggle-pill ' + (userPrefs.sound ? 'toggle-on' : 'toggle-off'); }
-  }
-
-  function logoutStudent() { currentUser = null; saveCurrentUser(); switchView('view-login'); }
-  function deleteStudentAccount() {
-    if (currentUser) appState.registeredUsers = appState.registeredUsers.filter(u => u.identifier !== currentUser.identifier);
-    saveState(); logoutStudent();
-  }
-
-  /* الإدارة (3 نقرات على اللوجو) */
-  let logoClicks = 0, logoTimer = null;
-  document.getElementById('lomekLogoBtn').addEventListener('click', () => {
-    logoClicks++;
-    clearTimeout(logoTimer);
-    logoTimer = setTimeout(() => { logoClicks = 0; }, 850);
-    if (logoClicks >= 3) {
-      logoClicks = 0;
-      document.getElementById('adminPinInput').value = '';
-      document.getElementById('adminPinModal').classList.add('open');
-    }
-  });
-
-  function verifyAdminPin() {
-    if (document.getElementById('adminPinInput').value.trim() === appState.adminPin) {
-      closeModal('adminPinModal');
-      switchView('view-admin');
-    } else showToast('الرمز غير صحيح');
-  }
-
-  function exitAdminPanel() {
-    applyModuleLabelsAndVisibility();
-    switchView(currentUser ? 'view-home' : 'view-login');
-  }
-
-  function renderAdminPanel() {
-    document.getElementById('statProCount').textContent = appState.stats.proSubscribers;
-    document.getElementById('statBasicCount').textContent = appState.stats.basicSubscribers;
-    document.getElementById('statTotalIncome').textContent = Number(appState.stats.totalIncome).toLocaleString();
-
-    document.getElementById('admFreeAiLimit').value = appState.pricing.freeAiLimit;
-    document.getElementById('admFreeDays').value = appState.pricing.freeDays;
-    document.getElementById('admBasicPrice').value = appState.pricing.basicPrice;
-    document.getElementById('admBasicAiLimit').value = appState.pricing.basicAiLimit;
-    document.getElementById('admProPrice').value = appState.pricing.proPrice;
-    document.getElementById('admProAiLimit').value = appState.pricing.proAiLimit;
-
-    document.getElementById('adminModulesToggles').innerHTML = Object.entries(appState.modules).map(([k, v]) => `
-      <div class="admin-box">
-        <div style="font-size:0.82rem; font-weight:800; cursor:pointer; margin-bottom:5px;" onclick="adminRenameMod('${k}')">${v.label} ✏️</div>
-        <button type="button" class="toggle-pill ${v.enabled ? 'toggle-on' : 'toggle-off'}" onclick="adminToggleMod('${k}')">${v.enabled ? 'ON' : 'OFF'}</button>
-      </div>
-    `).join('');
-
-    document.getElementById('adminMastercardsContainer').innerHTML = appState.mastercards.map((m, i) => `
-      <div style="display:flex; gap:6px;">
-        <input type="text" id="mcH_${i}" class="input-field" style="padding:6px; font-size:0.8rem;" value="${m.holder}" />
-        <input type="text" id="mcN_${i}" class="input-field" style="padding:6px; font-size:0.8rem;" value="${m.number}" />
-      </div>
-    `).join('');
-
-    document.getElementById('adminAwarenessBooksList').innerHTML = appState.awarenessBooks.map((b, i) => `
-      <div class="admin-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; text-align:right;">
-        <span style="font-size:0.82rem; font-weight:800;">${b.title}</span>
-        <div style="display:flex; gap:4px;">
-          <button type="button" class="toggle-pill ${b.enabled ? 'toggle-on' : 'toggle-off'}" onclick="appState.awarenessBooks[${i}].enabled=!appState.awarenessBooks[${i}].enabled;saveState();renderAdminPanel();">${b.enabled ? 'ON' : 'OFF'}</button>
-          <button type="button" class="toggle-pill toggle-off" onclick="appState.awarenessBooks.splice(${i},1);saveState();renderAdminPanel();">حذف</button>
-        </div>
-      </div>
-    `).join('');
-
-    document.getElementById('adminLanguagesContainer').innerHTML = appState.languages.map((l, i) => `
-      <div class="admin-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; text-align:right;">
-        <span style="font-size:0.82rem; font-weight:800;">${l.flag} ${l.name}</span>
-        <div style="display:flex; gap:4px;">
-          <button type="button" class="toggle-pill ${l.enabled ? 'toggle-on' : 'toggle-off'}" onclick="appState.languages[${i}].enabled=!appState.languages[${i}].enabled;saveState();renderAdminPanel();">${l.enabled ? 'ON' : 'OFF'}</button>
-          <button type="button" class="toggle-pill toggle-off" onclick="appState.languages.splice(${i},1);saveState();renderAdminPanel();">حذف</button>
-        </div>
-      </div>
-    `).join('');
-
-    document.getElementById('adminHierarchyContainer').innerHTML = appState.hierarchy.preparatory.map((br, bi) => `
-      <div class="admin-box" style="text-align:right; margin-bottom:6px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>${br.name}</strong>
-          <button type="button" class="btn-gold btn-sm" onclick="adminAddBookPrep(${bi})">+ كتاب PDF</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function adminToggleMod(k) { appState.modules[k].enabled = !appState.modules[k].enabled; saveState(); applyModuleLabelsAndVisibility(); renderAdminPanel(); }
-  function adminRenameMod(k) { const n = prompt('الاسم الجديد:', appState.modules[k].label); if (n && n.trim()) { appState.modules[k].label = n.trim(); saveState(); applyModuleLabelsAndVisibility(); renderAdminPanel(); } }
-  function saveAdminPricing() {
-    appState.pricing.freeAiLimit = Number(document.getElementById('admFreeAiLimit').value) || 5;
-    appState.pricing.freeDays = Number(document.getElementById('admFreeDays').value) || 7;
-    appState.pricing.basicPrice = Number(document.getElementById('admBasicPrice').value) || 5000;
-    appState.pricing.basicAiLimit = Number(document.getElementById('admBasicAiLimit').value) || 13;
-    appState.pricing.proPrice = Number(document.getElementById('admProPrice').value) || 10000;
-    appState.pricing.proAiLimit = Number(document.getElementById('admProAiLimit').value) || 50;
-    saveState(); showToast('تم حفظ إعدادات الاشتراكات ✓');
-  }
-  function saveMastercards() {
-    for (let i = 0; i < 3; i++) appState.mastercards[i] = { holder: document.getElementById('mcH_' + i).value.trim(), number: document.getElementById('mcN_' + i).value.trim() };
-    saveState(); showToast('تم حفظ البطاقات ✓');
-  }
-  function adminAddAwarenessBook() {
-    const title = document.getElementById('admAwareBookTitle').value.trim();
-    if (!title) return;
-    appState.awarenessBooks.push({ id: 'awb_' + Date.now(), title, pages: 90, enabled: true, summary: 'كتاب PDF مضاف من الإدارة.' });
-    document.getElementById('admAwareBookTitle').value = '';
-    saveState(); renderAdminPanel();
-  }
-  function adminAddNewLanguage() {
-    const name = prompt('اسم اللغة الجديدة:');
-    if (!name || !name.trim()) return;
-    const flag = prompt('رمز العلم:', '🌐') || '🌐';
-    appState.languages.push({ id: 'lang_' + Date.now(), name: name.trim(), flag, enabled: true, words: [{ foreign: 'Hello', arabic: 'مرحباً' }], reading: { title: 'نص', foreignText: 'Welcome', arabicTrans: 'أهلاً' }, tip: 'تمرن يومياً.', grammar: 'قاعدة أساسية.' });
-    saveState(); renderAdminPanel(); showToast('ظهرت اللغة للطلاب ✓');
-  }
-  function adminAddBookPrep(bi) {
-    const title = prompt('اسم الكتاب PDF:');
-    if (!title || !title.trim()) return;
-    appState.hierarchy.preparatory[bi].grades[0].books.push({ id: 'bk_' + Date.now(), title: title.trim(), pages: 150, color: '#1D4ED8', icon: '📘' });
-    saveState(); showToast('تمت إضافة الكتاب ✓');
-  }
-  function adminPublishPost() {
-    const image = document.getElementById('admPostImage').value.trim() || '📢';
-    const text = document.getElementById('admPostText').value.trim();
-    if (!text) return;
-    appState.posts.unshift({ id: 'p_' + Date.now(), image, text, date: new Date().toISOString().slice(0, 10), likes: 0, shares: 0, likedByMe: false, comments: [] });
-    document.getElementById('admPostText').value = '';
-    saveState(); showToast('تم نشر المنشور ✓');
-  }
-  function adminChangePin() {
-    const p = document.getElementById('admNewPin').value.trim();
-    if (!p) return;
-    appState.adminPin = p; saveState(); document.getElementById('admNewPin').value = ''; showToast('تم تغيير الرمز ✓');
-  }
-
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    onStageChange();
-    updatePrefUI();
-    applyModuleLabelsAndVisibility();
-    switchView(currentUser ? 'view-home' : 'view-login');
-  });
-</script>
-</body>
-</html>
+    stage.addEventListener('touchend', e => {
+      if (bar.classList.contains('show')) { setTimeout(() => { bar.classList.remove('show'); toast('تم التحديث ✓'); }, 400); }
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.4 && user) {
+        const active = document.querySelector('.view-section.active')?.id;
+        const idx = SWIPE_ORDER.indexOf(active);
+        if (idx !== -1) {
+          const next = dx < 0 ? SWIPE_ORDER[(idx + 1) % SWIPE_ORDER.length] : SWIPE_ORDER[(idx - 1 + SWIPE_ORDER.length) %
