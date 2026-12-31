@@ -1,180 +1,47 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lomek – لوميك</title>
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنكليزي اليوم</title>
 <style>
-:root{--n:#0A1A3F;--g:#D4AF37;--c:#132754;--l:#ffffff1c}
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Tahoma,sans-serif}
-html,body{height:100%;background:var(--n);color:#fff}
-#app{height:100%;height:100dvh;display:flex;flex-direction:column;max-width:900px;margin:auto}
-header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--l)}
-header b{flex:1;font-size:17px;cursor:pointer;user-select:none}header small{color:var(--g)}
-main{flex:1;overflow:auto;padding:12px;animation:in .2s}@keyframes in{from{opacity:0;transform:translateY(6px)}}
-nav{display:flex;background:var(--c);border-top:2px solid var(--g);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-width:0;background:none;border:0;color:#fff;font-size:9px;padding:5px 0;border-radius:0}nav i{display:block;font-size:18px;font-style:normal}nav .on{color:var(--g);background:var(--l)}
-button{background:var(--g);color:var(--n);border:0;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}
-button.s{background:var(--l);color:#fff;font-size:12px;padding:6px 10px}
-input,select,textarea{width:100%;background:var(--n);color:#fff;border:1px solid #ffffff40;border-radius:12px;padding:10px;font-size:15px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--g)}
-label{display:block;margin:8px 0 4px;font-size:13px}label.ck{display:flex;gap:8px;align-items:center}
-.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:12px;margin-bottom:8px}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.tile{text-align:center;cursor:pointer;border-color:var(--g)}
-.cover{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:linear-gradient(160deg,#24407a,var(--n));display:grid;place-items:center;font-size:40px}
-.mut{opacity:.7;font-size:12px}h3{font-size:15px;color:var(--g);margin:4px 0 8px}
-#m,#r{position:fixed;inset:0;background:#000a;display:none;z-index:5;align-items:flex-end;justify-content:center}
-#m>div{background:var(--c);width:100%;max-width:600px;max-height:92%;overflow:auto;padding:16px;border-radius:20px 20px 0 0}
-#r{background:var(--n);flex-direction:column;align-items:stretch}#pg{flex:1;overflow:auto;direction:ltr}
-.chat{display:flex;flex-direction:column;height:100%}.msgs{flex:1;overflow:auto}
-.b{max-width:85%;width:fit-content;padding:9px 12px;border-radius:14px;background:var(--c);margin-bottom:6px;white-space:pre-wrap}.b.me{background:var(--g);color:var(--n);margin-inline-start:auto}
-</style></head><body>
-<div id="app"></div><div id="m"></div><div id="r"></div>
+*{box-sizing:border-box}body{margin:0;background:#0a1a3f;color:white;font:18px Arial,sans-serif;padding:16px 16px 90px}h1,h2{color:#f2cb70}button,input{font:inherit;border-radius:12px;padding:12px}button{background:#1e6bff;color:white;border:0;cursor:pointer;margin:4px}input{width:100%;border:1px solid #aaa}article{background:#142b59;padding:16px;border-radius:16px;margin:12px 0}nav{position:fixed;bottom:0;left:0;right:0;background:#10234a;display:flex;justify-content:space-around;padding:8px;flex-wrap:wrap}nav button{font-size:15px}small{color:#d2def5} .en{direction:ltr;text-align:left;font-size:25px} .gold{color:#f2cb70}button:disabled{opacity:.5}#msg{min-height:28px}
+</style>
+<h1>📚 إنكليزي اليوم</h1><main id="main"></main>
+<nav><button onclick="show('home')">اليوم</button><button onclick="show('words')">الكلمات</button><button onclick="show('write')">كتابة</button><button onclick="show('listen')">استماع</button><button onclick="show('talk')">محادثة</button></nav>
 <script>
-const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uid=()=>'i'+Math.random().toString(36).slice(2,9),today=()=>new Date().toLocaleDateString('en-CA'),addDays=n=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA');
-const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const X=(id,n,extra={})=>({id,n,on:true,...extra});
-function seed(){
-const gr=(p,names,br)=>names.map((n,i)=>X(p+(i+1),n,{b:br.map((b,j)=>X('b'+j,b))}));
-const ui=[['home','الرئيسية','🏠'],['books','الكتب','📚'],['sched','الجدول','🗓️'],['lang','اللغة','🔤'],['ai','مساعد لوميك','🤖'],['lib','مكتبة الوعي','💡'],['ads','الإعلانات','📣'],['settings','الإعدادات','⚙️']].map(a=>X(a[0],a[1],{ic:a[2],nav:true}));
-return{cfg:{name:'Lomek – لوميك',logo:'',primary:'#0A1A3F',gold:'#D4AF37',welcome:'أهلاً بك، دراسة موفقة',contact:'',reg:true,maint:false,admin:'',out:'هذا السؤال خارج محتوى الكتب المتاحة لصفك.'},ui,
-stages:[X('p','المرحلة الابتدائية',{g:gr('p',['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'],[])}),
-X('m','المرحلة المتوسطة',{g:gr('m',['الأول المتوسط','الثاني المتوسط','الثالث المتوسط'],['التعليم العام','التعليم الإسلامي – الوقف السني','التعليم الإسلامي – الوقف الشيعي'])}),
-X('e','المرحلة الإعدادية',{g:gr('e',['الرابع الإعدادي','الخامس الإعدادي','السادس الإعدادي'],['العلمي','الأدبي','الإسلامي','التمريض'])})],
-plans:[X('n','العادي',{price:4000,days:30,q:15,p:['books','ai','lib','ads']}),X('pro','برو',{price:8000,days:30,q:50,p:['books','sched','lang','ai','lib','ads']})],
-pay:['زين كاش','سوبر كي','التحويل عن طريق مكتب'].map(n=>X(uid(),n,{num:''})),
-books:[],sched:[],ads:[],students:[],reqs:[],me:''}}
-let S;try{S=JSON.parse(localStorage.lomek||'null')}catch(e){}S=S||seed();
-const save=()=>{try{localStorage.lomek=JSON.stringify(S)}catch(e){alert('مساحة التخزين ممتلئة أو غير متاحة، لن يُحفظ التغيير')}};
-/* طبقة الملفات: استبدلها لاحقاً بالسيرفر */
-const idb=()=>new Promise((ok,no)=>{const q=indexedDB.open('lomek',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=no});
-const fput=async(k,v)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=ok;t.onerror=t.onabort=no})};
-const fget=async k=>{const d=await idb();return new Promise(ok=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result)})};
-const img=f=>new Promise(ok=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,500/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.onerror=()=>ok('');i.src=URL.createObjectURL(f)});
-
-let H=[],page='home',admin=false,view=null,taps=0,tapT;
-const B=(t,f,c='')=>`<button class="${c}" onclick="H[${H.push(f)-1}]()">${t}</button>`;
-const close=()=>$('#m').style.display='none';
-function sheet(h){$('#m').innerHTML=`<div>${h}<div class="row">${B('إغلاق',close,'s')}</div></div>`;$('#m').style.display='flex'}
-/* نموذج عام لكل الإضافة والتعديل. الحقل: [المفتاح، العنوان، النوع، الخيارات] */
-function form(title,F,o,done){
-const h=F.map(([k,l,t='text',op],i)=>{const v=o[k]??'',id='f'+i;
-if(t==='bool')return`<label class="ck"><input type="checkbox" id="${id}" ${v?'checked':''}>${l}</label>`;
-let c;if(t==='sel')c=`<select id="${id}">${op.map(([a,b])=>`<option value="${E(a)}" ${a==v?'selected':''}>${E(b)}</option>`).join('')}</select>`;
-else if(t==='multi')c=op.map(([a,b])=>`<label class="ck"><input type="checkbox" name="${id}" value="${a}" ${(v||[]).includes(a)?'checked':''}>${E(b)}</label>`).join('');
-else if(t==='area')c=`<textarea id="${id}" rows="5">${E(v)}</textarea>`;
-else if(t==='img'||t==='pdf')c=`<input type="file" id="${id}" accept="${t==='img'?'image/*':'application/pdf'}">${v?'<small class="mut">يوجد ملف، اختر ملفاً لاستبداله</small>':''}`;
-else c=`<input id="${id}" type="${t}" value="${E(v)}">`;
-return`<label>${l}</label>${c}`}).join('');
-sheet(`<h3>${title}</h3>${h}<div class="row">${B('حفظ',async()=>{const n={};
-for(let i=0;i<F.length;i++){const[k,,t='text']=F[i],el=$('#f'+i);
-if(t==='bool')n[k]=el.checked;
-else if(t==='multi')n[k]=[...document.getElementsByName('f'+i)].filter(x=>x.checked).map(x=>x.value);
-else if(t==='img'){if(el.files[0])n[k]=await img(el.files[0])}
-else if(t==='pdf'){if(el.files[0]){const key=uid();try{await fput(key,el.files[0])}catch(e){return alert('تعذر حفظ ملف PDF')}n[k]=key}}
-else n[k]=t==='number'?Math.max(0,+el.value||0):el.value.trim()}
-if('n'in n&&!n.n)return alert('اكتب الاسم');
-Object.assign(o,n);close();done&&done(o);save();render()})}</div>`)}
-/* قائمة عامة: إضافة، تعديل، حذف، ترتيب، تشغيل */
-function list(title,arr,F,make,info=()=>'',extra=()=>''){
-return`<h3>${title} (${arr.length})</h3>${B('➕ إضافة',()=>{const o=make();form('إضافة',F,o,()=>arr.push(o))})}<div style="height:8px"></div>`+
-(arr.map((o,i)=>`<div class="card"><b>${E(o.n||o.day)}</b> ${o.on===false?'⛔':''}<div class="mut">${info(o)}</div><div class="row">${B('تعديل',()=>form('تعديل',F,o),'s')}${'on'in o?B(o.on?'إيقاف':'تشغيل',()=>{o.on=!o.on;save();render()},'s'):''}${B('▲',()=>{if(i){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];save();render()}},'s')}${B('▼',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];save();render()}},'s')}${B('حذف',()=>{if(confirm('تأكيد الحذف؟')){arr.splice(i,1);save();render()}},'s')}${extra(o)}</div></div>`).join('')||'<p class="mut">لا توجد عناصر بعد. اضغط «إضافة».</p>')}
-
-/* الصلاحيات */
-const me=()=>S.students.find(s=>s.id===S.me);
-const planOf=u=>S.plans.find(p=>p.id===u.plan);
-const active=u=>{const p=planOf(u);return p&&p.on&&u.start<=today()&&u.end>=today()?p:null};
-function place(u){const s=S.stages.find(x=>x.id===u.sid&&x.on),g=s?.g.find(x=>x.id===u.gid&&x.on),b=g?.b.find(x=>x.id===u.bid&&x.on);return g&&(b||!g.b.length)?{s,g,b}:null}
-function can(id){const u=me(),i=S.ui.find(x=>x.id===id);if(!u)return false;if(id==='home'||id==='settings')return true;if(!i||!i.on)return false;const p=active(u);return!!p&&p.p.includes(id)}
-const targets=(all)=>[...(all?[['*','جميع الطلاب']]:[]),...S.stages.flatMap(s=>[...(all?[[s.id,s.n]]:[]),...s.g.flatMap(g=>[...(all||!g.b.length?[[g.id,g.n]]:[]),...g.b.map(b=>[g.id+'.'+b.id,g.n+' / '+b.n])])])];
-const match=(t,u)=>[ '*',u.sid,u.gid,u.gid+'.'+u.bid].includes(t);
-const tname=t=>(targets(true).find(x=>x[0]===t)||[0,'غير محدد'])[1];
-const myItems=a=>{const u=me();return a.filter(x=>x.on&&match(x.cls,u)&&(!x.plans?.length||x.plans.includes(u.plan)))};
-const myBooks=kind=>myItems(S.books.filter(b=>b.kind===kind));
-const used=u=>u.day===today()?u.used||0:0;
-const limit=u=>u.q!==''&&u.q!=null?+u.q:active(u)?.q||0;
-
-const planOpts=()=>S.plans.map(p=>[p.id,p.n]);
-const bookF=()=>[['n','اسم الكتاب'],['sub','المادة الدراسية'],['kind','القسم','sel',[['books','الكتب'],['lang','اللغة الإنجليزية'],['lib','مكتبة الوعي']]],['cls','الصف والفرع (يمكن النقل)','sel',targets(true)],['plans','الاشتراكات المسموحة (بدون اختيار = الكل)','multi',planOpts()],['cover','الغلاف','img'],['pdf','ملف PDF','pdf'],['text','نص الدروس والأسئلة للمساعد الذكي','area']];
-const newBook=(kind,cls='*')=>()=>X(uid(),'',{sub:'',kind,cls,plans:[],text:''});
-function shelf(kind){const a=myBooks(kind);return`<p class="mut">عدد الكتب: ${a.length}</p><div class="grid">${a.map(b=>`<div class="card">${b.cover?`<img class="cover" src="${b.cover}">`:'<div class="cover">📘</div>'}<b>${E(b.n)}</b><div class="mut">${E(b.sub)}<br>${E(tname(b.cls))}</div>${B('فتح الكتاب',()=>read(b))}</div>`).join('')}</div>`}
-/* قارئ PDF */
-async function read(b){const f=b.pdf&&await fget(b.pdf);if(!f)return alert('لم يرفع المدير ملف هذا الكتاب على هذا الجهاز');
-const R=$('#r');let n=1,z=1,doc,task;
-const stop=()=>R.style.display='none';
-R.innerHTML=`<header>${B('رجوع',stop,'s')}<b>${E(b.n)}</b></header><div id="pg"><p style="padding:20px" dir="rtl">جارٍ الفتح…</p></div><div class="row" style="justify-content:center;padding:8px">${B('السابق',()=>go(-1),'s')}<span id="num"></span>${B('التالي',()=>go(1),'s')}${B('＋',()=>{z=Math.min(4,z+.25);draw()},'s')}${B('－',()=>{z=Math.max(.5,z-.25);draw()},'s')}</div>`;R.style.display='flex';
-const go=d=>{if(doc){n=Math.min(doc.numPages,Math.max(1,n+d));draw()}};
-async function draw(){if(!doc)return;task?.cancel();const p=await doc.getPage(n),k=($('#pg').clientWidth/p.getViewport({scale:1}).width)*z,v=p.getViewport({scale:k*devicePixelRatio}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.width=v.width/devicePixelRatio+'px';$('#pg').replaceChildren(c);$('#num').textContent=n+' / '+doc.numPages;task=p.render({canvasContext:c.getContext('2d'),viewport:v});task.promise.catch(()=>{})}
-try{const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+'pdf.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;draw()}
-catch(e){$('#pg').innerHTML=`<p style="padding:20px" dir="rtl">عرض الصفحات يحتاج اتصالاً بالإنترنت وملف PDF سليماً.</p><a style="color:#fff;padding:20px" href="${URL.createObjectURL(f)}" target="_blank">فتح الملف خارجياً</a>`}}
-/* المساعد التجريبي: بحث في نصوص كتب الطالب فقط. اربط الذكاء الحقيقي هنا (مع نفس القيد على السيرفر) */
-const norm=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
-function answer(q){const books=[...myBooks('books'),...(can('lang')?myBooks('lang'):[])];
-const words=norm(q).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!/^(اشرح|لخص|بسط|حل|درس|الدرس|تمرين|سوال|ماهو|ماهي|عن|لي)$/.test(w));
-let hits=books.flatMap(b=>(b.text||'').split(/\n\s*\n/).filter(t=>t.trim()).map(t=>({t,b,s:words.filter(w=>norm(t+' '+b.n).includes(w)).length}))).filter(x=>x.s).sort((a,b)=>b.s-a.s);
-if(!hits.length)return S.cfg.out;const{t,b}=hits[0];
-const short=/لخص|بسط/.test(q)?t.split(/[.!؟\n]+/).filter(x=>x.trim()).slice(0,3).map(x=>'• '+x.trim()).join('\n'):t;
-return`${short}\n\nالمصدر: ${b.n}\n(رد تجريبي من نص الكتاب)`}
-function send(){const u=me(),q=$('#q').value.trim();if(!q||!can('ai'))return;if(used(u)>=limit(u))return alert('انتهت أسئلتك لهذا اليوم');
-u.used=used(u)+1;u.day=today();const c=u.chats[0];c.push([1,q],[0,answer(q)]);save();render()}
-
-const P={
-home(){const u=me(),p=active(u),pl=place(u),left=p?Math.ceil((new Date(u.end)-new Date(today()))/864e5):0;
-return`<div class="card" style="border-color:var(--g)"><b>${E(S.cfg.welcome)}، ${E(u.n)}</b><div class="mut">${E(pl.g.n)} ${E(pl.b?.n||'')} · ${p?E(p.n):'بدون اشتراك فعال'}</div></div>${p&&left<=2?`<div class="card">⚠️ ينتهي اشتراكك ${left<=0?'اليوم':'خلال '+left+' يوم'}</div>`:''}<div class="grid">${S.ui.filter(i=>i.id!=='home'&&can(i.id)).map(i=>`<div class="card tile" onclick="go('${i.id}')"><div style="font-size:30px">${E(i.ic)}</div>${E(i.n)}</div>`).join('')}<div class="card tile" onclick="go('plans')"><div style="font-size:30px">⭐</div>الاشتراك والدفع</div></div><p class="mut" style="text-align:center">${E(S.cfg.contact)}</p>`},
-books:()=>shelf('books'),lang:()=>shelf('lang'),lib:()=>shelf('lib'),
-sched:()=>myItems(S.sched).map(x=>`<div class="card"><h3>${E(x.day)}</h3><div style="white-space:pre-wrap">${E(x.text)}</div></div>`).join('')||'<p class="mut">لم يُنشر جدول لصفك بعد.</p>',
-ads:()=>myItems(S.ads).map(x=>`<div class="card"><h3>${E(x.n)}</h3><div style="white-space:pre-wrap">${E(x.text)}</div></div>`).join('')||'<p class="mut">لا توجد إعلانات.</p>',
-ai(){const u=me();u.chats??=[[]];return`<div class="chat"><div class="row" style="margin:0 0 8px"><span class="mut" style="flex:1">المتبقي اليوم: ${Math.max(0,limit(u)-used(u))}</span>${B('محادثة جديدة',()=>{if(u.chats[0].length)u.chats.unshift([]);save();render()},'s')}${B('السجل',()=>sheet('<h3>المحادثات السابقة</h3>'+u.chats.map((c,i)=>`<div class="row">${B(E((c[0]?.[1]||'محادثة فارغة').slice(0,40)),()=>{u.chats.unshift(...u.chats.splice(i,1));close();save();render()},'s')}</div>`).join('')),'s')}</div><div class="msgs">${u.chats[0].map(([m,t])=>`<div class="b ${m?'me':''}">${E(t)}</div>`).join('')||'<div class="b">اسألني عن درس أو تمرين من كتب صفك.</div>'}</div><div class="row"><input id="q" style="flex:1;width:auto" placeholder="اكتب سؤالك" onkeydown="if(event.key==='Enter')send()">${B('إرسال',send)}</div></div>`},
-plans(){const u=me();return S.plans.filter(p=>p.on).map(p=>`<div class="card"><h3>${E(p.n)}</h3><b>${p.price.toLocaleString()} دينار / ${p.days} يوماً</b><div class="mut">${p.q} سؤالاً يومياً · ${p.p.map(i=>E(S.ui.find(x=>x.id===i)?.n||'')).join('، ')}</div><div class="row">${B('اشترك',()=>{const m=S.pay.filter(x=>x.on);if(!m.length)return alert('لا توجد وسيلة دفع حالياً');form('طلب دفع – '+p.n,[['name','اسمك'],['method','وسيلة الدفع','sel',m.map(x=>[x.n,x.n+(x.num?' – '+x.num:'')])],['receipt','صورة الإيصال','img'],['info','رقم العملية ومعلوماتها','area']],{name:u.n},o=>{if(!o.receipt)return alert('لم يُرسل الطلب: أرفق صورة الإيصال');S.reqs.unshift({...o,id:uid(),uid:u.id,plan:p.id,status:'معلق'});alert('أُرسل طلبك للمراجعة')})})}</div></div>`).join('')+S.reqs.filter(r=>r.uid===u.id).map(r=>`<p class="mut">طلبك: ${E(r.method)} – ${r.status}</p>`).join('')},
-settings(){const u=me(),p=active(u),pl=place(u);return`<div class="card"><b>${E(u.n)}</b><p>${E(u.login)}</p><p>${E(pl.g.n)} ${E(pl.b?.n||'')}</p><p>الاشتراك: ${p?E(p.n):'لا يوجد'}</p><p>ينتهي: ${p?u.end:'—'}</p><p>الأسئلة المتبقية: ${p?Math.max(0,limit(u)-used(u)):0}</p></div><div class="row">${B('تغيير كلمة المرور',()=>form('كلمة المرور',[['old','الحالية','password'],['nw','الجديدة (6 أحرف على الأقل)','password']],{},o=>{if(hash(o.old)!==u.pass||o.nw.length<6)return alert('لم تتغير: تأكد من كلمة المرور');u.pass=hash(o.nw);alert('تم التغيير')}))}${B('تسجيل الخروج',()=>{S.me='';page='home';save();render()},'s')}</div>`}};
-
-/* لوحة المدير */
-const A={
-'الإحصائيات':()=>{const s=S.students,act=s.filter(active);return`<div class="grid">${[['الطلاب',s.length],...S.plans.map(p=>['مشتركو '+p.n,act.filter(u=>u.plan===p.id).length]),['اشتراكات نشطة',act.length],['منتهية',s.filter(u=>u.end&&u.end<today()).length],['طلبات معلقة',S.reqs.filter(r=>r.status==='معلق').length],['الكتب',S.books.length]].map(([a,b])=>`<div class="card tile"><h3>${E(a)}</h3><b style="font-size:26px">${b}</b></div>`).join('')}</div>`},
-'الطلاب':()=>`<input placeholder="ابحث بالاسم أو الهاتف" oninput="document.querySelectorAll('[data-s]').forEach(e=>e.hidden=!e.dataset.s.includes(this.value))">`+S.students.map((u,i)=>`<div class="card" data-s="${E(u.n+' '+u.login)}"><b>${E(u.n)}</b> ${u.ban?'🚫':''}<div class="mut">${E(u.login)} · ${E(u.gid?tname(u.bid?u.gid+'.'+u.bid:u.gid):'لم يختر صفاً')} · ${E(planOf(u)?.n||'بدون اشتراك')} ${u.end||''}</div><div class="row">${B('الاشتراك والبيانات',()=>form(u.n,[['n','الاسم'],['login','الهاتف أو البريد'],['plan','نوع الاشتراك (لا يوجد = إيقاف)','sel',[['','لا يوجد'],...planOpts()]],['start','البداية','date'],['end','النهاية','date'],['q','أسئلة يومية خاصة (فارغ = حسب الاشتراك)']],u,()=>{const p=planOf(u);if(p){u.start||=today();u.end||=addDays(p.days)}}),'s')}${B('إعادة اختيار الصف',()=>{u.sid=u.gid=u.bid='';save();render()},'s')}${B(u.ban?'إلغاء الحظر':'حظر',()=>{u.ban=!u.ban;save();render()},'s')}${B('حذف',()=>{if(confirm('حذف الحساب؟')){S.students.splice(i,1);save();render()}},'s')}</div></div>`).join(''),
-'الاشتراكات والصلاحيات':()=>list('الاشتراكات',S.plans,[['n','الاسم'],['price','السعر بالدينار','number'],['days','المدة بالأيام','number'],['q','الأسئلة اليومية','number'],['p','الواجهات المتاحة (مفتاح لكل واجهة)','multi',S.ui.filter(i=>!['home','settings'].includes(i.id)).map(i=>[i.id,i.n])],['on','مفعّل','bool']],()=>X(uid(),'',{price:0,days:30,q:10,p:[]}),p=>`${p.price} دينار · ${p.days} يوم · ${p.q} سؤال`),
-'المراحل والصفوف والفروع':()=>tree(S.stages,0),
-'الكتب واللغة والمكتبة':()=>list('الملفات',S.books,bookF(),newBook('books'),b=>`${E(S.ui.find(i=>i.id===b.kind)?.n)} · ${E(tname(b.cls))} ${b.pdf?'· PDF ✓':''}`),
-'الجدول':()=>list('الجداول',S.sched,[['day','العنوان أو اليوم'],['cls','الصف والفرع','sel',targets()],['text','الحصص','area']],()=>X(uid(),undefined,{day:'',text:'',cls:targets()[0]?.[0]}),x=>E(tname(x.cls))),
-'الإعلانات':()=>list('الإعلانات',S.ads,[['n','العنوان'],['text','النص','area'],['cls','المرحلة أو الصف أو الفرع','sel',targets(true)],['plans','اشتراك معين (بدون اختيار = الكل)','multi',planOpts()]],()=>X(uid(),'',{cls:'*',plans:[]}),x=>E(tname(x.cls))),
-'المساعد الذكي':()=>`<div class="card"><p>يجيب تجريبياً من «نص الدروس» المضاف لكل كتاب. حدود الأسئلة من الاشتراكات، وتشغيله من الواجهات.</p><div class="row">${B('تعديل رسالة خارج المنهج',()=>form('المساعد',[['out','الرسالة','area']],S.cfg))}</div></div>`,
-'الدفع':()=>list('وسائل الدفع',S.pay,[['n','اسم الوسيلة'],['num','الرقم أو التفاصيل']],()=>X(uid(),'',{num:''}),x=>E(x.num)),
-'طلبات الاشتراك':()=>S.reqs.map(r=>`<div class="card"><b>${E(r.name)}</b> – ${r.status}<div class="mut">${E(planOf(r)?.n)} · ${E(r.method)} · ${E(r.info)}</div><img src="${r.receipt}" style="max-width:100%;max-height:220px">${r.status==='معلق'?`<div class="row">${B('موافقة بعد التحقق',()=>{const u=S.students.find(x=>x.id===r.uid),p=planOf(r);if(!u||!p)return alert('الطالب أو الاشتراك محذوف');Object.assign(u,{plan:p.id,start:today(),end:addDays(p.days),q:''});r.status='مقبول';save();render()})}${B('رفض',()=>{r.status='مرفوض';save();render()},'s')}</div>`:''}</div>`).join('')||'<p class="mut">لا توجد طلبات.</p>',
-'الواجهات':()=>`<p class="mut">صلاحيات كل اشتراك من قسم الاشتراكات. الرئيسية والإعدادات لا توقفان.</p>`+list('الواجهات',S.ui,[['n','الاسم'],['ic','الأيقونة (إيموجي)'],['nav','تظهر في الشريط السفلي','bool'],['text','المحتوى (للواجهات الجديدة)','area'],['on','مفعّلة','bool']],()=>X(uid(),'',{ic:'📄',nav:false,custom:1,text:''})),
-'إعدادات التطبيق والشعار':()=>`<div class="card">${B('تعديل الإعدادات',()=>form('الإعدادات',[['name','اسم التطبيق'],['logo','الشعار','img'],['primary','اللون الأساسي','color'],['gold','اللون الثانوي','color'],['welcome','رسالة الترحيب'],['contact','معلومات التواصل'],['reg','التسجيل مفعّل','bool'],['maint','وضع الصيانة','bool']],S.cfg))} ${B('كلمة مرور المدير',setAdmin,'s')}</div>`,
-'النسخ الاحتياطي':()=>`<div class="card"><p class="mut">النسخة تشمل البيانات والأغلفة، ولا تشمل ملفات PDF.</p><div class="row">${B('تنزيل نسخة',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='lomek-backup.json';a.click()})}</div><label>استعادة من ملف</label><input type="file" accept=".json" onchange="restore(this.files[0])"></div>`};
-function tree(arr,level){const F=[['n','الاسم']],names=['المراحل','الصفوف','الفروع'];
-return list(names[level],arr,F,()=>X(uid(),'',level===0?{g:[]}:level===1?{b:[]}:{}),()=>'',o=>{
-const kids=level===0?o.g:level===1?o.b:null;let h='';
-if(kids)h+=B(names[level+1]+' ◂',()=>{const prev=view;view=()=>B('رجوع',()=>{view=prev;render()},'s')+`<h3>${E(o.n)}</h3>`+tree(kids,level+1);render()},'s');
-if(level===2||(level===1&&!o.b.length))h+=B('الكتب',()=>{const prev=view,g=level===1?o:S.stages.flatMap(s=>s.g).find(g=>g.b===arr),t=level===1?o.id:g.id+'.'+o.id;view=()=>B('رجوع',()=>{view=prev;render()},'s')+`<h3>كتب ${E(tname(t))}: ${S.books.filter(b=>b.cls===t).length}</h3>`+S.books.filter(b=>b.cls===t).map(b=>`<div class="card">${E(b.n)}<div class="row">${B('تعديل أو نقل',()=>form('تعديل',bookF(),b),'s')}${B('حذف',()=>{if(confirm('حذف؟')){S.books=S.books.filter(x=>x!==b);save();render()}},'s')}</div></div>`).join('')+B('➕ إضافة كتاب',()=>{const b=newBook('books',t)();form('كتاب جديد',bookF(),b,()=>S.books.push(b))});render()},'s');
-return h})}
-async function restore(f){try{const d=JSON.parse(await f.text());if(!d.cfg||!d.students)throw 0;if(confirm('استبدال كل البيانات؟')){S=d;save();render()}}catch(e){alert('الملف ليس نسخة لوميك صالحة')}}
-function setAdmin(){form('كلمة مرور المدير (6 أحرف على الأقل)',[['pw','كلمة المرور','password']],{},o=>{if(o.pw.length<6)return alert('قصيرة، لم تُحفظ');S.cfg.admin=hash(o.pw);admin=true;view=null;page='admin'})}
-function tap(){clearTimeout(tapT);tapT=setTimeout(()=>taps=0,900);if(++taps<5)return;taps=0;
-if(!S.cfg.admin)return setAdmin();
-form('دخول المدير',[['pw','كلمة المرور','password']],{},o=>{if(hash(o.pw)===S.cfg.admin){admin=true;view=null;page='admin'}else alert('كلمة المرور خاطئة')})}
-
-const logo=s=>S.cfg.logo?`<img src="${S.cfg.logo}" style="width:${s}px;height:${s}px;border-radius:25%;object-fit:cover">`:`<svg width="${s}" height="${s}" viewBox="0 0 48 48"><path d="M24 2 44 13v22L24 46 4 35V13Z" fill="none" stroke="${S.cfg.gold}" stroke-width="3"/><path d="M17 13v21h16M24 19c4-3 8-3 11-1v10c-3-2-7-2-11 1" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
-function go(id){page=id;view=null;render()}
-function auth(reg){const F=[...(reg?[['n','اسم الطالب']]:[]),['login','رقم الهاتف أو البريد'],['pw','كلمة المرور','password']];
-$('#app').innerHTML=`<main style="display:flex;flex-direction:column;justify-content:center"><div style="text-align:center">${logo(72)}<h2 onclick="tap()">${E(S.cfg.name)}</h2><small style="color:var(--g)">2027</small></div><div class="card" style="margin-top:14px"><h3>${reg?'إنشاء حساب':'تسجيل الدخول'}</h3>${F.map(([k,l,t='text'])=>`<label>${l}</label><input id="a_${k}" type="${t}">`).join('')}<div class="row">${B(reg?'إنشاء الحساب':'دخول',()=>{const v=k=>$('#a_'+k).value.trim(),login=v('login'),pw=v('pw');let u=S.students.find(x=>x.login===login);
-if(reg){if(!S.cfg.reg)return alert('التسجيل متوقف');if(!v('n')||!login||pw.length<6)return alert('أكمل الحقول، وكلمة المرور 6 أحرف على الأقل');if(u)return alert('الحساب موجود');u={id:uid(),n:v('n'),login,pass:hash(pw),plan:'',chats:[[]]};S.students.push(u)}else if(!u||u.pass!==hash(pw))return alert('البيانات غير صحيحة');
-S.me=u.id;page='home';save();render()})}${B(reg?'لدي حساب':'حساب جديد',()=>{H=[];auth(!reg)},'s')}</div></div></main>`}
-function choose(u){const s=S.stages.find(x=>x.id===u.sid&&x.on),g=s?.g.find(x=>x.id===u.gid&&x.on);
-const items=!s?S.stages:!g?s.g:g.b,title=!s?'اختر مرحلتك':!g?'اختر صفك':'اختر الفرع';
-$('#app').innerHTML=`<header><b onclick="tap()">${title}</b>${s?B('رجوع',()=>{if(g)u.gid='';else u.sid='';render()},'s'):''}</header><main><div class="grid">${items.filter(x=>x.on).map(x=>`<div class="card tile" onclick="H[${H.push(()=>{if(!s){u.sid=x.id;u.gid=u.bid=''}else if(!g){u.gid=x.id;u.bid=''}else u.bid=x.id;save();render()})-1}]()">🎓<br>${E(x.n)}</div>`).join('')}</div></main>`}
-function render(){H=[];close();const r=document.documentElement.style;r.setProperty('--n',S.cfg.primary);r.setProperty('--g',S.cfg.gold);
-if(admin&&page==='admin'){$('#app').innerHTML=`<header><b>لوحة المدير</b>${view?B('الأقسام',()=>{view=null;render()},'s'):''}${B('خروج',()=>{admin=false;go('home')},'s')}</header><main></main>`;
-$('main').innerHTML=view?view():`<div class="grid">${Object.keys(A).map(k=>`<div class="card tile" onclick="H[${H.push(()=>{view=A[k];render()})-1}]()">${k}</div>`).join('')}</div>`;return}
-const u=me();
-if(!u)return auth(false);
-if(u.ban||S.cfg.maint){$('#app').innerHTML=`<main style="text-align:center;padding-top:30vh"><h2 onclick="tap()">${E(S.cfg.name)}</h2><p>${u.ban?'حسابك محظور، تواصل مع الإدارة.':'التطبيق تحت الصيانة.'}</p>${B('تسجيل الخروج',()=>{S.me='';save();render()},'s')}</main>`;return}
-if(!place(u))return choose(u);
-if(page!=='plans'&&!can(page))page='home';
-const cur=S.ui.find(x=>x.id===page);
-$('#app').innerHTML=`<header>${logo(28)}<b onclick="${page==='home'?'tap()':''}">${page==='home'?E(S.cfg.name):E(cur?.n||'الاشتراك والدفع')}</b><small>2027</small></header><main></main><nav>${S.ui.filter(i=>i.nav&&can(i.id)).map(i=>`<button class="${i.id===page?'on':''}" onclick="go('${i.id}')"><i>${E(i.ic)}</i>${E(i.n)}</button>`).join('')}</nav>`;
-$('main').innerHTML=P[page]?P[page]():`<div class="card" style="white-space:pre-wrap">${E(cur.text||'لا يوجد محتوى بعد.')}</div>`;
-const m=$('.msgs');if(m)m.scrollTop=m.scrollHeight}
-render();
-</script></body></html>
+const words=[
+["hello","مرحبا","Hello, how are you?","مرحبا، كيف حالك؟"],
+["book","كتاب","This is my book.","هذا كتابي."],
+["learn","يتعلم","I learn English.","أتعلم الإنكليزية."],
+["read","يقرأ","I read a book.","أقرأ كتاباً."],
+["write","يكتب","I write a letter.","أكتب رسالة."],
+["listen","يستمع","Listen to me.","استمع إليّ."],
+["speak","يتكلم","I speak Arabic.","أتكلم العربية."],
+["school","مدرسة","I go to school.","أذهب إلى المدرسة."],
+["teacher","مدرس","My teacher is kind.","مدرسي لطيف."],
+["student","طالب","I am a student.","أنا طالب."],
+["friend","صديق","He is my friend.","هو صديقي."],
+["home","البيت","I am at home.","أنا في البيت."],
+["water","ماء","I drink water.","أشرب الماء."],
+["food","طعام","The food is good.","الطعام جيد."],
+["day","يوم","It is a good day.","إنه يوم جيد."],
+["time","وقت","I have time.","لدي وقت."],
+["want","يريد","I want to learn.","أريد أن أتعلم."],
+["need","يحتاج","I need help.","أحتاج إلى مساعدة."],
+["help","يساعد","Can you help me?","هل تستطيع مساعدتي؟"],
+["go","يذهب","I go home.","أذهب إلى البيت."],
+["come","يأتي","Come with me.","تعال معي."],
+["know","يعرف","I know the answer.","أعرف الجواب."],
+["think","يفكر","I think about school.","أفكر بالمدرسة."],
+["good","جيد","This is good.","هذا جيد."],
+["today","اليوم","I study today.","أدرس اليوم."]
+];
+let state={done:{},day:1};try{state=JSON.parse(localStorage.getItem('englishStudy')||'null')||state}catch(e){}
+function save(){try{localStorage.setItem('englishStudy',JSON.stringify(state))}catch(e){document.getElementById('msg')?.replaceChildren('تعذر حفظ التقدم على هذا الجهاز')}}
+function speak(t){if(!('speechSynthesis' in window)){alert('النطق غير مدعوم في هذا المتصفح');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;let v=speechSynthesis.getVoices().find(v=>v.lang==='en-US');if(v)u.voice=v;speechSynthesis.speak(u)}
+const main=document.getElementById('main');let idx=0,mode='home';
+function show(m){mode=m;idx=0;if(m==='home'){main.innerHTML=`<article><h2>درس البداية</h2><p>25 كلمة تدريبية، وليست قائمة أكسفورد الكاملة.</p><p>تقدمك: ${Object.keys(state.done).length} / ${words.length}</p><button onclick="show('words')">ابدأ الكلمات</button><button onclick="show('write')">اختبر الكتابة</button></article><article>اسمع الكلمة، اقرأ معناها، ثم جرّب كتابتها واستعمالها بجملة. راجع الأخطاء كل يوم.</article>`;return}
+if(m==='words'){main.innerHTML=words.map((w,i)=>`<article><div class="en">${w[0]}</div><p>${w[1]}</p><button onclick="speak(words[${i}][0])">🔊 الكلمة</button><div class="en">${w[2]}</div><p>${w[3]}</p><button onclick="speak(words[${i}][2])">🔊 الجملة</button></article>`).join('');return}quiz()}
+function quiz(){if(idx>=words.length){main.innerHTML=`<article><h2>خلص التدريب</h2><button onclick="show(mode)">أعد التدريب</button><button onclick="show('home')">الرئيسية</button></article>`;return}
+let w=words[idx];main.innerHTML=`<article><small>${idx+1} / ${words.length}</small><h2>${mode==='write'?'اكتب الكلمة':mode==='listen'?'اسمع واكتب':'تدرّب على المحادثة'}</h2>${mode==='write'?`<p>${w[1]}</p>`:mode==='listen'?'<button onclick="speak(words[idx][0])">🔊 اسمع</button>':`<div class="en">${w[2]}</div><p>${w[3]}</p><button onclick="speak(words[idx][2])">🔊 اسمع وكرر</button>`}${mode!=='talk'?'<input id="answer" dir="ltr" autocomplete="off" placeholder="English"><button onclick="check()">تحقق</button>':'<p>كرر الجملة بصوتك، ثم غيّر كلمة فيها.</p>'}<p id="msg"></p><button onclick="idx++;quiz()">التالي</button></article>`}
+function check(){let a=document.getElementById('answer').value.trim().toLowerCase(),w=words[idx];if(a===w[0]){state.done[idx]=true;save();document.getElementById('msg').textContent='صحيح! انتقل للتالي.'}else{document.getElementById('msg').textContent='حاول مرة ثانية. المعنى: '+w[1]}}
+show('home');
+</script></html>
